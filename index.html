@@ -3,35 +3,48 @@
 <html lang="or">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OdiaTube</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f8f8f8;color:#171717;font-family:Arial,sans-serif}
-header{position:sticky;top:0;background:white;padding:12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #ddd;z-index:5}
+body{margin:0;background:#fff;color:#171717;font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+header{height:62px;display:flex;align-items:center;gap:10px;padding:0 12px;position:sticky;top:0;background:white;z-index:10;border-bottom:1px solid #eee}
 .logo{width:38px;height:38px;border-radius:50%;object-fit:cover}
-.brand{font-size:21px;font-weight:bold;color:#e60000;white-space:nowrap}
-.search{flex:1;min-width:0;padding:10px;border:1px solid #ccc;border-radius:20px}
-button{border:0;background:#eee;padding:9px 13px;border-radius:20px;cursor:pointer;font-size:14px}
-button:active{opacity:.7}
-.categories{display:flex;gap:8px;padding:12px;overflow-x:auto;background:white}
+.brand{font-size:21px;font-weight:800;color:#e60000}
+.searchbox{display:flex;flex:1;min-width:0}
+.searchbox input{width:100%;min-width:0;border:1px solid #ccc;border-radius:22px 0 0 22px;padding:10px 13px;outline:none}
+.searchbox button{border:1px solid #ccc;border-left:0;border-radius:0 22px 22px 0;padding:0 14px;background:#f5f5f5}
+.userpic{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.categories{display:flex;gap:9px;padding:12px;overflow-x:auto;position:sticky;top:62px;background:white;z-index:8}
+.categories button{white-space:nowrap;background:#f1f1f1;border-radius:8px;padding:9px 14px}
 .categories button.active{background:#222;color:white}
-main{max-width:750px;margin:auto;padding:10px 12px 85px}
-.card{background:white;margin-bottom:15px;border-radius:12px;overflow:hidden;border:1px solid #eee}
-.thumb{width:100%;aspect-ratio:16/9;background:#222;display:block;object-fit:cover}
-.video{width:100%;display:block;background:#000}
-.info{padding:12px}
-.title{font-size:17px;font-weight:bold;margin-bottom:7px}
-.creator{font-size:13px;color:#666;margin-bottom:10px}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.actions button{font-size:13px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;padding:9px 2px;z-index:6}
-.bottom button{background:white;border-radius:8px;padding:7px 5px;font-size:12px}
-.bottom span{display:block;font-size:19px;margin-bottom:3px}
-.panel{background:white;padding:15px;border-radius:12px;margin-bottom:12px}
-.hidden{display:none}
-#commentBox{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;margin:8px 0}
-#uploadInput{display:none}
+main{max-width:850px;margin:auto;padding:5px 12px 90px}
+.card{margin-bottom:20px}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#eee;border-radius:12px;display:block}
+.video{width:100%;max-height:480px;background:#000;border-radius:12px}
+.details{display:flex;gap:11px;padding:10px 2px}
+.avatar{width:43px;height:43px;border-radius:50%;object-fit:cover;background:#eee;flex-shrink:0}
+.vtitle{font-weight:700;font-size:16px;line-height:1.4}
+.channel{font-size:13px;color:#555;margin-top:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0 53px}
+.actions button{background:#f1f1f1;border-radius:20px;padding:8px 12px;font-size:13px}
+.actions button.on{background:#222;color:white}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:65px;background:white;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;z-index:12}
+.bottom button{background:white;font-size:11px;color:#333;padding:5px}
+.bottom span{display:block;font-size:21px;margin-bottom:3px}
+.page{display:none;padding:15px 4px}
+.page.active{display:block}
+.profiletop{display:flex;align-items:center;gap:15px;margin:10px 0 20px}
+.profiletop img{width:75px;height:75px;border-radius:50%;object-fit:cover}
+.profiletop button{background:#eee;border-radius:18px;padding:9px}
+.panelbtn{background:#222;color:white;border-radius:20px;padding:10px 16px;margin:5px}
+#uploadInput,#photoInput{display:none}
+.empty{text-align:center;padding:40px 10px;color:#777}
+#commentArea{margin-top:12px}
+.commentinput{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px}
+.commentitem{padding:9px;border-bottom:1px solid #eee;font-size:14px}
 </style>
 </head>
 <body>
@@ -39,222 +52,207 @@ main{max-width:750px;margin:auto;padding:10px 12px 85px}
 <header>
 <img src="konark-chakra.png" class="logo" onerror="this.style.display='none'">
 <div class="brand">OdiaTube</div>
-<input class="search" id="search" placeholder="Search videos..." oninput="searchVideos()">
-<button onclick="searchVideos()">🔍</button>
+<div class="searchbox">
+<input id="search" placeholder="Search videos" oninput="render()">
+<button onclick="render()">🔍</button>
+</div>
+<img id="headerPhoto" class="userpic" onclick="showPage('profile')" src="https://i.pravatar.cc/100?img=12">
 </header>
 
 <div class="categories" id="categories">
-<button class="active" onclick="filterVideos('All',this)">Home</button>
-<button onclick="filterVideos('Shorts',this)">Shorts</button>
-<button onclick="filterVideos('Trending',this)">Trending</button>
-<button onclick="filterVideos('Music',this)">Music</button>
-<button onclick="filterVideos('Gaming',this)">Gaming</button>
+<button class="active" onclick="setCategory('All',this)">All</button>
+<button onclick="setCategory('Shorts',this)">Shorts</button>
+<button onclick="setCategory('Trending',this)">Trending</button>
+<button onclick="setCategory('Music',this)">Music</button>
+<button onclick="setCategory('Gaming',this)">Gaming</button>
+<button onclick="setCategory('News',this)">News</button>
 </div>
 
 <main>
+<section id="homePage">
 <div id="feed"></div>
+</section>
 
-<div id="profile" class="panel hidden">
-<h2>My Profile</h2>
-<p>Welcome to OdiaTube</p>
-<p>ଆପଣଙ୍କ ଚ୍ୟାନେଲ୍ ଏଠାରେ ରହିବ।</p>
-</div>
+<section id="shortsPage" class="page">
+<h2>Shorts</h2>
+<div id="shortFeed"></div>
+</section>
 
-<div id="subscriptions" class="panel hidden">
+<section id="subPage" class="page">
 <h2>Subscriptions</h2>
-<p>ଆପଣ Subscribe କରିଥିବା Channel ଗୁଡ଼ିକ ଏଠାରେ ଦେଖାଯିବ।</p>
-</div>
+<div id="subFeed"></div>
+</section>
 
-<div id="shortsPage" class="hidden"></div>
+<section id="profilePage" class="page">
+<h2>My Profile</h2>
+<div class="profiletop">
+<img id="profilePhoto" src="https://i.pravatar.cc/100?img=12">
+<div>
+<strong id="profileName">My Channel</strong>
+<p style="font-size:13px;color:#777">Your OdiaTube profile</p>
+<button onclick="document.getElementById('photoInput').click()">Change Photo</button>
+</div>
+</div>
+<input id="photoInput" type="file" accept="image/*" onchange="changePhoto(event)">
+<button class="panelbtn" onclick="uploadVideo()">Upload Video</button>
+<h3>My Videos</h3>
+<div id="myVideos"></div>
+</section>
 </main>
 
-<div class="bottom">
-<button onclick="showPage('home')"><span>🏠</span>Home</button>
-<button onclick="showPage('shorts')"><span>🎬</span>Shorts</button>
-<button onclick="uploadVideo()"><span>➕</span>Upload</button>
-<button onclick="showPage('subscriptions')"><span>📺</span>Subscriptions</button>
-<button onclick="showPage('profile')"><span>👤</span>Profile</button>
-</div>
+<nav class="bottom">
+<button onclick="showPage('home')"><span>⌂</span>Home</button>
+<button onclick="showPage('shorts')"><span>▣</span>Shorts</button>
+<button onclick="uploadVideo()"><span>⊕</span>Upload</button>
+<button onclick="showPage('subscriptions')"><span>▤</span>Subscriptions</button>
+<button onclick="showPage('profile')"><span>●</span>You</button>
+</nav>
 
-<input type="file" id="uploadInput" accept="video/*" onchange="addVideo(event)">
+<input id="uploadInput" type="file" accept="video/*" onchange="addVideo(event)">
 
 <script>
-let videos=[
-{
-id:1,title:"Odia Bhajan Video",creator:"Odia Music",
-views:"10K views",category:"Music",duration:"Demo",
-url:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
-likes:0,subscribed:false,comments:[]
-},
-{
-id:2,title:"Beautiful Nature Video",creator:"Odia Travel",
-views:"5K views",category:"Trending",duration:"Demo",
-url:"https://www.w3schools.com/html/mov_bbb.mp4",
-likes:0,subscribed:false,comments:[]
-},
-{
-id:3,title:"Gaming Video",creator:"Odia Gaming",
-views:"2K views",category:"Gaming",duration:"Demo",
-url:"https://www.w3schools.com/html/movie.mp4",
-likes:0,subscribed:false,comments:[]
-}
+const demo=[
+{id:1,title:"Odia Bhajan | Beautiful Song",creator:"Odia Music",photo:"https://i.pravatar.cc/100?img=12",views:"10K views",category:"Music",thumb:"https://images.unsplash.com/photo-1516280440614-37939bbacd81?w=900",url:"https://www.w3schools.com/html/mov_bbb.mp4",likes:0,liked:false,sub:false,comments:[]},
+{id:2,title:"Beautiful Odisha Nature",creator:"Odia Travel",photo:"https://i.pravatar.cc/100?img=32",views:"5K views",category:"Trending",thumb:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900",url:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",likes:0,liked:false,sub:false,comments:[]},
+{id:3,title:"Gaming Fun Video",creator:"Odia Gaming",photo:"https://i.pravatar.cc/100?img=15",views:"2K views",category:"Gaming",thumb:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900",url:"https://www.w3schools.com/html/movie.mp4",likes:0,liked:false,sub:false,comments:[]}
 ];
 
-let currentFilter="All";
+let videos=demo.map(v=>({...v,comments:[]}));
+let category="All";
+let myPhoto=localStorage.getItem("odiaPhoto")||"https://i.pravatar.cc/100?img=12";
+let myName=localStorage.getItem("odiaName")||"My Channel";
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 
 function render(){
-let feed=document.getElementById("feed");
-feed.innerHTML="";
-let list=videos.filter(v=>{
-return currentFilter==="All"||currentFilter==="Shorts"||
-v.category===currentFilter;
-});
-if(currentFilter==="Shorts") list=list.slice(0,2);
-list.forEach(v=>{
-let card=document.createElement("div");
-card.className="card";
-card.innerHTML=`
-<video class="video" controls playsinline preload="metadata">
+let q=document.getElementById("search").value.toLowerCase();
+let list=videos.filter(v=>
+(category==="All"||category==="Shorts"||v.category===category)&&
+(v.title.toLowerCase().includes(q)||v.creator.toLowerCase().includes(q))
+);
+document.getElementById("feed").innerHTML=list.map(v=>card(v)).join("")||
+"<div class='empty'>No videos found</div>";
+renderOther();
+}
+
+function card(v){
+return `<article class="card" id="video${v.id}">
+<video class="video" controls playsinline preload="none" poster="${v.thumb||""}">
 <source src="${v.url}" type="video/mp4">
 Your browser cannot play this video.
 </video>
-<div class="info">
-<div class="title">${escapeHTML(v.title)}</div>
-<div class="creator">${escapeHTML(v.creator)} · ${v.views}</div>
-<div class="actions">
-<button onclick="likeVideo(${v.id})">👍 Like ${v.likes}</button>
-<button onclick="commentVideo(${v.id})">💬 Comment (${v.comments.length})</button>
-<button onclick="shareVideo(${v.id})">↗ Share</button>
-<button onclick="subscribe(${v.id})">${v.subscribed?"Subscribed ✓":"Subscribe"}</button>
+<div class="details">
+<img class="avatar" src="${v.photo}" onerror="this.src='https://i.pravatar.cc/100?img=12'">
+<div>
+<div class="vtitle">${escapeHTML(v.title)}</div>
+<div class="channel">${escapeHTML(v.creator)} · ${v.views}</div>
 </div>
-</div>`;
-feed.appendChild(card);
-});
-if(!list.length)feed.innerHTML="<div class='panel'>କୌଣସି ଭିଡିଓ ମିଳିଲା ନାହିଁ।</div>";
+</div>
+<div class="actions">
+<button class="${v.liked?'on':''}" onclick="likeVideo(${v.id})">👍 ${v.likes}</button>
+<button onclick="commentVideo(${v.id})">💬 Comment ${v.comments.length}</button>
+<button onclick="shareVideo(${v.id})">↗ Share</button>
+<button class="${v.sub?'on':''}" onclick="subscribe(${v.id})">${v.sub?'Subscribed ✓':'Subscribe'}</button>
+</div>
+<div id="comments${v.id}" style="margin:10px 0 0 53px"></div>
+</article>`;
 }
 
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function renderOther(){
+document.getElementById("shortFeed").innerHTML=videos.slice(0,3).map(v=>card(v)).join("");
+document.getElementById("subFeed").innerHTML=videos.filter(v=>v.sub).map(v=>`<p>${escapeHTML(v.creator)}</p>`).join("")||"<div class='empty'>No subscriptions yet</div>";
+document.getElementById("myVideos").innerHTML=videos.filter(v=>v.creator===myName).map(v=>`<p>${escapeHTML(v.title)}</p>`).join("")||"<p>No uploaded videos yet</p>";
+document.getElementById("profilePhoto").src=myPhoto;
+document.getElementById("headerPhoto").src=myPhoto;
+document.getElementById("profileName").textContent=myName;
 }
 
 function likeVideo(id){
 let v=videos.find(x=>x.id===id);
-v.likes++;
+v.liked=!v.liked;
+v.likes+=v.liked?1:-1;
 render();
 }
 
 function commentVideo(id){
 let v=videos.find(x=>x.id===id);
-let msg=prompt("ଆପଣଙ୍କ Comment ଲେଖନ୍ତୁ:");
+let msg=prompt("ଆପଣଙ୍କ Comment ଲେଖନ୍ତୁ");
 if(msg&&msg.trim()){
 v.comments.push(msg.trim());
 render();
-alert("Comment ଯୋଡ଼ାଗଲା!");
-}
-}
-
-function shareVideo(id){
-let v=videos.find(x=>x.id===id);
-let link=location.href+"#video-"+id;
-if(navigator.share){
-navigator.share({title:v.title,text:"Watch on OdiaTube",url:link})
-.catch(()=>{});
-}else{
-navigator.clipboard.writeText(link)
-.then(()=>alert("Link copied!"))
-.catch(()=>prompt("Copy this link:",link));
 }
 }
 
 function subscribe(id){
 let v=videos.find(x=>x.id===id);
-v.subscribed=!v.subscribed;
+v.sub=!v.sub;
 render();
-alert(v.subscribed?"Subscribed!":"Unsubscribed!");
 }
 
-function filterVideos(category,btn){
-currentFilter=category;
-document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-btn.classList.add("active");
+function shareVideo(id){
+let v=videos.find(x=>x.id===id);
+let link=location.href.split("#")[0]+"#video"+id;
+if(navigator.share){
+navigator.share({title:v.title,text:"Watch on OdiaTube",url:link}).catch(()=>{});
+}else{
+prompt("Copy this link",link);
+}
+}
+
+function setCategory(c,b){
+category=c;
+document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
 showPage("home");
 render();
 }
 
-function searchVideos(){
-let q=document.getElementById("search").value.toLowerCase();
-let feed=document.getElementById("feed");
-document.querySelectorAll(".categories button").forEach(b=>b.classList.remove("active"));
-currentFilter="All";
-let list=videos.filter(v=>
-v.title.toLowerCase().includes(q)||
-v.creator.toLowerCase().includes(q)
-);
-feed.innerHTML="";
-list.forEach(v=>{
-let card=document.createElement("div");
-card.className="card";
-card.innerHTML=`
-<video class="video" controls playsinline>
-<source src="${v.url}" type="video/mp4">
-</video>
-<div class="info">
-<div class="title">${escapeHTML(v.title)}</div>
-<div class="creator">${escapeHTML(v.creator)} · ${v.views}</div>
-<div class="actions">
-<button onclick="likeVideo(${v.id})">👍 Like ${v.likes}</button>
-<button onclick="commentVideo(${v.id})">💬 Comment</button>
-<button onclick="shareVideo(${v.id})">↗ Share</button>
-<button onclick="subscribe(${v.id})">${v.subscribed?"Subscribed ✓":"Subscribe"}</button>
-</div>
-</div>`;
-feed.appendChild(card);
-});
-if(!list.length)feed.innerHTML="<div class='panel'>ଭିଡିଓ ମିଳିଲା ନାହିଁ।</div>";
-showPage("home");
-}
-
-function showPage(page){
-document.getElementById("feed").classList.toggle("hidden",page!=="home");
-document.getElementById("profile").classList.toggle("hidden",page!=="profile");
-document.getElementById("subscriptions").classList.toggle("hidden",page!=="subscriptions");
-document.getElementById("shortsPage").classList.toggle("hidden",page!=="shorts");
-if(page==="shorts"){
-let box=document.getElementById("shortsPage");
-box.innerHTML="";
-videos.slice(0,2).forEach(v=>{
-let el=document.createElement("div");
-el.className="card";
-el.innerHTML=`<video class="video" controls playsinline style="max-height:500px"><source src="${v.url}" type="video/mp4"></video><div class="info"><b>${escapeHTML(v.title)}</b></div>`;
-box.appendChild(el);
-});
-}
+function showPage(p){
+["homePage","shortsPage","subPage","profilePage"].forEach(x=>document.getElementById(x).style.display="none");
+let id={home:"homePage",shorts:"shortsPage",subscriptions:"subPage",profile:"profilePage"}[p];
+document.getElementById(id).style.display="block";
+if(p==="shorts")document.getElementById("shortsPage").classList.add("active");
+if(p==="subscriptions")document.getElementById("subPage").classList.add("active");
+if(p==="profile")document.getElementById("profilePage").classList.add("active");
 }
 
 function uploadVideo(){
 document.getElementById("uploadInput").click();
 }
 
-function addVideo(event){
-let file=event.target.files[0];
-if(!file)return;
-let url=URL.createObjectURL(file);
+function addVideo(e){
+let f=e.target.files[0];
+if(!f)return;
+let url=URL.createObjectURL(f);
 videos.unshift({
-id:Date.now(),
-title:file.name,
-creator:"My Channel",
-views:"0 views",
-category:"Music",
-duration:"Uploaded",
-url:url,likes:0,subscribed:false,comments:[]
+id:Date.now(),title:f.name,creator:myName,photo:myPhoto,
+views:"0 views",category:"Music",thumb:"",
+url,likes:0,liked:false,sub:false,comments:[]
 });
-currentFilter="All";
+category="All";
+document.getElementById("search").value="";
 render();
 showPage("home");
-alert("Video ଏହି ମୋବାଇଲ୍‌ରେ ଯୋଡ଼ାଗଲା। ଏହା ଅନ୍ୟ ଲୋକଙ୍କ ପାଖକୁ Upload ହୋଇନାହିଁ।");
-event.target.value="";
+alert("Video ଏହି browser ରେ preview ପାଇଁ ଯୋଡ଼ାଗଲା। ଏହା online upload ହୋଇନାହିଁ।");
+e.target.value="";
+}
+
+function changePhoto(e){
+let f=e.target.files[0];
+if(!f)return;
+if(f.size>2*1024*1024){
+alert("ଦୟାକରି 2 MB ଠାରୁ ଛୋଟ ଫଟୋ ବାଛନ୍ତୁ");
+return;
+}
+let reader=new FileReader();
+reader.onload=()=>{
+myPhoto=reader.result;
+localStorage.setItem("odiaPhoto",myPhoto);
+render();
+};
+reader.readAsDataURL(f);
 }
 
 render();
