@@ -3,176 +3,146 @@
 <html lang="or">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OdiaTube</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f9f9f9;font-family:Arial,sans-serif;color:#222}
-header{height:60px;background:white;display:flex;align-items:center;
-justify-content:space-between;padding:0 14px;position:sticky;top:0;z-index:5;
-box-shadow:0 1px 4px #ddd;gap:10px}
-.logo{font-size:22px;font-weight:bold;color:#e60000;white-space:nowrap}
-.search{display:flex;flex:1;max-width:500px}
-.search input{width:100%;padding:11px;border:1px solid #ccc;border-radius:20px 0 0 20px;min-width:0}
-.search button{border:1px solid #ccc;padding:8px 15px;border-radius:0 20px 20px 0}
-.upload{background:#e60000;color:white;border:0;padding:10px;border-radius:20px}
-.layout{display:flex}
-aside{width:190px;background:white;height:calc(100vh - 60px);position:fixed;padding:15px}
-aside button{display:block;width:100%;text-align:left;padding:14px;border:0;background:white;font-size:15px;border-radius:8px}
-aside button:hover{background:#eee}
-main{margin-left:190px;padding:18px;width:calc(100% - 190px)}
-.categories{display:flex;gap:10px;overflow:auto;margin-bottom:20px}
-.categories button{border:0;padding:9px 17px;border-radius:8px;white-space:nowrap;background:#eee}
-.categories button.active{background:#222;color:white}
-.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.video{min-width:0}
-.thumb{width:100%;aspect-ratio:16/9;background:#ddd;border-radius:12px;overflow:hidden}
-.thumb video{width:100%;height:100%;object-fit:cover}
-.info{display:flex;gap:10px;padding:10px 0}
-.avatar{width:36px;height:36px;border-radius:50%;background:#e60000;color:white;display:grid;place-items:center;flex-shrink:0}
-.info h3{font-size:15px;margin:0 0 7px}
-.info p{font-size:12px;color:#777;margin:4px 0}
-.actions{display:flex;gap:12px;margin:5px 0 15px}
-.actions button{border:0;background:#eee;padding:7px 12px;border-radius:20px}
-#file{display:none}
-#shorts{display:none}
-.shortbox{max-width:360px;margin:auto}
-.shortbox video{width:100%;max-height:65vh;background:black;border-radius:12px}
-#comments{margin-top:10px}
-#comments input{padding:10px;width:75%;border:1px solid #ccc;border-radius:8px}
-#comments button{padding:10px}
-@media(max-width:650px){
-aside{width:65px;padding:8px}
-aside button{font-size:0;text-align:center;padding:14px 2px}
-main{margin-left:65px;width:calc(100% - 65px);padding:10px}
-.videos{grid-template-columns:1fr}
-.logo{font-size:18px}
-.upload{font-size:12px;padding:8px}
+body{
+ margin:0;background:#fff;
+ font-family:Arial,sans-serif;color:#171717;
 }
+header{
+ display:flex;align-items:center;
+ padding:12px;gap:10px;
+ position:sticky;top:0;background:white;
+ z-index:5;border-bottom:1px solid #eee;
+}
+.logo-img{
+ width:55px;height:55px;object-fit:contain;
+}
+.logo{
+ font-size:27px;font-weight:bold;
+ color:#172c60;
+}
+.logo span{
+ background:#e90016;color:white;
+ padding:5px 8px;border-radius:12px;
+}
+.actions{margin-left:auto;font-size:24px}
+.categories{
+ display:flex;gap:9px;overflow-x:auto;
+ padding:12px;white-space:nowrap;
+}
+.category{
+ background:#eee;padding:12px 17px;
+ border-radius:25px;font-size:15px;
+}
+.category.active{background:#e90016;color:white}
+.card{margin:8px 12px 20px}
+.thumbnail{
+ width:100%;aspect-ratio:16/9;
+ border-radius:15px;overflow:hidden;
+ background:#eee;position:relative;
+}
+.thumbnail img{
+ width:100%;height:100%;object-fit:cover;
+}
+.duration{
+ position:absolute;right:9px;bottom:8px;
+ background:#111;color:white;
+ padding:5px 7px;border-radius:5px;
+ font-size:12px;
+}
+.info{
+ display:flex;align-items:flex-start;
+ gap:12px;padding:12px 5px;
+}
+.channel{
+ width:48px;height:48px;
+ object-fit:contain;border-radius:50%;
+}
+.details{flex:1}
+.details h3{font-size:16px;margin:0 0 6px}
+.details p{font-size:13px;color:#666;margin:4px 0}
+.menu{font-size:22px}
+nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ display:flex;justify-content:space-around;
+ background:white;border-top:1px solid #ddd;
+ padding:9px 2px;z-index:10;
+}
+nav div{text-align:center;font-size:11px}
+nav b{display:block;font-size:23px;margin-bottom:3px}
+nav .selected{color:#e90016}
+.upload{
+ background:#e90016;color:white;
+ border-radius:50%;width:48px;height:48px;
+ display:flex;align-items:center;justify-content:center;
+ font-size:32px;margin:auto;
+}
+main{padding-bottom:75px}
 </style>
 </head>
+
 <body>
+
 <header>
-<div class="logo">▶ OdiaTube</div>
-<div class="search">
-<input id="search" placeholder="Search videos..." oninput="searchVideos()">
-<button onclick="searchVideos()">🔍</button>
-</div>
-<button class="upload" onclick="document.getElementById('file').click()">＋ Upload</button>
-<input id="file" type="file" accept="video/*" onchange="uploadVideo(event)">
+<img class="logo-img" src="konark-chakra.png" alt="Konark Chakra">
+<div class="logo">Odia<span>Tube</span></div>
+<div class="actions">⌕　♧　●</div>
 </header>
 
-<div class="layout">
-<aside>
-<button onclick="showHome()">🏠 Home</button>
-<button onclick="showShorts()">🎬 Shorts</button>
-<button onclick="showHome()">📺 Videos</button>
-<button onclick="alert('Channel feature will be added next!')">👤 My Channel</button>
-<button onclick="alert('Settings will be added later!')">⚙️ Settings</button>
-</aside>
+<div class="categories">
+<div class="category active">⌂ Home</div>
+<div class="category">▶ Shorts</div>
+<div class="category">🔥 Trending</div>
+<div class="category">♫ Music</div>
+<div class="category">🎮 Gaming</div>
+</div>
 
 <main>
-<div id="home">
-<div class="categories">
-<button class="active" onclick="filterVideos('all',this)">All</button>
-<button onclick="filterVideos('music',this)">Music</button>
-<button onclick="filterVideos('news',this)">News</button>
-<button onclick="filterVideos('comedy',this)">Comedy</button>
-<button onclick="filterVideos('education',this)">Education</button>
+
+<div class="card">
+<div class="thumbnail">
+<img src="video1.jpg" alt="Odia Bhajan">
+<div class="duration">12:48</div>
 </div>
-<div class="videos" id="videos"></div>
+<div class="info">
+<img class="channel" src="konark-chakra.png">
+<div class="details">
+<h3>ଜୟ ଜଗନ୍ନାଥ | Odisha Bhajan</h3>
+<p>OdiaTube ✓</p>
+<p>1.8M Views · 2 days ago</p>
+</div>
+<div class="menu">⋮</div>
+</div>
 </div>
 
-<div id="shorts">
-<h2>🎬 OdiaTube Shorts</h2>
-<div class="shortbox" id="shortbox"></div>
+<div class="card">
+<div class="thumbnail">
+<img src="video2.jpg" alt="Beautiful Odisha">
+<div class="duration">15:20</div>
 </div>
+<div class="info">
+<img class="channel" src="konark-chakra.png">
+<div class="details">
+<h3>ସୁନ୍ଦର ଓଡ଼ିଶା | Odisha Tourism</h3>
+<p>OdiaTube ✓</p>
+<p>980K Views · 1 day ago</p>
+</div>
+<div class="menu">⋮</div>
+</div>
+</div>
+
 </main>
-</div>
 
-<script>
-let list=[];
-let currentFilter='all';
+<nav>
+<div class="selected"><b>⌂</b>Home</div>
+<div><b>▷</b>Shorts</div>
+<div><div class="upload">+</div>Upload</div>
+<div><b>▣</b>Subscriptions</div>
+<div><b>●</b>Profile</div>
+</nav>
 
-function uploadVideo(event){
- const file=event.target.files[0];
- if(!file)return;
- if(!file.type.startsWith('video/')){alert('Please select a video');return;}
- const url=URL.createObjectURL(file);
- list.unshift({title:file.name,channel:'My Channel',url:url,category:'all',likes:0,comments:[]});
- render();
- showHome();
- event.target.value='';
-}
-
-function render(){
- const box=document.getElementById('videos');
- box.innerHTML='';
- list.forEach((v,i)=>{
- if(currentFilter!=='all' && v.category!==currentFilter)return;
- const card=document.createElement('div');
- card.className='video';
- card.innerHTML=`
- <div class="thumb"><video controls playsinline preload="metadata"></video></div>
- <div class="info"><div class="avatar">▶</div>
- <div><h3></h3><p></p><p>${v.likes} Likes</p></div></div>
- <div class="actions">
- <button onclick="likeVideo(${i})">👍 Like</button>
- <button onclick="commentVideo(${i})">💬 Comment</button>
- <button onclick="shareVideo(${i})">↗ Share</button>
- </div>
- <div id="comment-${i}"></div>`;
- card.querySelector('video').src=v.url;
- card.querySelector('h3').textContent=v.title;
- card.querySelector('.info p').textContent=v.channel;
- box.appendChild(card);
- });
-}
-
-function likeVideo(i){list[i].likes++;render();}
-function commentVideo(i){
- const area=document.getElementById('comment-'+i);
- area.innerHTML='<div id="comments"><input id="input-'+i+'" placeholder="Write a comment"><button onclick="addComment('+i+')">Send</button></div>';
-}
-function addComment(i){
- const input=document.getElementById('input-'+i);
- if(!input.value.trim())return;
- list[i].comments.push(input.value);
- alert('Comment added on this device!');
-}
-function shareVideo(i){
- if(navigator.share)navigator.share({title:list[i].title,url:list[i].url});
- else alert('Share is not supported on this device.');
-}
-function searchVideos(){
- const q=document.getElementById('search').value.toLowerCase();
- document.querySelectorAll('.video').forEach(card=>{
- card.style.display=card.innerText.toLowerCase().includes(q)?'':'none';
- });
-}
-function filterVideos(category,btn){
- currentFilter=category;
- document.querySelectorAll('.categories button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
- render();
-}
-function showHome(){
- document.getElementById('home').style.display='block';
- document.getElementById('shorts').style.display='none';
-}
-function showShorts(){
- document.getElementById('home').style.display='none';
- document.getElementById('shorts').style.display='block';
- const box=document.getElementById('shortbox');
- box.innerHTML='';
- list.forEach(v=>{
- const video=document.createElement('video');
- video.src=v.url;video.controls=true;video.playsInline=true;
- box.appendChild(video);
- });
-}
-render();
-</script>
 </body>
 </html>
-
