@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="or">
 <head>
@@ -19,10 +20,71 @@ header{
 }
 .logo-img{
  width:55px;height:55px;object-fit:contain;
+}<div class="logo">
+  <span class="logo-icon">▶</span>
+  <span>OdiaTube</span>
+</div>
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #e60023;
 }
-.logo{
- font-size:27px;font-weight:bold;
- color:#172c60;
+
+.logo-icon {
+  background: #e60023;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 12px;
+ <div class="channel-info">
+  <img
+    class="channel-photo"
+    src="https://i.pravatar.cc/100?img=12"
+    alt="Channel Photo"
+  >
+  <div>
+    <h3>OdiaTube Channel</h3>
+    <p>@OdiaTube</p>
+  </div>
+</div>
+  .channel-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+.channel-photo {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ddd;
+}
+
+.channel-info h3 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.channel-info p {
+  margin: 5px 0 0;
+  color: #777;
+}
+  align-items: center;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: bold;
+  color: #e60023;
+}
+
+.logo-icon {
+  background: #e60023;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 12px;
 }
 .logo span{
  background:#e90016;color:white;
