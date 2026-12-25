@@ -219,7 +219,7 @@ function showPage(page,button){
  if(page==="channels")renderChannels();if(page==="subscriptions")renderSubscriptions();if(page==="profile")updateProfile();window.scrollTo(0,0);
 }
 function demoLogin(){alert("This is only a demo login screen. To enable real Google or mobile OTP login, add your Firebase project configuration and enable Authentication providers in Firebase Console.")}
-function downloadCode(){
+
  const source="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
  const blob=new Blob([source],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="odiatube.html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
