@@ -24,7 +24,7 @@ header{height:60px;background:white;display:flex;align-items:center;justify-cont
 .photo{display:block;width:100%;max-height:650px;object-fit:contain;background:#eee}
 .caption{padding:10px 13px;font-size:15px;overflow-wrap:anywhere}
 .actions{display:flex;gap:22px;padding:10px 13px 14px;align-items:center;flex-wrap:wrap}
-.action-btn{border:0;background:none;font-size:15px;cursor:pointer;padding:0}.action-btn.liked{color:#e60023}.delete-btn{color:#c62828;font-weight:bold}.report-btn{color:#b45309}.comment-toggle{color:#1557a0;font-weight:bold}
+.action-btn{border:0;background:none;font-size:15px;cursor:pointer;padding:0}.view-count{font-size:14px;color:#555;white-space:nowrap}.action-btn.liked{color:#e60023}.delete-btn{color:#c62828;font-weight:bold}.report-btn{color:#b45309}.comment-toggle{color:#1557a0;font-weight:bold}
 .upload-box{background:white;padding:20px;margin:15px;border-radius:12px}
 .upload-box h2{margin-top:0}.upload-box input,.upload-box textarea,.upload-box select{width:100%;padding:12px;margin:9px 0 15px;border:1px solid #ddd;border-radius:8px;font-size:15px}
 .upload-box textarea{min-height:75px}
@@ -78,11 +78,10 @@ header{height:60px;background:white;display:flex;align-items:center;justify-cont
   <div class="profile-box">
     <div class="profile-avatar">👤</div>
     <h2 id="profileName">OdiaTube User</h2>
-    <p>Photo Creator</p><p id="profileStats">Photos: 0</p>
+    <p>Photo Creator</p><p id="profileStats">Photos: 0</p><div class="note" id="creatorViews">👁️ Total Views: 0</div>
     <button class="primary-btn" onclick="showPage('upload')">Upload Photo</button>
     <button class="secondary-btn" onclick="demoLogin()">Login / Sign up (Demo)</button>
-    <button class="secondary-btn" onclick="downloadCode()">⬇ Download OdiaTube Code</button>
-    <div class="note">Demo only: you can delete your own photos, turn comments on/off, and report posts here. Real online photo deletion must also check the signed-in owner on the server/Firebase; a front-end button alone is not secure.</div>
+    <div class="note">Demo only: views are counted on this device when a photo appears on screen, once per photo per browser session. They are not shared online or verified against fake views. Real global view counts need a secure backend.</div>
   </div>
 </section>
 
@@ -98,12 +97,14 @@ header{height:60px;background:white;display:flex;align-items:center;justify-cont
 const categories = ["All","Nature","Food","Travel","Shayari","Animals","Photography","Village Life","Sports","Lifestyle","Art","Technology","Education","Business","Vehicles","Funny","Other"];
 let selectedCategory="All";
 let photos=[
- {id:1,creator:"Nature World",category:"Nature",caption:"Beautiful nature 🌿",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900",likes:1240,liked:false},
- {id:2,creator:"Travel Explorer",category:"Travel",caption:"Explore the beautiful world ✈️",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",likes:860,liked:false},
- {id:3,creator:"Food Gallery",category:"Food",caption:"Delicious food 🍲",image:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900",likes:540,liked:false},
- {id:4,creator:"Pet Lovers",category:"Animals",caption:"Cute little friend 🐾",image:"https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900",likes:920,liked:false}
+ {id:1,creator:"Nature World",category:"Nature",caption:"Beautiful nature 🌿",image:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=900",likes:1240,liked:false,views:0},
+ {id:2,creator:"Travel Explorer",category:"Travel",caption:"Explore the beautiful world ✈️",image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900",likes:860,liked:false,views:0},
+ {id:3,creator:"Food Gallery",category:"Food",caption:"Delicious food 🍲",image:"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900",likes:540,liked:false,views:0},
+ {id:4,creator:"Pet Lovers",category:"Animals",caption:"Cute little friend 🐾",image:"https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900",likes:920,liked:false,views:0}
 ];
 let subscriptions=[],comments={};
+// Demo-only view tracking: counts each photo once per browser session on this device.
+const viewedThisSession=new Set();
 // Demo ownership marker. Real ownership must be verified by Firebase Authentication + database/storage rules.
 const currentUserId="demo-user";
 let preparedPhoto=null;
@@ -129,7 +130,7 @@ function renderPhotos(){
   const deleteButton=isOwner?`<button class="action-btn delete-btn" onclick="deletePhoto(${photo.id})">🗑️ Delete</button>`:"";
   const commentToggle=isOwner?`<button class="action-btn comment-toggle" onclick="toggleComments(${photo.id})">${photo.commentsEnabled===false?"🔒 Turn Comments ON":"💬 Turn Comments OFF"}</button>`:"";
   const commentButton=photo.commentsEnabled===false?`<span class="action-btn" style="color:#777">🔒 Comments Off</span>`:`<button class="action-btn" onclick="addComment(${photo.id})">💬 Comment</button>`;
-  card.innerHTML=`<div class="creator"><div class="avatar">👤</div><div class="creator-info"><div class="creator-name">${escapeHTML(photo.creator)}</div><div class="creator-category">${escapeHTML(photo.category)} • Public</div></div><button class="follow-btn" onclick="toggleSubscribe('${escapeJS(photo.creator)}')">${isSubscribed?"Subscribed":"Subscribe"}</button></div><img class="photo" src="${photo.image}" alt="Creator Photo"><div class="caption">${escapeHTML(photo.caption)}</div><div class="actions"><button class="action-btn ${photo.liked?"liked":""}" onclick="toggleLike(${photo.id})">${photo.liked?"❤️":"♡"} ${photo.likes}</button>${commentButton}<button class="action-btn" onclick="sharePhoto(${photo.id})">↗ Share</button><button class="action-btn report-btn" onclick="reportPhoto(${photo.id})">🚩 Report</button>${commentToggle}${deleteButton}</div><div style="padding:0 13px 12px;font-size:13px;color:#555">${photo.commentsEnabled===false?"Comments are turned off.":(comments[photo.id]||[]).map(c=>"<p>"+escapeHTML(c)+"</p>").join("")}</div>`;
+  card.innerHTML=`<div class="creator"><div class="avatar">👤</div><div class="creator-info"><div class="creator-name">${escapeHTML(photo.creator)}</div><div class="creator-category">${escapeHTML(photo.category)} • Public</div></div><button class="follow-btn" onclick="toggleSubscribe('${escapeJS(photo.creator)}')">${isSubscribed?"Subscribed":"Subscribe"}</button></div><img class="photo" src="${photo.image}" alt="Creator Photo"><div class="caption">${escapeHTML(photo.caption)}</div><div class="actions"><span class="view-count" id="views-${photo.id}">👁️ ${photo.views||0} Views</span><button class="action-btn ${photo.liked?"liked":""}" onclick="toggleLike(${photo.id})">${photo.liked?"❤️":"♡"} ${photo.likes}</button>${commentButton}<button class="action-btn" onclick="sharePhoto(${photo.id})">↗ Share</button><button class="action-btn report-btn" onclick="reportPhoto(${photo.id})">🚩 Report</button><button class="action-btn" onclick="downloadPhoto(${photo.id})">⬇ Download</button>${commentToggle}${deleteButton}</div><div style="padding:0 13px 12px;font-size:13px;color:#555">${photo.commentsEnabled===false?"Comments are turned off.":(comments[photo.id]||[]).map(c=>"<p>"+escapeHTML(c)+"</p>").join("")}</div>`;
   feed.appendChild(card);
  });
 }
@@ -200,7 +201,7 @@ async function uploadPhoto(){
  if(preparedPhoto.size>200*1024){alert("200 KB ru adhika nebani.");return}
  const reader=new FileReader();
  reader.onload=event=>{
-  photos.unshift({id:Date.now(),creator:"OdiaTube User",ownerId:currentUserId,category,caption:caption||"My new photo 📸",image:event.target.result,likes:0,liked:false,commentsEnabled:true});
+  photos.unshift({id:Date.now(),creator:"OdiaTube User",ownerId:currentUserId,category,caption:caption||"My new photo 📸",image:event.target.result,likes:0,liked:false,views:0,commentsEnabled:true});
   alert("Photo added to this demo feed. It is not uploaded online yet.");
   document.getElementById("cameraFile").value="";document.getElementById("photoFile").value="";document.getElementById("photoCaption").value="";document.getElementById("photoPreview").style.display="none";document.getElementById("sizeInfo").textContent="Photo will be compressed to 200 KB or less before upload.";preparedPhoto=null;
   selectedCategory="All";createCategories();renderPhotos();showPage("home");updateProfile();
@@ -212,16 +213,16 @@ function renderChannels(){
  creators.forEach(creator=>{const subscribed=subscriptions.includes(creator);const div=document.createElement("div");div.className="channel-card";div.innerHTML=`<div class="avatar">👤</div><div style="flex:1"><b>${escapeHTML(creator)}</b><div style="font-size:12px;color:#777">Creator Channel</div></div><button class="follow-btn">${subscribed?"Subscribed":"Subscribe"}</button>`;div.querySelector("button").onclick=()=>toggleSubscribe(creator);list.appendChild(div)});
 }
 function renderSubscriptions(){const list=document.getElementById("subscriptionList");list.innerHTML="";if(!subscriptions.length){list.innerHTML='<div class="empty">No subscriptions yet</div>';return}subscriptions.forEach(name=>{const div=document.createElement("div");div.className="channel-card";div.innerHTML=`<div class="avatar">👤</div><b>${escapeHTML(name)}</b>`;list.appendChild(div)})}
-function updateProfile(){const mine=photos.filter(p=>p.creator==="OdiaTube User").length;document.getElementById("profileStats").textContent="Photos: "+mine+" | Subscriptions: "+subscriptions.length}
+function updateProfile(){const mine=photos.filter(p=>p.creator==="OdiaTube User");const totalViews=mine.reduce((sum,p)=>sum+(p.views||0),0);document.getElementById("profileStats").textContent="Photos: "+mine.length+" | Subscriptions: "+subscriptions.length;document.getElementById("creatorViews").textContent="👁️ Your Photo Views: "+totalViews+" (Demo)"}
 function showPage(page,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(page).classList.add("active");
  document.querySelectorAll(".nav-btn").forEach(btn=>btn.classList.remove("active"));if(button)button.classList.add("active");
  if(page==="channels")renderChannels();if(page==="subscriptions")renderSubscriptions();if(page==="profile")updateProfile();window.scrollTo(0,0);
 }
 function demoLogin(){alert("This is only a demo login screen. To enable real Google or mobile OTP login, add your Firebase project configuration and enable Authentication providers in Firebase Console.")}
-
- const source="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
- const blob=new Blob([source],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="odiatube.html";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+function downloadPhoto(id){
+ const photo=photos.find(p=>p.id===id);if(!photo)return;
+ const a=document.createElement("a");a.href=photo.image;a.download="odiatube-photo-"+id+".jpg";document.body.appendChild(a);a.click();a.remove();
 }
 document.getElementById("searchBox").addEventListener("input",renderPhotos);
 createCategories();createUploadCategories();renderPhotos();renderChannels();renderSubscriptions();updateProfile();
