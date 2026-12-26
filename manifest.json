@@ -5,19 +5,16 @@
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#123bff",
-  "description": "OdiaTube - Photo Social App",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "IMG-20261226-WA4843.jpg",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/jpeg"
     },
     {
-      "src": "icon-512.png",
+      "src": "IMG-20261226-WA0496.jpg",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/jpeg"
     }
   ]
 }
