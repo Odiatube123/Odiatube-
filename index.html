@@ -39,6 +39,13 @@ header{height:60px;background:white;display:flex;align-items:center;justify-cont
 .empty{text-align:center;padding:30px;color:#777}
 .note{font-size:13px;color:#666;line-height:1.5;background:#fff8e8;padding:10px;border-radius:8px;margin:10px 0}
 .preview{width:100%;max-height:300px;object-fit:contain;display:none;background:#eee;border-radius:8px;margin:8px 0}
+.odia-modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;align-items:center;justify-content:center;padding:20px}.odia-modal-backdrop.show{display:flex}.odia-modal{background:#fff;width:min(100%,380px);border-radius:16px;padding:20px;box-shadow:0 12px 40px #0003}.odia-modal-head{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:bold;color:#e60023;margin-bottom:12px}.odia-modal-message{white-space:pre-line;line-height:1.55;color:#333;font-size:15px}.odia-modal-input{display:none;width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;margin-top:14px;font-size:16px}.odia-modal-actions{display:flex;gap:10px;margin-top:18px}.odia-modal-actions button{flex:1;border:0;border-radius:9px;padding:11px;font-size:15px;cursor:pointer}.odia-modal-cancel{background:#eee;color:#333}.odia-modal-ok{background:#e60023;color:white}
+.payment-panel{margin-top:22px;text-align:left;border:1px solid #eee;border-radius:12px;padding:15px;background:#fff}
+.payment-panel h3{margin:0 0 14px;text-align:center}.payment-panel h4{margin:18px 0 7px}
+.payment-panel input{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.payment-balance{display:flex;justify-content:space-between;align-items:center;background:#f7f7f7;border-radius:9px;padding:14px}
+.payment-balance strong{font-size:24px;color:#16803c}
+#withdrawButton:disabled{background:#aaa;cursor:not-allowed}
 @media(max-width:500px){.photo-card{border-radius:0;margin:8px 0}.category-container{gap:8px;padding:10px}.cat-btn{font-size:14px;padding:9px 13px}}
 </style>
 </head>
@@ -81,6 +88,26 @@ header{height:60px;background:white;display:flex;align-items:center;justify-cont
     <p>Photo Creator</p><p id="profileStats">Photos: 0</p><div class="note" id="creatorViews">👁️ Total Views: 0</div>
     <button class="primary-btn" onclick="showPage('upload')">Upload Photo</button>
     <button class="secondary-btn" onclick="demoLogin()">Login / Sign up (Demo)</button>
+
+    <div class="payment-panel">
+      <h3>💰 Creator Earnings & Payment</h3>
+      <div class="payment-balance">
+        <span>Available earnings</span>
+        <strong id="creatorBalance">₹0</strong>
+      </div>
+      <p id="withdrawRule" class="note">₹1,000 ru kam hele Withdraw heba nahi. ₹1,000 ba adhika hele request kariparibe.</p>
+      <h4>Bank Details</h4>
+      <input id="bankHolder" type="text" placeholder="Account holder name" autocomplete="off">
+      <input id="bankAccount" type="text" inputmode="numeric" placeholder="Bank account number" autocomplete="off">
+      <input id="bankIfsc" type="text" placeholder="IFSC code" autocomplete="off">
+      <button class="secondary-btn" onclick="savePaymentDetails('bank')">Save Bank Details (Demo)</button>
+      <h4>UPI ID</h4>
+      <input id="upiId" type="text" placeholder="name@upi" autocomplete="off">
+      <button class="secondary-btn" onclick="savePaymentDetails('upi')">Save UPI ID (Demo)</button>
+      <button class="primary-btn" id="withdrawButton" onclick="requestWithdrawal()" disabled>Withdraw ₹0</button>
+      <div id="paymentStatus" class="note">Payment status: Not requested. AdMob ru payment asile ebam admin verify kale payment miliba.</div>
+      <div class="note">ସୁରକ୍ଷା: ଏହା କେବଳ Demo। Bank/UPI details ଏଠାରେ ସୁରକ୍ଷିତ ଭାବେ save ହେଉନାହିଁ। Live app ପାଇଁ secure backend, login ଏବଂ Admin payment approval ଦରକାର।</div>
+    </div>
     <div class="note">Demo only: views are counted on this device when a photo appears on screen, once per photo per browser session. They are not shared online or verified against fake views. Real global view counts need a secure backend.</div>
   </div>
 </section>
@@ -93,7 +120,10 @@ header{height:60px;background:white;display:flex;align-items:center;justify-cont
   <button class="nav-btn" onclick="showPage('profile',this)"><span>👤</span>Profile</button>
 </nav>
 
+<div class="odia-modal-backdrop" id="odiaModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="odiaModalTitle"><div class="odia-modal"><div class="odia-modal-head" id="odiaModalTitle">🔴 OdiaTube</div><div class="odia-modal-message" id="odiaModalMessage"></div><input class="odia-modal-input" id="odiaModalInput" type="text" maxlength="300" placeholder="Type here..."><div class="odia-modal-actions"><button class="odia-modal-cancel" id="odiaModalCancel">Cancel</button><button class="odia-modal-ok" id="odiaModalOk">OK</button></div></div></div>
 <script>
+function odiaModal(message,type="alert"){return new Promise(resolve=>{const back=document.getElementById("odiaModalBackdrop"),input=document.getElementById("odiaModalInput"),ok=document.getElementById("odiaModalOk"),cancel=document.getElementById("odiaModalCancel");document.getElementById("odiaModalMessage").textContent=message;input.style.display=type==="prompt"?"block":"none";input.value="";cancel.style.display=type==="alert"?"none":"block";ok.textContent=type==="confirm"?"Yes":"OK";back.classList.add("show");if(type==="prompt")input.focus();const finish=value=>{back.classList.remove("show");ok.onclick=null;cancel.onclick=null;resolve(value)};ok.onclick=()=>finish(type==="prompt"?input.value:(type==="confirm"?true:true));cancel.onclick=()=>finish(type==="prompt"?null:false);});}
+function odiaAlert(message){odiaModal(message,"alert");}
 const categories = ["All","Nature","Food","Travel","Shayari","Animals","Photography","Village Life","Sports","Lifestyle","Art","Technology","Education","Business","Vehicles","Funny","Other"];
 let selectedCategory="All";
 let photos=[
@@ -134,32 +164,27 @@ function renderPhotos(){
   feed.appendChild(card);
  });
 }
-function deletePhoto(id){
- const photo=photos.find(p=>p.id===id);
- if(!photo)return;
- if(photo.ownerId!==currentUserId){alert("You can delete only your own photos.");return}
- if(!confirm("Are you sure you want to delete this photo?"))return;
- photos=photos.filter(p=>p.id!==id);
- delete comments[id];
- renderPhotos();renderChannels();updateProfile();
- alert("Your photo was removed from this demo.");
+async function deletePhoto(id){
+ const photo=photos.find(p=>p.id===id);if(!photo)return;
+ if(photo.ownerId!==currentUserId){odiaAlert("You can delete only your own photos.");return}
+ if(!await odiaModal("Are you sure you want to delete this photo?","confirm"))return;
+ photos=photos.filter(p=>p.id!==id);delete comments[id];renderPhotos();renderChannels();updateProfile();odiaAlert("Your photo was removed from this demo.");
 }
 function toggleComments(id){
  const photo=photos.find(p=>p.id===id);if(!photo)return;
- if(photo.ownerId!==currentUserId){alert("Only the photo owner can change comment settings.");return}
+ if(photo.ownerId!==currentUserId){odiaAlert("Only the photo owner can change comment settings.");return}
  photo.commentsEnabled=photo.commentsEnabled===false;
  renderPhotos();
 }
-function reportPhoto(id){
+async function reportPhoto(id){
  const photo=photos.find(p=>p.id===id);if(!photo)return;
- const reason=prompt("Why are you reporting this photo?\n1. Nudity or sexual content\n2. Harassment or hate\n3. Violence or harmful content\n4. Spam or fake photo\n5. Copyright\n6. Other");
+ const reason=await odiaModal("Why are you reporting this photo?\n1. Nudity or sexual content\n2. Harassment or hate\n3. Violence or harmful content\n4. Spam or fake photo\n5. Copyright\n6. Other","prompt");
  if(!reason||!reason.trim())return;
- // Demo only: reports are not sent to an admin until a secure backend is connected.
- alert("Report submitted in this demo. In the live app, this report must be sent to the OdiaTube admin for review.");
+ odiaAlert("Report submitted in this demo. In the live app, this report must be sent to the OdiaTube admin for review.");
 }
 function toggleLike(id){const photo=photos.find(p=>p.id===id);if(!photo)return;photo.liked=!photo.liked;photo.likes+=photo.liked?1:-1;renderPhotos()}
-function addComment(id){const comment=prompt("Write your comment:");if(!comment||!comment.trim())return;const photo=photos.find(p=>p.id===id);if(!photo||photo.commentsEnabled===false){alert("Comments are turned off for this photo.");return}if(!comments[id])comments[id]=[];comments[id].push(comment.trim());renderPhotos()}
-function sharePhoto(id){const photo=photos.find(p=>p.id===id);if(!photo)return;const text=photo.caption+" - OdiaTube";if(navigator.share)navigator.share({title:"OdiaTube",text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert("Copied!"));else alert(text)}
+async function addComment(id){const comment=await odiaModal("Write your comment:","prompt");if(!comment||!comment.trim())return;const photo=photos.find(p=>p.id===id);if(!photo||photo.commentsEnabled===false){odiaAlert("Comments are turned off for this photo.");return}if(!comments[id])comments[id]=[];comments[id].push(comment.trim());renderPhotos()}
+function sharePhoto(id){const photo=photos.find(p=>p.id===id);if(!photo)return;const text=photo.caption+" - OdiaTube";if(navigator.share)navigator.share({title:"OdiaTube",text}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>odiaAlert("Copied!"));else odiaAlert(text)}
 function toggleSubscribe(creator){if(subscriptions.includes(creator))subscriptions=subscriptions.filter(n=>n!==creator);else subscriptions.push(creator);renderPhotos();renderChannels();renderSubscriptions()}
 async function compressPhoto(file){
  if(!file.type.startsWith("image/"))throw new Error("Only image files are allowed.");
@@ -189,20 +214,20 @@ async function prepareSelectedFile(file){
  try{
   preparedPhoto=await compressPhoto(file);preview.src=URL.createObjectURL(preparedPhoto);preview.style.display="block";
   info.textContent="Ready: "+(preparedPhoto.size/1024).toFixed(1)+" KB (within 200 KB).";
- }catch(error){info.textContent=error.message;alert(error.message)}
+ }catch(error){info.textContent=error.message;odiaAlert(error.message)}
 }
 document.getElementById("cameraFile").addEventListener("change",e=>{document.getElementById("photoFile").value="";prepareSelectedFile(e.target.files[0])});
 document.getElementById("photoFile").addEventListener("change",e=>{document.getElementById("cameraFile").value="";prepareSelectedFile(e.target.files[0])});
 async function uploadPhoto(){
  const file=document.getElementById("cameraFile").files[0]||document.getElementById("photoFile").files[0];
  const caption=document.getElementById("photoCaption").value.trim();const category=document.getElementById("uploadCategory").value;
- if(!file){alert("Please take a photo or choose one from Gallery.");return}
+ if(!file){odiaAlert("Please take a photo or choose one from Gallery.");return}
  if(!preparedPhoto){await prepareSelectedFile(file);if(!preparedPhoto)return}
- if(preparedPhoto.size>200*1024){alert("200 KB ru adhika nebani.");return}
+ if(preparedPhoto.size>200*1024){odiaAlert("200 KB ru adhika nebani.");return}
  const reader=new FileReader();
  reader.onload=event=>{
   photos.unshift({id:Date.now(),creator:"OdiaTube User",ownerId:currentUserId,category,caption:caption||"My new photo 📸",image:event.target.result,likes:0,liked:false,views:0,commentsEnabled:true});
-  alert("Photo added to this demo feed. It is not uploaded online yet.");
+  odiaAlert("Photo added to this demo feed. It is not uploaded online yet.");
   document.getElementById("cameraFile").value="";document.getElementById("photoFile").value="";document.getElementById("photoCaption").value="";document.getElementById("photoPreview").style.display="none";document.getElementById("sizeInfo").textContent="Photo will be compressed to 200 KB or less before upload.";preparedPhoto=null;
   selectedCategory="All";createCategories();renderPhotos();showPage("home");updateProfile();
  };
@@ -214,18 +239,58 @@ function renderChannels(){
 }
 function renderSubscriptions(){const list=document.getElementById("subscriptionList");list.innerHTML="";if(!subscriptions.length){list.innerHTML='<div class="empty">No subscriptions yet</div>';return}subscriptions.forEach(name=>{const div=document.createElement("div");div.className="channel-card";div.innerHTML=`<div class="avatar">👤</div><b>${escapeHTML(name)}</b>`;list.appendChild(div)})}
 function updateProfile(){const mine=photos.filter(p=>p.creator==="OdiaTube User");const totalViews=mine.reduce((sum,p)=>sum+(p.views||0),0);document.getElementById("profileStats").textContent="Photos: "+mine.length+" | Subscriptions: "+subscriptions.length;document.getElementById("creatorViews").textContent="👁️ Your Photo Views: "+totalViews+" (Demo)"}
+// Demo payment settings. Real earnings and payment requests must be verified by a secure backend.
+let creatorEarnings = 0;
+let withdrawalRequested = false;
+function updatePaymentUI(){
+ const balance=document.getElementById("creatorBalance");
+ const button=document.getElementById("withdrawButton");
+ if(!balance||!button)return;
+ balance.textContent="₹"+Math.floor(creatorEarnings).toLocaleString("en-IN");
+ button.textContent="Withdraw ₹"+Math.floor(creatorEarnings).toLocaleString("en-IN");
+ button.disabled=creatorEarnings<1000||withdrawalRequested;
+ if(creatorEarnings<1000){
+  document.getElementById("withdrawRule").textContent="Your balance is below ₹1,000. Withdraw button will unlock at ₹1,000.";
+ }else{
+  document.getElementById("withdrawRule").textContent="Minimum ₹1,000 reached. You can submit a withdrawal request.";
+ }
+}
+function savePaymentDetails(type){
+ if(type==="bank"){
+  const holder=document.getElementById("bankHolder").value.trim();
+  const account=document.getElementById("bankAccount").value.trim();
+  const ifsc=document.getElementById("bankIfsc").value.trim().toUpperCase();
+  if(!holder||!account||!ifsc){odiaAlert("Please enter account holder name, account number and IFSC.");return}
+  odiaAlert("Bank details checked in this demo only. They have NOT been securely saved or sent.");
+ }else{
+  const upi=document.getElementById("upiId").value.trim();
+  if(!/^[\w.\-]+@[\w]+$/.test(upi)){odiaAlert("Please enter a valid UPI ID, for example name@upi.");return}
+  odiaAlert("UPI ID checked in this demo only. It has NOT been securely saved or sent.");
+ }
+}
+function requestWithdrawal(){
+ if(creatorEarnings<1000){odiaAlert("₹1,000 ru kam achhi. Withdraw heba nahi.");return}
+ if(withdrawalRequested){odiaAlert("Your withdrawal request is already pending.");return}
+ const hasBank=document.getElementById("bankHolder").value.trim()&&document.getElementById("bankAccount").value.trim()&&document.getElementById("bankIfsc").value.trim();
+ const hasUpi=document.getElementById("upiId").value.trim();
+ if(!hasBank&&!hasUpi){odiaAlert("Please add Bank Details or UPI ID first.");return}
+ withdrawalRequested=true;
+ document.getElementById("paymentStatus").textContent="Payment status: Demo request submitted. AdMob payment received and Admin verification are required before creator payment.";
+ updatePaymentUI();
+ odiaAlert("Withdrawal request recorded in this demo only. Real payment is not sent.");
+}
 function showPage(page,button){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(page).classList.add("active");
  document.querySelectorAll(".nav-btn").forEach(btn=>btn.classList.remove("active"));if(button)button.classList.add("active");
- if(page==="channels")renderChannels();if(page==="subscriptions")renderSubscriptions();if(page==="profile")updateProfile();window.scrollTo(0,0);
+ if(page==="channels")renderChannels();if(page==="subscriptions")renderSubscriptions();if(page==="profile"){updateProfile();updatePaymentUI()}window.scrollTo(0,0);
 }
-function demoLogin(){alert("This is only a demo login screen. To enable real Google or mobile OTP login, add your Firebase project configuration and enable Authentication providers in Firebase Console.")}
+function demoLogin(){odiaAlert("This is only a demo login screen. To enable real Google or mobile OTP login, add your Firebase project configuration and enable Authentication providers in Firebase Console.")}
 function downloadPhoto(id){
  const photo=photos.find(p=>p.id===id);if(!photo)return;
  const a=document.createElement("a");a.href=photo.image;a.download="odiatube-photo-"+id+".jpg";document.body.appendChild(a);a.click();a.remove();
 }
 document.getElementById("searchBox").addEventListener("input",renderPhotos);
-createCategories();createUploadCategories();renderPhotos();renderChannels();renderSubscriptions();updateProfile();
+createCategories();createUploadCategories();renderPhotos();renderChannels();renderSubscriptions();updateProfile();updatePaymentUI();
 </script>
 </body>
 </html>
