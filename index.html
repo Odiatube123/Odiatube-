@@ -15,7 +15,8 @@ body{margin:0;background:#f5f5f5;color:#222;font-family:Arial,sans-serif;padding
 header{height:60px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;position:sticky;top:0;z-index:10;gap:8px;border-bottom:1px solid #eee}
 .logo{font-size:22px;font-weight:bold;color:#e60023}
 .search{width:40%;min-width:90px;border:1px solid #ddd;border-radius:25px;padding:9px}
-.page{display:none}.page.active{display:block}
+.page{display:none}
+.page.active{display:block}
 .category-container{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#fff}
 .cat-btn{background:#fff;border:2px solid #ddd;border-radius:30px;padding:9px 13px;font-size:14px}
 .cat-btn.active{border-color:#222;font-weight:bold}
@@ -40,6 +41,7 @@ header{height:60px;background:#fff;display:flex;align-items:center;justify-conte
 .primary-btn,.secondary-btn{width:100%;padding:12px;border:0;border-radius:8px;margin-top:8px;font-size:16px}
 .primary-btn{background:#e60023;color:#fff}
 .secondary-btn{background:#333;color:#fff}
+button:disabled{opacity:.55}
 .bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:65px;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;z-index:20}
 .nav-btn{border:0;background:none;color:#666;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
 .nav-btn span{font-size:21px}
@@ -60,9 +62,10 @@ header{height:60px;background:#fff;display:flex;align-items:center;justify-conte
 .modal input{width:100%;padding:12px;margin-top:12px}
 .modal-actions{display:flex;gap:10px;margin-top:15px}
 .modal-actions button{flex:1;padding:11px;border:0;border-radius:8px}
-.filter-row{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px}
+.filter-row{display:none;gap:7px;overflow-x:auto;padding:5px 0 12px}
 .filter-btn{white-space:nowrap;border:1px solid #ccc;background:#fff;border-radius:20px;padding:8px 12px}
 .filter-btn.active{border:2px solid #e60023;color:#e60023}
+.camera-video{width:100%;max-height:420px;object-fit:cover;border-radius:10px;background:#111;display:none;margin:10px 0}
 .small{font-size:12px;color:#666}
 </style>
 </head>
@@ -70,123 +73,137 @@ header{height:60px;background:#fff;display:flex;align-items:center;justify-conte
 <body>
 
 <header>
-<div class="logo">OdiaTube</div>
-<input class="search" id="searchBox" placeholder="Search photos...">
-<button aria-label="Profile" onclick="showPage('profile')">👤</button>
+  <div class="logo">OdiaTube</div>
+  <input class="search" id="searchBox" placeholder="Search photos...">
+  <button aria-label="Profile" onclick="showPage('profile')">👤</button>
 </header>
 
 <section id="home" class="page active">
-<div class="category-container" id="categoryButtons"></div>
-<div class="feed" id="photoFeed"></div>
+  <div class="category-container" id="categoryButtons"></div>
+  <div class="feed" id="photoFeed"></div>
 </section>
 
 <section id="upload" class="page">
 <div class="upload-box">
-<h2>📸 Upload Photo</h2>
+  <h2>📸 Upload Photo</h2>
 
-<!-- Filter camera upare -->
-<label><b>✨ Choose Photo Filter</b></label>
-<div class="filter-row" id="filterButtons"></div>
-<div class="note">Beauty effect photo ku soft o bright kariba. Eha free effect, prakruta AI face detection nuhe.</div>
+  <label><b>📷 Live Camera</b></label>
+  <button class="primary-btn" id="cameraToggle" onclick="toggleCamera()">📷 Camera ON</button>
 
-<label>Take photo with camera</label>
-<input type="file" id="cameraFile" accept="image/*" capture="environment">
+  <video id="cameraView" class="camera-video" autoplay playsinline></video>
 
-<label>Choose photo from Gallery</label>
-<input type="file" id="photoFile" accept="image/*">
+  <div class="filter-row" id="filterButtons"></div>
 
-<div class="note">Photo upload purbaru 200 KB ba kam ku compress heba.</div>
-<img id="photoPreview" class="preview" alt="Photo preview">
-<div id="sizeInfo" class="note">Photo select karantu. Maximum 200 KB.</div>
+  <button class="secondary-btn" id="captureButton" onclick="capturePhoto()" style="display:none">
+    📸 Take Photo
+  </button>
 
-<label>Photo Caption</label>
-<textarea id="photoCaption" placeholder="Write something..."></textarea>
+  <div class="note">Camera ON କରି Filter ବାଛନ୍ତୁ। ତା'ପରେ Take Photo ଦବାନ୍ତୁ।</div>
 
-<label>Category</label>
-<select id="uploadCategory"></select>
+  <label><b>Choose photo from Gallery</b></label>
+  <input type="file" id="photoFile" accept="image/*">
 
-<button class="primary-btn" id="publishButton" onclick="uploadPhoto()">Publish Photo</button>
+  <div class="note">Photo upload ପୂର୍ବରୁ 200 KB ବା କମ୍ କୁ compress ହେବ।</div>
+
+  <img id="photoPreview" class="preview" alt="Photo preview">
+  <div id="sizeInfo" class="note">Photo select କରନ୍ତୁ। Maximum 200 KB.</div>
+
+  <label>Photo Caption</label>
+  <textarea id="photoCaption" placeholder="Write something..."></textarea>
+
+  <label>Category</label>
+  <select id="uploadCategory"></select>
+
+  <button class="primary-btn" id="publishButton" onclick="uploadPhoto()">Publish Photo</button>
 </div>
 </section>
 
 <section id="channels" class="page">
-<h2 style="padding:15px">Creator Channels</h2>
-<div id="channelList"></div>
+  <h2 style="padding:15px">Creator Channels</h2>
+  <div id="channelList"></div>
 </section>
 
 <section id="subscriptions" class="page">
-<h2 style="padding:15px">My Subscriptions</h2>
-<div id="subscriptionList"></div>
+  <h2 style="padding:15px">My Subscriptions</h2>
+  <div id="subscriptionList"></div>
 </section>
 
 <section id="profile" class="page">
 <div class="profile-box" style="text-align:center">
-<div class="profile-avatar" id="profileAvatar">👤</div>
-<h2>OdiaTube User</h2>
-<p id="profileStats">Photos: 0</p>
-<div class="note" id="creatorViews">👁️ Your Photo Views: 0</div>
-<label>Choose profile photo</label>
-<input type="file" id="profilePhotoFile" accept="image/*">
-<button class="secondary-btn" onclick="removeProfilePhoto()">Remove profile photo</button>
-<button class="primary-btn" onclick="showPage('upload')">Upload Photo</button>
-<button class="secondary-btn" onclick="demoLogin()">Login / Sign up (Demo)</button>
+  <div class="profile-avatar" id="profileAvatar">👤</div>
+  <h2>OdiaTube User</h2>
+  <p id="profileStats">Photos: 0</p>
+  <div class="note" id="creatorViews">👁️ Your Photo Views: 0</div>
 
-<div class="payment-panel">
-<h3>💰 Creator Earnings & Payment</h3>
-<div class="payment-balance">
-<span>Available earnings (Demo)</span>
-<strong id="creatorBalance">₹0</strong>
-</div>
-<p id="withdrawRule" class="note">₹1,000 ru kam hele Withdraw heba nahi.</p>
-<h4>Bank Details</h4>
-<input id="bankHolder" placeholder="Account holder name">
-<input id="bankAccount" placeholder="Bank account number">
-<input id="bankIfsc" placeholder="IFSC code">
-<button class="secondary-btn" onclick="savePaymentDetails('bank')">Save Bank Details (Demo)</button>
-<h4>UPI ID</h4>
-<input id="upiId" placeholder="name@upi">
-<button class="secondary-btn" onclick="savePaymentDetails('upi')">Save UPI ID (Demo)</button>
-<button class="primary-btn" id="withdrawButton" onclick="requestWithdrawal()" disabled>Withdraw ₹0</button>
-<div id="paymentStatus" class="note">Demo only. Real payment system connected nuhe.</div>
-</div>
+  <label>Choose profile photo</label>
+  <input type="file" id="profilePhotoFile" accept="image/*">
+
+  <button class="secondary-btn" onclick="removeProfilePhoto()">Remove profile photo</button>
+  <button class="primary-btn" onclick="showPage('upload')">Upload Photo</button>
+  <button class="secondary-btn" onclick="demoLogin()">Login / Sign up (Demo)</button>
+
+  <div class="payment-panel">
+    <h3>💰 Creator Earnings & Payment</h3>
+    <div class="payment-balance">
+      <span>Available earnings (Demo)</span>
+      <strong id="creatorBalance">₹0</strong>
+    </div>
+    <p id="withdrawRule" class="note">₹1,000 ରୁ କମ୍ ହେଲେ Withdraw ହେବ ନାହିଁ।</p>
+
+    <h4>Bank Details</h4>
+    <input id="bankHolder" placeholder="Account holder name">
+    <input id="bankAccount" placeholder="Bank account number">
+    <input id="bankIfsc" placeholder="IFSC code">
+    <button class="secondary-btn" onclick="savePaymentDetails('bank')">Save Bank Details (Demo)</button>
+
+    <h4>UPI ID</h4>
+    <input id="upiId" placeholder="name@upi">
+    <button class="secondary-btn" onclick="savePaymentDetails('upi')">Save UPI ID (Demo)</button>
+
+    <button class="primary-btn" id="withdrawButton" onclick="requestWithdrawal()" disabled>Withdraw ₹0</button>
+    <div id="paymentStatus" class="note">Demo only. Real payment system connected nuhe.</div>
+  </div>
 </div>
 </section>
 
 <nav class="bottom-nav">
-<button class="nav-btn active" onclick="showPage('home',this)"><span>🏠</span>Home</button>
-<button class="nav-btn" onclick="showPage('channels',this)"><span>👥</span>Channels</button>
-<button class="nav-btn" onclick="showPage('upload',this)"><span>➕</span>Upload</button>
-<button class="nav-btn" onclick="showPage('subscriptions',this)"><span>🔔</span>Subscriptions</button>
-<button class="nav-btn" onclick="showPage('profile',this)"><span>👤</span>Profile</button>
+  <button class="nav-btn active" onclick="showPage('home',this)"><span>🏠</span>Home</button>
+  <button class="nav-btn" onclick="showPage('channels',this)"><span>👥</span>Channels</button>
+  <button class="nav-btn" onclick="showPage('upload',this)"><span>➕</span>Upload</button>
+  <button class="nav-btn" onclick="showPage('subscriptions',this)"><span>🔔</span>Subscriptions</button>
+  <button class="nav-btn" onclick="showPage('profile',this)"><span>👤</span>Profile</button>
 </nav>
 
 <div class="modal-bg" id="modalBg">
-<div class="modal">
-<h3>🔴 OdiaTube</h3>
-<div id="modalMessage"></div>
-<input id="modalInput" style="display:none">
-<div class="modal-actions">
-<button id="modalCancel">Cancel</button>
-<button id="modalOK" style="background:#e60023;color:white">OK</button>
-</div>
-</div>
+  <div class="modal">
+    <h3>🔴 OdiaTube</h3>
+    <div id="modalMessage"></div>
+    <input id="modalInput" style="display:none">
+    <div class="modal-actions">
+      <button id="modalCancel">Cancel</button>
+      <button id="modalOK" style="background:#e60023;color:white">OK</button>
+    </div>
+  </div>
 </div>
 
 <script>
 const CLOUDINARY_CLOUD_NAME="asfgxhaq";
 const CLOUDINARY_UPLOAD_PRESET="odiatube";
 
-const CATEGORIES=["All","Nature","Food","Travel","Fashion","Festival","Animals","Photography","Village Life","Sports"];
+const CATEGORIES=[
+ "All","Nature","Food","Travel","Fashion","Festival",
+ "Animals","Photography","Village Life","Sports"
+];
 
 const FILTERS=[
-["Original","none"],
-["Bright","brightness(1.12) saturate(1.12)"],
-["Warm","sepia(.18) saturate(1.2)"],
-["Vivid","saturate(1.35) contrast(1.05)"],
-["Soft","brightness(1.05) contrast(.92)"],
-["Beauty ✨","brightness(1.08) saturate(1.12) contrast(.96)"],
-["Mono","grayscale(1)"],
-["Cool","hue-rotate(12deg) saturate(1.08)"]
+ ["Original","none"],
+ ["Bright","brightness(1.12) saturate(1.12)"],
+ ["Warm","sepia(.18) saturate(1.2)"],
+ ["Vivid","saturate(1.35) contrast(1.05)"],
+ ["Soft","brightness(1.05) contrast(.92)"],
+ ["Beauty ✨","brightness(1.08) saturate(1.12) contrast(.96)"],
+ ["Mono","grayscale(1)"],
+ ["Cool","hue-rotate(12deg) saturate(1.08)"]
 ];
 
 let photos=JSON.parse(localStorage.getItem("odia_photos")||"[]");
@@ -198,21 +215,47 @@ let selectedFile=null;
 let pendingBlob=null;
 let pendingDataUrl="";
 let creatorEarnings=Number(localStorage.getItem("odia_earnings")||0);
+let cameraStream=null;
 
 const $=id=>document.getElementById(id);
 
-function savePhotos(){localStorage.setItem("odia_photos",JSON.stringify(photos))}
-function saveSubs(){localStorage.setItem("odia_subs",JSON.stringify(subscriptions))}
+function savePhotos(){
+ localStorage.setItem("odia_photos",JSON.stringify(photos));
+}
+function saveSubs(){
+ localStorage.setItem("odia_subs",JSON.stringify(subscriptions));
+}
+
+function stopLiveCamera(){
+ if(cameraStream){
+  cameraStream.getTracks().forEach(track=>track.stop());
+  cameraStream=null;
+ }
+ const video=$("cameraView");
+ if(video){
+  video.srcObject=null;
+  video.style.display="none";
+ }
+ if($("cameraToggle"))$("cameraToggle").textContent="📷 Camera ON";
+ if($("captureButton"))$("captureButton").style.display="none";
+ if($("filterButtons"))$("filterButtons").style.display="none";
+}
 
 function showPage(id,btn){
  const page=$(id);
  if(!page)return;
+
+ if(id!=="upload")stopLiveCamera();
+
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  page.classList.add("active");
+
  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
  if(btn)btn.classList.add("active");
  else{
-  let b=[...document.querySelectorAll(".nav-btn")].find(x=>x.getAttribute("onclick").includes("'"+id+"'"));
+  let b=[...document.querySelectorAll(".nav-btn")].find(
+   x=>x.getAttribute("onclick").includes("'"+id+"'")
+  );
   if(b)b.classList.add("active");
  }
 }
@@ -236,13 +279,19 @@ function createCategories(){
   let b=document.createElement("button");
   b.className="cat-btn"+(c===activeCategory?" active":"");
   b.textContent=c;
-  b.onclick=()=>{activeCategory=c;createCategories();renderPhotos()};
+  b.onclick=()=>{
+   activeCategory=c;
+   createCategories();
+   renderPhotos();
+  };
   $("categoryButtons").appendChild(b);
  });
 }
 
 function createUploadCategories(){
- $("uploadCategory").innerHTML=CATEGORIES.filter(c=>c!=="All").map(c=>`<option>${c}</option>`).join("");
+ $("uploadCategory").innerHTML=CATEGORIES
+  .filter(c=>c!=="All")
+  .map(c=>`<option>${c}</option>`).join("");
 }
 
 function createFilters(){
@@ -251,13 +300,79 @@ function createFilters(){
   let b=document.createElement("button");
   b.className="filter-btn"+(css===selectedFilter?" active":"");
   b.textContent=name;
+
   b.onclick=async()=>{
    selectedFilter=css;
    createFilters();
+
+   if(cameraStream)$("cameraView").style.filter=selectedFilter;
    if(selectedFile)await processSelectedPhoto();
   };
+
   $("filterButtons").appendChild(b);
  });
+}
+
+async function toggleCamera(){
+ if(cameraStream){
+  stopLiveCamera();
+  return;
+ }
+
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  alertO("Camera support painahanti. HTTPS browser re kholantu.");
+  return;
+ }
+
+ try{
+  cameraStream=await navigator.mediaDevices.getUserMedia({
+   video:{facingMode:{ideal:"environment"}},
+   audio:false
+  });
+
+  const video=$("cameraView");
+  video.srcObject=cameraStream;
+  video.style.display="block";
+  video.style.filter=selectedFilter;
+
+  await video.play();
+
+  $("cameraToggle").textContent="⏹ Camera OFF";
+  $("captureButton").style.display="block";
+  $("filterButtons").style.display="flex";
+  createFilters();
+
+ }catch(error){
+  stopLiveCamera();
+  alertO("Camera kholiparilani. Browser re Camera Permission Allow karantu.");
+ }
+}
+
+function capturePhoto(){
+ const video=$("cameraView");
+
+ if(!cameraStream||!video.videoWidth){
+  alertO("Prathame Camera ON karantu.");
+  return;
+ }
+
+ const canvas=document.createElement("canvas");
+ canvas.width=video.videoWidth;
+ canvas.height=video.videoHeight;
+
+ const ctx=canvas.getContext("2d");
+ ctx.filter="none";
+ ctx.drawImage(video,0,0,canvas.width,canvas.height);
+
+ canvas.toBlob(blob=>{
+  if(!blob){
+   alertO("Photo uthiparilani.");
+   return;
+  }
+
+  const file=new File([blob],"odiatube-camera.jpg",{type:"image/jpeg"});
+  handlePhoto(file);
+ },"image/jpeg",0.95);
 }
 
 function bytesText(n){
@@ -266,15 +381,26 @@ function bytesText(n){
 
 function loadImage(file){
  return new Promise((resolve,reject)=>{
-  let u=URL.createObjectURL(file),img=new Image();
-  img.onload=()=>{URL.revokeObjectURL(u);resolve(img)};
-  img.onerror=()=>{URL.revokeObjectURL(u);reject(new Error("Photo open heiparilani"))};
+  let u=URL.createObjectURL(file);
+  let img=new Image();
+
+  img.onload=()=>{
+   URL.revokeObjectURL(u);
+   resolve(img);
+  };
+  img.onerror=()=>{
+   URL.revokeObjectURL(u);
+   reject(new Error("Photo open heiparilani."));
+  };
   img.src=u;
  });
 }
 
 async function compressPhoto(file,filter=selectedFilter){
- if(!file.type.startsWith("image/"))throw new Error("Image photo select karantu.");
+ if(!file.type.startsWith("image/")){
+  throw new Error("Image photo select karantu.");
+ }
+
  const img=await loadImage(file);
  let scale=Math.min(1,2200/Math.max(img.width,img.height));
  let canvas=document.createElement("canvas");
@@ -284,21 +410,27 @@ async function compressPhoto(file,filter=selectedFilter){
  for(let resize=0;resize<12;resize++){
   canvas.width=Math.max(1,Math.round(img.width*scale));
   canvas.height=Math.max(1,Math.round(img.height*scale));
+
   ctx.filter=filter;
   ctx.drawImage(img,0,0,canvas.width,canvas.height);
   ctx.filter="none";
 
   for(let quality=.88;quality>=.2;quality-=.07){
-   blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",quality));
+   blob=await new Promise(resolve=>
+    canvas.toBlob(resolve,"image/jpeg",quality)
+   );
+
    if(blob&&blob.size<=200*1024)return blob;
   }
   scale*=.82;
  }
+
  throw new Error("Photo ku 200 KB bhitare compress kariba sambhaba hela nahi.");
 }
 
 async function processSelectedPhoto(){
  if(!selectedFile)return;
+
  $("sizeInfo").textContent="Filter apply o compress heuchhi...";
  $("photoPreview").style.display="none";
  pendingBlob=null;
@@ -306,6 +438,7 @@ async function processSelectedPhoto(){
 
  try{
   pendingBlob=await compressPhoto(selectedFile,selectedFilter);
+
   pendingDataUrl=await new Promise((resolve,reject)=>{
    let r=new FileReader();
    r.onload=()=>resolve(r.result);
@@ -317,6 +450,7 @@ async function processSelectedPhoto(){
   $("photoPreview").style.display="block";
   $("photoPreview").style.filter="none";
   $("sizeInfo").textContent="Upload size: "+bytesText(pendingBlob.size)+" ✅";
+
  }catch(e){
   $("sizeInfo").textContent=e.message;
   alertO(e.message);
@@ -329,7 +463,6 @@ async function handlePhoto(file){
  await processSelectedPhoto();
 }
 
-$("cameraFile").onchange=e=>handlePhoto(e.target.files[0]);
 $("photoFile").onchange=e=>handlePhoto(e.target.files[0]);
 
 async function uploadPhoto(){
@@ -351,8 +484,10 @@ async function uploadPhoto(){
   );
 
   const result=await response.json();
-  if(!response.ok||!result.secure_url)
+
+  if(!response.ok||!result.secure_url){
    throw new Error(result.error?.message||"Upload hela nahi.");
+  }
 
   const item={
    id:Date.now(),
@@ -369,17 +504,18 @@ async function uploadPhoto(){
   savePhotos();
 
   $("photoCaption").value="";
-  $("cameraFile").value="";
   $("photoFile").value="";
   selectedFile=null;
   pendingBlob=null;
   pendingDataUrl="";
+  $("photoPreview").src="";
   $("photoPreview").style.display="none";
   $("sizeInfo").textContent="Photo select karantu. Maximum 200 KB.";
 
+  stopLiveCamera();
   renderAll();
   showPage("home");
-  alertO("Photo upload hela! Eha ebe ehi device re save heichi.");
+  alertO("Photo upload hela!");
 
  }catch(e){
   alertO(e.message);
@@ -397,9 +533,14 @@ function escapeHTML(s){
 
 function renderPhotos(){
  let q=$("searchBox").value.toLowerCase();
+
  let list=photos.filter(p=>
   (activeCategory==="All"||p.category===activeCategory)&&
-  ((p.caption||"").toLowerCase().includes(q)||(p.category||"").toLowerCase().includes(q))
+  (
+   (p.caption||"").toLowerCase().includes(q)||
+   (p.category||"").toLowerCase().includes(q)||
+   (p.creator||"").toLowerCase().includes(q)
+  )
  );
 
  $("photoFeed").innerHTML="";
@@ -415,7 +556,12 @@ function renderPhotos(){
 
   let top=document.createElement("div");
   top.className="creator";
-  top.innerHTML='<div class="avatar">👤</div><div class="creator-info"><div class="creator-name">'+escapeHTML(p.creator||"OdiaTube User")+'</div><div class="creator-category">'+escapeHTML(p.category||"")+'</div></div>';
+  top.innerHTML=
+   '<div class="avatar">👤</div>'+
+   '<div class="creator-info">'+
+   '<div class="creator-name">'+escapeHTML(p.creator||"OdiaTube User")+'</div>'+
+   '<div class="creator-category">'+escapeHTML(p.category||"")+'</div>'+
+   '</div>';
 
   let img=document.createElement("img");
   img.className="photo";
@@ -464,13 +610,25 @@ function renderChannels(){
  let names=[...new Set(photos.map(p=>p.creator||"OdiaTube User"))];
 
  $("channelList").innerHTML=names.length?
- names.map(n=>`<div class="channel-card"><div class="avatar">👤</div><div><b>${escapeHTML(n)}</b><div class="small">${photos.filter(p=>(p.creator||"OdiaTube User")===n).length} photo posts</div></div><button class="follow-btn" onclick="toggleSub('${escapeHTML(n)}')">${subscriptions.includes(n)?"Following":"Follow"}</button></div>`).join("") :
+ names.map(n=>
+  `<div class="channel-card">
+   <div class="avatar">👤</div>
+   <div><b>${escapeHTML(n)}</b>
+   <div class="small">${photos.filter(p=>(p.creator||"OdiaTube User")===n).length} photo posts</div></div>
+   <button class="follow-btn" onclick="toggleSub('${escapeHTML(n)}')">
+   ${subscriptions.includes(n)?"Following":"Follow"}
+   </button>
+  </div>`
+ ).join("") :
  '<div class="empty">No creator channels yet.</div>';
 }
 
 function toggleSub(name){
- if(subscriptions.includes(name))subscriptions=subscriptions.filter(x=>x!==name);
- else subscriptions.push(name);
+ if(subscriptions.includes(name)){
+  subscriptions=subscriptions.filter(x=>x!==name);
+ }else{
+  subscriptions.push(name);
+ }
  saveSubs();
  renderChannels();
  renderSubscriptions();
@@ -478,12 +636,19 @@ function toggleSub(name){
 
 function renderSubscriptions(){
  $("subscriptionList").innerHTML=subscriptions.length?
- subscriptions.map(n=>`<div class="channel-card"><div class="avatar">👤</div><b>${escapeHTML(n)}</b><button class="follow-btn" onclick="toggleSub('${escapeHTML(n)}')">Unfollow</button></div>`).join("") :
+ subscriptions.map(n=>
+  `<div class="channel-card">
+   <div class="avatar">👤</div>
+   <b>${escapeHTML(n)}</b>
+   <button class="follow-btn" onclick="toggleSub('${escapeHTML(n)}')">Unfollow</button>
+  </div>`
+ ).join("") :
  '<div class="empty">Ebe kahaku follow karinahanti.</div>';
 }
 
 function updateProfile(){
  $("profileStats").textContent="Photos: "+photos.length;
+
  let views=photos.reduce((a,p)=>a+(p.views||0),0);
  $("creatorViews").textContent="👁️ Your Photo Views: "+views;
  $("creatorBalance").textContent="₹"+creatorEarnings;
@@ -492,60 +657,81 @@ function updateProfile(){
 }
 
 function showSavedProfile(){
- if(profilePhoto)$("profileAvatar").innerHTML='<img alt="Profile photo" src="'+profilePhoto+'">';
- else $("profileAvatar").textContent="👤";
+ if(profilePhoto){
+  $("profileAvatar").innerHTML='<img alt="Profile photo" src="'+profilePhoto+'">';
+ }else{
+  $("profileAvatar").textContent="👤";
+ }
 }
 
 function removeProfilePhoto(){
  profilePhoto="";
  localStorage.removeItem("odia_profile");
  showSavedProfile();
+ $("profilePhotoFile").value="";
 }
 
 $("profilePhotoFile").onchange=async e=>{
  const file=e.target.files[0];
  if(!file)return;
+
  try{
   let blob=await compressPhoto(file,"none");
+
   profilePhoto=await new Promise(resolve=>{
    let r=new FileReader();
    r.onload=()=>resolve(r.result);
    r.readAsDataURL(blob);
   });
+
   localStorage.setItem("odia_profile",profilePhoto);
   showSavedProfile();
+
  }catch(err){
   alertO(err.message);
  }
 };
 
 function demoLogin(){
- alertO("Eha demo login. Real Firebase Authentication pare connect heba.");
+ alertO("Login / Sign up demo mode re achhi. Real account login pain Authentication backend darkar.");
 }
 
 function savePaymentDetails(type){
  if(type==="bank"){
-  if(!$("bankHolder").value||!$("bankAccount").value||!$("bankIfsc").value)
-   return alertO("Bank details pura diantu.");
+  const holder=$("bankHolder").value.trim();
+  const account=$("bankAccount").value.trim();
+  const ifsc=$("bankIfsc").value.trim();
 
-  localStorage.setItem("odia_bank_demo",JSON.stringify({
-   holder:$("bankHolder").value,
-   account:$("bankAccount").value,
-   ifsc:$("bankIfsc").value
-  }));
+  if(!holder||!account||!ifsc){
+   alertO("Bank details sabu purana karantu.");
+   return;
+  }
+
+  localStorage.setItem("odia_bank",JSON.stringify({holder,account,ifsc}));
+  $("paymentStatus").textContent="Bank details ehi device re demo bhabare save hela.";
+
  }else{
-  if(!$("upiId").value)return alertO("UPI ID diantu.");
-  localStorage.setItem("odia_upi_demo",$("upiId").value);
+  const upi=$("upiId").value.trim();
+
+  if(!upi){
+   alertO("UPI ID purana karantu.");
+   return;
+  }
+
+  localStorage.setItem("odia_upi",upi);
+  $("paymentStatus").textContent="UPI ID ehi device re demo bhabare save hela.";
  }
- alertO("Details ehi device re demo bhabare save hela.");
 }
 
 function requestWithdrawal(){
- if(creatorEarnings<1000)return alertO("Minimum withdrawal ₹1000.");
- alertO("Demo withdrawal. Real payment system connect heini.");
-}
+ if(creatorEarnings<1000){
+  alertO("Withdraw pain minimum ₹1,000 darkar.");
+  return;
+ }
 
-$("searchBox").addEventListener("input",renderPhotos);
+ $("paymentStatus").textContent="Demo withdrawal request. Real payment system connect hela nahi.";
+ alertO("Demo withdrawal request submit hela. Eha real payment nuhe.");
+}
 
 function renderAll(){
  renderPhotos();
@@ -555,10 +741,13 @@ function renderAll(){
  showSavedProfile();
 }
 
+$("searchBox").addEventListener("input",renderPhotos);
+
 createCategories();
 createUploadCategories();
 createFilters();
 renderAll();
 </script>
+
 </body>
 </html>
