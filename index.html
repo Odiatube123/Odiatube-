@@ -618,7 +618,16 @@ function renderPhotos(){
   report.className="action-btn report-btn";
   report.textContent="Report";
   report.onclick=()=>alertO("Report ସୁବିଧା Admin system ସହିତ ଯୋଡ଼ିବା ବାକି ଅଛି।");
-
+let del=document.createElement("button");
+del.className="action-btn delete-btn";
+del.textContent="🗑️ Delete";
+del.onclick=()=>{
+  if(confirm("E photo delete kariba ki?")){
+    photos=photos.filter(x=>x.id!==p.id);
+    savePhotos();
+    renderAll();
+  }
+};
   actions.append(like,views,report);
   card.append(top,img,cap,actions);
   $("photoFeed").appendChild(card);
