@@ -1,1 +1,217 @@
 
+
+<!DOCTYPE html>
+<html lang="or">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e60023">
+<title>OdiaTube Admin</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f3f3;
+ color:#222;
+}
+header{
+ background:#e60023;
+ color:white;
+ padding:18px;
+ text-align:center;
+ font-size:23px;
+ font-weight:bold;
+}
+.container{
+ max-width:500px;
+ margin:25px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ box-shadow:0 2px 10px #ddd;
+ margin-bottom:15px;
+}
+input,button{
+ width:100%;
+ padding:14px;
+ margin-top:12px;
+ border-radius:8px;
+ font-size:16px;
+}
+input{border:1px solid #ccc}
+button{
+ border:0;
+ background:#e60023;
+ color:white;
+ font-weight:bold;
+}
+.logout{background:#333}
+.hidden{display:none}
+.status{color:green;font-weight:bold}
+.error{color:red}
+h2{font-size:21px}
+</style>
+</head>
+
+<body>
+
+<header>🛡️ OdiaTube Admin</header>
+
+<div class="container">
+
+<div class="card" id="loginBox">
+<h2>Admin Login</h2>
+
+<input id="email" type="email"
+placeholder="Admin Email">
+
+<input id="password" type="password"
+placeholder="Password">
+
+<button id="loginBtn">Login</button>
+
+<p id="message"></p>
+</div>
+
+<div id="dashboard" class="hidden">
+
+<div class="card">
+<h2>Welcome Admin 👋</h2>
+<p>OdiaTube Admin Dashboard</p>
+<p class="status" id="adminStatus">
+Admin Verified
+</p>
+<button class="logout" id="logoutBtn">
+Logout
+</button>
+</div>
+
+<div class="card">
+<h2>Firebase Status</h2>
+<p id="firebaseStatus">Checking...</p>
+</div>
+
+<div class="card">
+<h2>Admin Information</h2>
+<p>Platform: OdiaTube</p>
+<p>Role: Super Admin</p>
+<p id="adminUid"></p>
+</div>
+
+</div>
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+ getDatabase,
+ ref,
+ get
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+// FIREBASE CONFIG
+
+const firebaseConfig = {
+ apiKey: "AIzaSyBi_gRyb8JLqwY1Z9yLT9ZHsrrP8gSdONU",
+ authDomain: "odiatube-ce8c6.firebaseapp.com",
+ databaseURL: "https://odiatube-ce8c6-default-rtdb.firebaseio.com",
+ projectId: "odiatube-ce8c6",
+ storageBucket: "odiatube-ce8c6.firebasestorage.app",
+ messagingSenderId: "168918303676",
+ appId: "1:168918303676:web:0450b805fe3e7dd167a1b9"
+};
+
+const ADMIN_UID = "Rpoma2nbqyXE";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+// LOGIN
+
+document.getElementById("loginBtn")
+.addEventListener("click", async () => {
+
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ message.className = "";
+ message.textContent = "Login হচ্ছে...";
+
+ try {
+   const result = await signInWithEmailAndPassword(
+     auth,email,password
+   );
+
+   if(result.user.uid !== ADMIN_UID){
+     await signOut(auth);
+     throw new Error("ଆପଣ Admin ନୁହନ୍ତି!");
+   }
+
+ } catch(error) {
+   message.className = "error";
+   message.textContent = error.message;
+ }
+});
+
+// AUTH CHECK
+
+onAuthStateChanged(auth, async (user) => {
+
+ if(user && user.uid === ADMIN_UID){
+
+   loginBox.classList.add("hidden");
+   dashboard.classList.remove("hidden");
+
+   document.getElementById("adminUid").textContent =
+   "Admin UID: " + user.uid;
+
+   try{
+     await get(ref(db, "/"));
+     document.getElementById("firebaseStatus").textContent =
+     "🟢 Firebase Connected";
+   }catch(error){
+     document.getElementById("firebaseStatus").textContent =
+     "🔴 Database access unavailable";
+   }
+
+ }else{
+
+   dashboard.classList.add("hidden");
+   loginBox.classList.remove("hidden");
+
+ }
+});
+
+// LOGOUT
+
+document.getElementById("logoutBtn")
+.addEventListener("click", async () => {
+ await signOut(auth);
+});
+
+</script>
+
+</body>
+</html>
