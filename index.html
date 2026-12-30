@@ -371,12 +371,29 @@ function renderPhotos() {
     const report = document.createElement("button"); report.className = "action-btn report-btn"; report.textContent = "Report";
     report.onclick = () => alertO("Report feature ପାଇଁ Firebase/Admin backend ଯୋଡ଼ିବା ଦରକାର। ଏହି demo ରେ report ସଞ୍ଚୟ ହୁଏନାହିଁ।");
     const del = document.createElement("button"); del.className = "action-btn delete-btn"; del.textContent = "🗑️ Delete";
-    del.onclick = () => {
-      if (confirm("E photo delete kariba ki?")) {
-        photos = photos.filter(x => x.id !== p.id); savePhotos(); renderAll();
-      }
-    };
-    actions.append(like,views,report,del);
+  del.onclick = () => {
+  if (confirm("E photo delete kariba ki?")) {
+    photos = photos.filter(x => x.id !== p.id); savePhotos(); renderAll();
+  }
+};
+actions.append(like,views,report,del);
+   del.onclick = () => {
+  confirmO("E photo delete kariba ki?", () => {
+    photos = photos.filter(x => x.id !== p.id); savePhotos(); renderAll();
+  });
+};
+const downloadBtn = document.createElement("a");
+downloadBtn.className = "action-btn";
+downloadBtn.textContent = "⬇️ Download";
+downloadBtn.href = p.image;
+downloadBtn.download = "odiatube-photo.jpg";
+downloadBtn.style.textDecoration = "none";
+downloadBtn.style.color = "#222";
+actions.append(like,views,report,del,downloadBtn); 
+  
+      
+    
+  
     card.append(top,img,cap,actions); $("photoFeed").appendChild(card);
   });
 }
