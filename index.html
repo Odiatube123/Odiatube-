@@ -509,5 +509,43 @@ savePhotos = function() {
   photosRef.set(obj);
 };
 </script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+const auth = firebase.auth();
+
+function loginWithGoogle() {
+  const provider = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider).then((res) => {
+    const user = res.user;
+    // YouTube bhali Google naa re login
+    currentUser = { name: user.displayName, email: user.email, avatar: user.photoURL };
+    localStorage.setItem('odiatube_user', JSON.stringify(currentUser));
+    if (typeof updateAuthUI === 'function') updateAuthUI();
+    if (typeof closeModal === 'function') closeModal('loginModal');
+    if (typeof renderAll === 'function') renderAll();
+    alert("Welcome " + user.displayName + "!");
+  }).catch((e) => alert(e.message));
+}
+
+// Login Modal re Google Button aapne aap lageiba
+setTimeout(() => {
+  const box = document.querySelector('#loginModal .modal-body') || document.querySelector('#loginModal');
+  if (box && !document.getElementById('googleLoginBtn')) {
+    const b = document.createElement('button');
+    b.id = 'googleLoginBtn';
+    b.textContent = 'Continue with Google';
+    b.style.cssText = 'width:100%;padding:12px;margin-top:12px;background:#fff;color:#111;border:1px solid #ddd;border-radius:999px;font-weight:700;cursor:pointer;';
+    b.onclick = loginWithGoogle;
+    box.appendChild(b);
+  }
+}, 1000);
+
+// Logout bele Google ru bi bahariba
+const oldLogout = window.logout;
+window.logout = function() {
+  auth.signOut();
+  if (oldLogout) oldLogout();
+};
+</script>
 </body>
 </html>
