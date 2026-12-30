@@ -446,7 +446,7 @@ $("profilePhotoFile").onchange = async event => {
     appStorage.setItem("odia_profile",profilePhoto); showSavedProfile(); renderPhotos();
   } catch (error) { alertO(error.message); }
 };
-function loginAccount() { alertO("Real account login pain Firebase Authentication enable o connect karibaku padiba. Ehi version re login demo matra."); }
+function loginAccount() { loginWithGoogle(); }
 function savePaymentDetails(type) {
   if (type === "bank") {
     const holder = $("bankHolder").value.trim(), account = $("bankAccount").value.trim(), ifsc = $("bankIfsc").value.trim();
