@@ -397,6 +397,14 @@ actions.append(like,views,report,del,downloadBtn);
     card.append(top,img,cap,actions); $("photoFeed").appendChild(card);
   });
 }
+  function confirmO(message, onYes) {
+  $("modalMessage").textContent = message;
+  $("modalInput").style.display = "none";
+  $("modalBg").classList.add("show");
+  $("modalCancel").style.display = "";
+  $("modalOK").onclick = () => { closeModal(); onYes(); $("modalOK").onclick = closeModal; };
+  $("modalCancel").onclick = () => { closeModal(); $("modalOK").onclick = closeModal; };
+}
 function renderChannels() {
   const names = [...new Set(photos.map(p=>p.creator||"OdiaTube User"))];
   $("channelList").innerHTML = names.length ? names.map(name => `
