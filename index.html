@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="or">
 <head>
@@ -67,12 +68,10 @@ button:disabled{opacity:.55}
   <input class="search" id="searchBox" placeholder="Search photos..." aria-label="Search photos">
   <button aria-label="Profile" onclick="showPage('profile')">👤</button>
 </header>
-
 <section id="home" class="page active">
   <div class="category-container" id="categoryButtons"></div>
   <div class="feed" id="photoFeed"></div>
 </section>
-
 <section id="upload" class="page">
 <div class="upload-box">
   <h2>📸 Upload Photo</h2>
@@ -98,7 +97,6 @@ button:disabled{opacity:.55}
   <button class="primary-btn" id="publishButton" onclick="uploadPhoto()">Publish Photo</button>
 </div>
 </section>
-
 <section id="channels" class="page">
   <h2 style="padding:15px">Creator Channels</h2><div id="channelList"></div>
 </section>
@@ -133,7 +131,6 @@ button:disabled{opacity:.55}
   </div>
 </div>
 </section>
-
 <nav class="bottom-nav">
   <button class="nav-btn active" onclick="showPage('home',this)"><span>🏠</span>Home</button>
   <button class="nav-btn" onclick="showPage('channels',this)"><span>👥</span>Channels</button>
@@ -141,7 +138,6 @@ button:disabled{opacity:.55}
   <button class="nav-btn" onclick="showPage('subscriptions',this)"><span>🔔</span>Subscriptions</button>
   <button class="nav-btn" onclick="showPage('profile',this)"><span>👤</span>Profile</button>
 </nav>
-
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <h3>🔴 OdiaTube</h3><div id="modalMessage"></div>
@@ -152,15 +148,9 @@ button:disabled{opacity:.55}
     </div>
   </div>
 </div>
-
 <script>
 "use strict";
-
-// Cloudinary unsigned upload configuration. Do not put API Secret in this file.
-const CLOUDINARY_CLOUD_NAME = "asfgxhaq";
-const CLOUDINARY_UPLOAD_PRESET = "odiatube2";
-const MAX_PHOTO_SIZE = 100 * 1024; // 100 KB
-
+const MAX_PHOTO_SIZE = 100 * 1024;
 const CATEGORIES = ["All","Nature","Food","Travel","Fashion","Festival","Animals","Photography","Village Life","Sports"];
 const FILTERS = [
  ["Original","none"],["Bright","brightness(1.12) saturate(1.12)"],
@@ -168,9 +158,7 @@ const FILTERS = [
  ["Soft","brightness(1.05) contrast(.92)"],["Beauty ✨","brightness(1.08) saturate(1.12) contrast(.96)"],
  ["Mono","grayscale(1)"],["Cool","hue-rotate(12deg) saturate(1.08)"]
 ];
-
 const $ = id => document.getElementById(id);
-// Storage fallback: the app still opens if browser storage is temporarily blocked.
 const memoryStore = Object.create(null);
 const appStorage = {
   getItem(key) { try { return window.localStorage.getItem(key); } catch (_) { return memoryStore[key] ?? null; } },
@@ -191,10 +179,8 @@ let pendingBlob = null;
 let cameraStream = null;
 let cameraFacing = "environment";
 let creatorEarnings = Number(appStorage.getItem("odia_earnings") || 0);
-
 function savePhotos(){ appStorage.setItem("odia_photos", JSON.stringify(photos)); }
 function saveSubs(){ appStorage.setItem("odia_subs", JSON.stringify(subscriptions)); }
-
 function alertO(message) {
   $("modalMessage").textContent = message;
   $("modalInput").style.display = "none";
@@ -204,7 +190,6 @@ function alertO(message) {
 function closeModal(){ $("modalBg").classList.remove("show"); $("modalCancel").style.display = ""; }
 $("modalOK").onclick = closeModal;
 $("modalCancel").onclick = closeModal;
-
 function showPage(id, btn) {
   const page = $(id); if (!page) return;
   if (id !== "upload") stopLiveCamera();
@@ -217,7 +202,6 @@ function showPage(id, btn) {
     if (nav) nav.classList.add("active");
   }
 }
-
 function createCategories() {
   $("categoryButtons").replaceChildren();
   CATEGORIES.forEach(category => {
@@ -245,7 +229,6 @@ function createFilters() {
     $("filterButtons").appendChild(button);
   });
 }
-
 function stopLiveCamera() {
   if (cameraStream) { cameraStream.getTracks().forEach(track => track.stop()); cameraStream = null; }
   $("cameraView").srcObject = null;
@@ -331,22 +314,21 @@ async function processSelectedPhoto() {
 }
 async function handlePhoto(file) { if (!file) return; selectedFile = file; await processSelectedPhoto(); }
 $("photoFile").onchange = event => handlePhoto(event.target.files[0]);
-
 async function uploadPhoto() {
   if (!pendingBlob) return alertO("ପ୍ରଥମେ Photo select କରନ୍ତୁ।");
   if (pendingBlob.size > MAX_PHOTO_SIZE) return alertO("Photo 100 KB ରୁ ଅଧିକ।");
   const button = $("publishButton");
   button.disabled = true; button.textContent = "Uploading...";
   try {
-    const form = new FormData();
-    form.append("file",pendingBlob,"odiatube-photo.jpg");
-    form.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
-    const response = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:"POST",body:form});
-    const result = await response.json();
-    if (!response.ok || !result.secure_url) throw new Error(result.error?.message || "Upload ହେଲା ନାହିଁ। Cloudinary preset ଯାଞ୍ଚ କରନ୍ତୁ।");
+    const imageUrl = await new Promise((resolve,reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(pendingBlob);
+    });
     const item = {
       id: (window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : String(Date.now()) + Math.random()),
-      image: result.secure_url, caption: $("photoCaption").value.trim(),
+      image: imageUrl, caption: $("photoCaption").value.trim(),
       category: $("uploadCategory").value, creator: "OdiaTube User",
       views: 0, likes: 0, date: new Date().toISOString()
     };
@@ -356,7 +338,7 @@ async function uploadPhoto() {
     $("photoPreview").removeAttribute("src"); $("photoPreview").style.display = "none";
     $("sizeInfo").textContent = "Photo select କରନ୍ତୁ। Maximum 100 KB.";
     stopLiveCamera(); renderAll(); showPage("home");
-    alertO("Photo Cloudinary ରେ upload ହେଲା।");
+    alertO("Photo upload hela!");
   } catch (error) { alertO(error.message); }
   finally { button.disabled = false; button.textContent = "Publish Photo"; }
 }
@@ -460,7 +442,6 @@ function requestWithdrawal() {
 }
 function renderAll() { renderPhotos(); renderChannels(); renderSubscriptions(); updateProfile(); showSavedProfile(); }
 $("searchBox").addEventListener("input",renderPhotos);
-
 try {
   createCategories(); createUploadCategories(); createFilters(); renderAll();
 } catch (error) {
