@@ -547,5 +547,16 @@ window.logout = function() {
   if (oldLogout) oldLogout();
 };
 </script>
+  <script>
+setTimeout(() => {
+  if (document.getElementById('googleBtnTop')) return;
+  const btn = document.createElement('button');
+  btn.id = 'googleBtnTop';
+  btn.textContent = '🔐 Google Login';
+  btn.onclick = loginWithGoogle;
+  btn.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:9999;padding:12px 18px;background:#fff;color:#111;border:2px solid #111;border-radius:999px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.3);';
+  document.body.appendChild(btn);
+}, 1500);
+</script>
 </body>
 </html>
