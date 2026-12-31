@@ -426,18 +426,50 @@ commentBtn.onclick = () => {
   `;
   card.appendChild(box);
 
-  document.getElementById('cSend-'+p.id).onclick = () => {
-    const inp = document.getElementById('cInput-'+p.id);
-    const txt = inp.value.trim();
-    if(txt === '') return;
-    const d = document.createElement("div");
-    d.style.cssText = "background:#fff; padding:8px 10px; border-radius:10px; margin-bottom:5px;";
-    d.innerHTML = `<b>You</b><br>${txt}`;
-    document.getElementById('cList-'+p.id).prepend(d);
-    inp.value = '';
+  document.getElementById('cSend-'+p.id).onclick = (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  const inp = document.getElementById('cInput-'+p.id);
+  const txt = inp.value.trim();
+  if(txt === '') return;
+
+  const d = document.createElement("div");
+  d.style.cssText = "background:#fff; padding:8px 10px; border-radius:10px; margin-bottom:5px;";
+  d.innerHTML = `
+    <b>You</b><br>
+    <span class="cText">${txt}</span><br>
+    <button class="editBtn" style="background:blue; color:#fff; border:none; padding:4px 8px; border-radius:5px; margin-top:5px;">✏️ Edit</button>
+    <button class="delBtn" style="background:red; color:#fff; border:none; padding:4px 8px; border-radius:5px; margin-top:5px;">🗑️ Delete</button>
+  `;
+  document.getElementById('cList-'+p.id).prepend(d);
+  inp.value = '';
+
+  // EDIT - ଭୁଲ୍ ହେଲେ ଠିକ୍ କରିବା
+  d.querySelector('.editBtn').onclick = () => {
+    const oldText = d.querySelector('.cText').innerText;
+    const newText = prompt("Comment ଠିକ୍ କର:", oldText);
+    if(newText && newText.trim() !== ''){
+      d.querySelector('.cText').innerText = newText;
+    }
+  };
+
+  // DELETE - Claim ଆସିଲେ Delete
+  d.querySelector('.delBtn').onclick = () => {
+    if(confirm("Delete କରିବା କି?")){
+      d.remove();
+    }
   };
 };
-   actions.append(like,views, commentBtn,report,del,downloadBtn,shareBtn);   
+};
+
+actions.append(like,views,commentBtn,report,del,downloadBtn,shareBtn);
+    
+    
+    
+    
+    
+
+ 
     
   
     card.append(top,img,cap,actions); $("photoFeed").appendChild(card);
