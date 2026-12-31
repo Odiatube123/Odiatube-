@@ -402,7 +402,42 @@ shareBtn.onclick = async () => {
     alert0("Link copy heigala! Ebe share karipariba");
   }
 };
-   actions.append(like,views,report,del,downloadBtn,shareBtn);   
+    const commentBtn = document.createElement("button");
+commentBtn.className = "action-btn";
+commentBtn.textContent = "💬 Comment";
+commentBtn.onclick = () => {
+  // Comment Box ଖୋଲିବ
+  let box = document.getElementById('commentBox-' + p.id);
+  if(box){
+    box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    return;
+  }
+
+  // ନୂଆ Comment Box ବନାଇବା
+  box = document.createElement("div");
+  box.id = 'commentBox-' + p.id;
+  box.style.cssText = "padding:10px; background:#f2f2f2; border-radius:10px; margin-top:8px;";
+  box.innerHTML = `
+    <div style="display:flex; gap:5px;">
+      <input type="text" id="cInput-${p.id}" placeholder="Comment lekha..." style="flex:1; padding:10px; border-radius:20px; border:1px solid #ccc;">
+      <button id="cSend-${p.id}" style="padding:10px 15px; background:#ff0000; color:#fff; border:none; border-radius:20px;">➤</button>
+    </div>
+    <div id="cList-${p.id}" style="margin-top:10px;"></div>
+  `;
+  card.appendChild(box);
+
+  document.getElementById('cSend-'+p.id).onclick = () => {
+    const inp = document.getElementById('cInput-'+p.id);
+    const txt = inp.value.trim();
+    if(txt === '') return;
+    const d = document.createElement("div");
+    d.style.cssText = "background:#fff; padding:8px 10px; border-radius:10px; margin-bottom:5px;";
+    d.innerHTML = `<b>You</b><br>${txt}`;
+    document.getElementById('cList-'+p.id).prepend(d);
+    inp.value = '';
+  };
+};
+   actions.append(like,views, commentBtn,report,del,downloadBtn,shareBtn);   
     
   
     card.append(top,img,cap,actions); $("photoFeed").appendChild(card);
