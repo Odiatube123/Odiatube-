@@ -1,647 +1,99 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="or">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#e60023">
-<title>OdiaTube - Photo Social App</title>
-<link rel="icon" type="image/jpeg" href="./IMG-20261226-WA4843.jpg">
-<link rel="apple-touch-icon" href="./IMG-20261226-WA4843.jpg">
-<link rel="manifest" href="./manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>OdiaTube</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f5f5;color:#222;font-family:Arial,sans-serif;padding-bottom:75px}
-header{height:60px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;position:sticky;top:0;z-index:10;gap:8px;border-bottom:1px solid #eee}
-.logo{font-size:22px;font-weight:bold;color:#e60023}
-.search{width:40%;min-width:90px;border:1px solid #ddd;border-radius:25px;padding:9px}
-.page{display:none}.page.active{display:block}
-.category-container{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:#fff}
-.cat-btn{background:#fff;border:2px solid #ddd;border-radius:30px;padding:9px 13px;font-size:14px}
-.cat-btn.active{border-color:#222;font-weight:bold}
-.feed{max-width:650px;margin:auto}
-.photo-card{background:#fff;margin:12px 0;border-radius:10px;overflow:hidden}
-.creator{display:flex;align-items:center;padding:12px;gap:10px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#eee;display:grid;place-items:center;overflow:hidden;flex-shrink:0}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.creator-info{flex:1;min-width:0}.creator-name{font-weight:bold}
-.creator-category{font-size:12px;color:#777;margin-top:4px}
-.follow-btn{border:0;background:#e60023;color:#fff;padding:8px 12px;border-radius:20px}
-.photo{width:100%;max-height:650px;object-fit:contain;background:#eee;display:block}
-.caption{padding:10px 13px;overflow-wrap:anywhere}
-.actions{display:flex;gap:15px;padding:10px 13px;align-items:center;flex-wrap:wrap}
-.action-btn{border:0;background:none;font-size:14px;padding:0}
-.liked,.report-btn{color:#e60023}.delete-btn{color:#b00}
-.upload-box,.profile-box{background:#fff;padding:18px;margin:14px;border-radius:12px}
-.upload-box input,.upload-box textarea,.upload-box select,.payment-panel input{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ddd;border-radius:8px;font-size:15px}
-.preview{width:100%;max-height:300px;object-fit:contain;display:none;background:#eee;border-radius:8px}
-.primary-btn,.secondary-btn{width:100%;padding:12px;border:0;border-radius:8px;margin-top:8px;font-size:16px}
-.primary-btn{background:#e60023;color:#fff}.secondary-btn{background:#333;color:#fff}
-button:disabled{opacity:.55}
-.bottom-nav{position:fixed;bottom:0;left:0;width:100%;height:65px;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;z-index:20}
-.nav-btn{border:0;background:none;color:#666;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.nav-btn span{font-size:21px}.nav-btn.active{color:#e60023}
-.channel-card{background:#fff;margin:12px;padding:15px;border-radius:10px;display:flex;align-items:center;gap:12px}
-.empty{text-align:center;padding:30px;color:#777}
-.note{font-size:13px;color:#555;line-height:1.5;background:#fff8e8;padding:10px;border-radius:8px;margin:10px 0}
-.profile-avatar{width:85px;height:85px;border-radius:50%;background:#eee;margin:auto;display:grid;place-items:center;font-size:38px;overflow:hidden}
-.profile-avatar img{width:100%;height:100%;object-fit:cover}
-.payment-panel{margin-top:20px;text-align:left;border:1px solid #eee;border-radius:12px;padding:14px}
-.payment-balance{display:flex;justify-content:space-between;background:#f7f7f7;padding:12px;border-radius:8px}
-.payment-balance strong{font-size:23px;color:green}
-#withdrawButton:disabled{background:#aaa}
-.modal-bg{display:none;position:fixed;inset:0;background:#0008;z-index:100;align-items:center;justify-content:center;padding:20px}
-.modal-bg.show{display:flex}.modal{background:#fff;padding:20px;border-radius:15px;width:min(100%,380px)}
-.modal h3{color:#e60023;margin-top:0}.modal input{width:100%;padding:12px;margin-top:12px}
-.modal-actions{display:flex;gap:10px;margin-top:15px}
-.modal-actions button{flex:1;padding:11px;border:0;border-radius:8px}
-.filter-row{display:flex;gap:7px;overflow-x:auto;padding:5px 0 12px}
-.filter-btn{white-space:nowrap;border:1px solid #ccc;background:#fff;border-radius:20px;padding:8px 12px}
-.filter-btn.active{border:2px solid #e60023;color:#e60023}
-.camera-video{width:100%;max-height:420px;object-fit:cover;border-radius:10px;background:#111;display:none;margin:10px 0}
-.small{font-size:12px;color:#666}.camera-controls{display:flex;gap:8px}.camera-controls button{flex:1}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#fff;color:#111;font-family:Arial,"Noto Sans Oriya",sans-serif}
+:root{--red:#f00035;--line:#e8e8e8}
+button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer}
+.app{width:100%;max-width:520px;margin:auto;min-height:100vh;background:#fff;padding-bottom:74px}
+.header{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 17px;background:#fff;position:sticky;top:0;z-index:10}
+.addtop{width:39px;height:39px;border:2.5px solid #111;border-radius:50%;font-size:30px;line-height:30px;font-weight:300}
+.logo{display:flex;align-items:center;gap:7px;font-size:31px;font-weight:800;letter-spacing:-1.3px}
+.logo .wheel{font-size:39px;line-height:1;color:#e5a000;text-shadow:1px 1px #9c3e00}
+.logo .odia{color:#f00035}.logo .tube{color:#080808}
+.notify{font-size:30px;position:relative;line-height:1}.badge{position:absolute;top:-8px;right:-7px;background:var(--red);color:white;font-size:13px;font-weight:bold;border-radius:50%;padding:4px 7px}
+.stories{display:flex;gap:13px;overflow-x:auto;padding:8px 10px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}.story{flex:0 0 82px;text-align:center;font-size:13px;white-space:nowrap}
+.storywrap{width:82px;height:82px;position:relative;margin:0 auto 5px;padding:4px;border-radius:50%;background:conic-gradient(#ffb000,#ff1760,#a500d8,#ffb000)}
+.storywrap img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.storyplus{position:absolute;right:-1px;bottom:0;width:31px;height:31px;border-radius:50%;background:#0879ed;color:#fff;border:3px solid white;font-size:24px;line-height:23px}
+.posthead{height:76px;display:flex;align-items:center;padding:7px 17px;gap:11px}
+.avatar{width:58px;height:58px;border-radius:50%;padding:3px;flex:none;background:linear-gradient(135deg,#ffb000,#ff1760)}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid white}
+.username{font-size:16px;font-weight:700}.location{font-size:14px;margin-top:4px}.menu{margin-left:auto;font-size:28px;line-height:1}
+.postimage{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#eee}
+.actions{height:47px;display:flex;align-items:center;gap:18px;padding:0 17px;font-size:16px}
+.action{display:flex;align-items:center;gap:6px}.action button{font-size:29px;line-height:1;padding:0}.like{color:var(--red)}.save{margin-left:auto;font-size:27px!important}
+.caption{padding:0 17px 13px;font-size:15px;line-height:1.45}.caption strong{margin-right:5px}.tags{color:#1267c5}.commentslink{color:#777;margin-top:3px}.commentline{display:flex;align-items:center;gap:8px;margin-top:6px}.tinyavatar{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:68px;padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-around;z-index:20}
+.nav{min-width:55px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px}.navicon{font-size:29px;line-height:31px}.nav.active{color:var(--red);font-weight:bold}.uploadcircle{height:47px;width:47px;border-radius:50%;background:var(--red);color:#fff;font-size:38px;line-height:43px}
+.page{display:none;padding:16px}.page.active{display:block}.page h2{margin:4px 0 16px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.grid img{width:100%;aspect-ratio:1;object-fit:cover}
+.primary{background:var(--red);color:white;border-radius:9px;padding:12px;width:100%;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:30;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.sheet{background:#fff;border-radius:16px;padding:18px;width:min(420px,100%)}.sheet h3{margin:0 0 12px}.close{float:right;font-size:25px}input{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:8px 0;font:inherit}#photoFile{display:none}
+@media(min-width:600px){.app{border-left:1px solid #eee;border-right:1px solid #eee}.bottom{max-width:520px;left:50%;transform:translateX(-50%)}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">OdiaTube</div>
-  <input class="search" id="searchBox" placeholder="Search photos..." aria-label="Search photos">
-  <button aria-label="Profile" onclick="showPage('profile')">👤</button>
+<div class="app">
+<header class="header">
+<button class="addtop" onclick="openUpload()" aria-label="Add photo">+</button>
+<div class="logo"><span class="wheel">☸</span><span><span class="odia">Odia</span><span class="tube">Tube</span></span></div>
+<button class="notify" onclick="openPage('notifications')">♧<span class="badge">3</span></button>
 </header>
-<section id="home" class="page active">
-  <div class="category-container" id="categoryButtons"></div>
-  <div class="feed" id="photoFeed"></div>
+
+<section class="stories">
+<div class="story" onclick="openUpload()"><div class="storywrap"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=180" alt="Your story"><button class="storyplus">+</button></div>Your Story</div>
+<div class="story"><div class="storywrap"><img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=180" alt="Jagannath temple"></div>Puri.Jagannath</div>
+<div class="story"><div class="storywrap"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=180" alt="Creator"></div>OdiaGirl</div>
+<div class="story"><div class="storywrap"><img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=180" alt="Nature"></div>NatureLover</div>
+<div class="story"><div class="storywrap"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=180" alt="Dog"></div>AnimalLove</div>
+<div class="story"><div class="storywrap"><img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=180" alt="Festival"></div>Festival</div>
 </section>
-<section id="upload" class="page">
-<div class="upload-box">
-  <h2>📸 Upload Photo</h2>
-  <label><b>📷 Live Camera</b></label>
-  <div class="camera-controls">
-    <button class="primary-btn" id="cameraToggle" onclick="toggleCamera()">📷 Camera ON</button>
-    <button class="secondary-btn" id="switchCamera" onclick="switchCamera()">🔄 Switch</button>
-  </div>
-  <video id="cameraView" class="camera-video" autoplay playsinline></video>
-  <label><b>Choose Filter</b></label>
-  <div class="filter-row" id="filterButtons"></div>
-  <button class="secondary-btn" id="captureButton" onclick="capturePhoto()" style="display:none">📸 Take Photo</button>
-  <div class="note">Camera ON କରି Filter ବାଛନ୍ତୁ। ତା'ପରେ Take Photo ଦବାନ୍ତୁ।</div>
-  <label><b>Choose photo from Gallery</b></label>
-  <input type="file" id="photoFile" accept="image/*">
-  <div class="note">Photo upload ପୂର୍ବରୁ 100 KB କିମ୍ବା ତା'ଠାରୁ କମ୍ କୁ compress ହେବ।</div>
-  <img id="photoPreview" class="preview" alt="Photo preview">
-  <div id="sizeInfo" class="note">Photo select କରନ୍ତୁ। Maximum 100 KB.</div>
-  <label for="photoCaption">Photo Caption</label>
-  <textarea id="photoCaption" placeholder="Write something..."></textarea>
-  <label for="uploadCategory">Category</label>
-  <select id="uploadCategory"></select>
-  <button class="primary-btn" id="publishButton" onclick="uploadPhoto()">Publish Photo</button>
+
+<main>
+<section id="homePage" class="page active" style="padding:0">
+<div id="feed">
+<article class="post">
+<div class="posthead"><div class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160" alt="Profile"></div><div><div class="username">SanjayaGantayat</div><div class="location">📍 Odisha, India</div></div><button class="menu" aria-label="More">⋮</button></div>
+<img class="postimage" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1000" alt="Beautiful flowers">
+<div class="actions"><span class="action"><button onclick="like(this)">♡</button><span>12.8K</span></span><span class="action"><button onclick="comments()">○</button><span>245</span></span><span class="action"><button onclick="share()">➤</button><span>310</span></span><button class="save" onclick="save(this)">♧</button></div>
+<div class="caption"><strong>SanjayaGantayat</strong> Nature ରେ ଜୀବନ ଅଧିକ ସୁନ୍ଦର ❤️<div class="tags">#Nature #OdiaTube #Love #Odisha</div><div class="commentslink" onclick="comments()">View all 245 comments</div><div class="commentline"><img class="tinyavatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=80" alt=""><span><b>Riya123</b> Bahut Sundar ❤️</span><span style="margin-left:auto;color:#777">♡</span></div><span style="color:#888;font-size:13px;margin-left:40px">2 hours ago</span></div>
+</article>
 </div>
 </section>
-<section id="channels" class="page">
-  <h2 style="padding:15px">Creator Channels</h2><div id="channelList"></div>
-</section>
-<section id="subscriptions" class="page">
-  <h2 style="padding:15px">My Subscriptions</h2><div id="subscriptionList"></div>
-</section>
-<section id="profile" class="page">
-<div class="profile-box" style="text-align:center">
-  <div class="profile-avatar" id="profileAvatar">👤</div>
-  <h2 id="profileName">OdiaTube User</h2>
-  <p id="profileStats">Photos: 0</p>
-  <div class="note" id="creatorViews">👁️ Your Photo Views: 0</div>
-  <label for="profilePhotoFile">Choose profile photo</label>
-  <input type="file" id="profilePhotoFile" accept="image/*">
-  <button class="secondary-btn" onclick="removeProfilePhoto()">Remove profile photo</button>
-  <button class="primary-btn" onclick="showPage('upload')">Upload Photo</button>
-  <button class="secondary-btn" onclick="loginAccount()">Login / Sign up</button>
-  <div class="payment-panel">
-    <h3>💰 Creator Earnings & Payment</h3>
-    <div class="payment-balance"><span>Available earnings</span><strong id="creatorBalance">₹0</strong></div>
-    <p id="withdrawRule" class="note">₹1,000 ରୁ କମ୍ ହେଲେ Withdraw ହେବ ନାହିଁ।</p>
-    <h4>Bank Details</h4>
-    <input id="bankHolder" placeholder="Account holder name">
-    <input id="bankAccount" placeholder="Bank account number" inputmode="numeric">
-    <input id="bankIfsc" placeholder="IFSC code">
-    <button class="secondary-btn" onclick="savePaymentDetails('bank')">Save Bank Details</button>
-    <h4>UPI ID</h4>
-    <input id="upiId" placeholder="name@upi">
-    <button class="secondary-btn" onclick="savePaymentDetails('upi')">Save UPI ID</button>
-    <button class="primary-btn" id="withdrawButton" onclick="requestWithdrawal()" disabled>Withdraw ₹0</button>
-    <div id="paymentStatus" class="note">ଏହା demo। Real login ଓ payment service ଯୋଡ଼ା ହୋଇନାହିଁ।</div>
-  </div>
+<section id="explorePage" class="page"><h2>Explore Photos</h2><div id="exploreGrid" class="grid"></div></section>
+<section id="messagesPage" class="page"><h2>Messages</h2><p>ଆପଣଙ୍କର Messages ଏଠାରେ ଦେଖାଯିବ।</p></section>
+<section id="profilePage" class="page"><h2>Profile</h2><div style="display:flex;align-items:center;gap:12px"><div class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160" alt=""></div><b>SanjayaGantayat</b></div><p>0 Posts　0 Followers　0 Following</p><button class="primary" onclick="openUpload()">Upload Photo</button><div class="grid" id="myGrid" style="margin-top:15px"></div></section>
+<section id="notificationsPage" class="page"><h2>Notifications</h2><p>❤️ Riya123 liked your photo.</p><p>👤 NatureLover started following you.</p></section>
+</main>
 </div>
-</section>
-<nav class="bottom-nav">
-  <button class="nav-btn active" onclick="showPage('home',this)"><span>🏠</span>Home</button>
-  <button class="nav-btn" onclick="showPage('channels',this)"><span>👥</span>Channels</button>
-  <button class="nav-btn" onclick="showPage('upload',this)"><span>➕</span>Upload</button>
-  <button class="nav-btn" onclick="showPage('subscriptions',this)"><span>🔔</span>Subscriptions</button>
-  <button class="nav-btn" onclick="showPage('profile',this)"><span>👤</span>Profile</button>
+
+<nav class="bottom">
+<button class="nav active" onclick="openPage('home',this)"><span class="navicon">⌂</span>Home</button>
+<button class="nav" onclick="openPage('explore',this)"><span class="navicon">⌕</span>Explore</button>
+<button class="nav" onclick="openUpload()"><span class="uploadcircle">+</span>Upload</button>
+<button class="nav" onclick="openPage('messages',this)"><span class="navicon">☏</span>Messages</button>
+<button class="nav" onclick="openPage('profile',this)"><span class="navicon">◉</span>Profile</button>
 </nav>
-<div class="modal-bg" id="modalBg">
-  <div class="modal">
-    <h3>🔴 OdiaTube</h3><div id="modalMessage"></div>
-    <input id="modalInput" style="display:none">
-    <div class="modal-actions">
-      <button id="modalCancel">Cancel</button>
-      <button id="modalOK" style="background:#e60023;color:white">OK</button>
-    </div>
-  </div>
-</div>
+
+<div class="modal" id="uploadModal"><div class="sheet"><button class="close" onclick="closeUpload()">×</button><h3>Upload Photo</h3><input id="captionInput" placeholder="Write a caption..."><input type="file" id="photoFile" accept="image/*" onchange="previewPhoto(event)"><button class="primary" onclick="document.getElementById('photoFile').click()">Choose Photo</button><div id="preview"></div><button class="primary" id="postBtn" style="display:none;margin-top:10px" onclick="publish()">Post Photo</button></div></div>
+<div class="modal" id="commentModal"><div class="sheet"><button class="close" onclick="document.getElementById('commentModal').classList.remove('open')">×</button><h3>Comments</h3><input placeholder="Write a comment"><button class="primary" onclick="alert('Demo comment');document.getElementById('commentModal').classList.remove('open')">Send</button></div></div>
 <script>
-"use strict";
-const MAX_PHOTO_SIZE = 100 * 1024;
-const CATEGORIES = ["All","Nature","Food","Travel","Fashion","Festival","Animals","Photography","Village Life","Sports"];
-const FILTERS = [
- ["Original","none"],["Bright","brightness(1.12) saturate(1.12)"],
- ["Warm","sepia(.18) saturate(1.2)"],["Vivid","saturate(1.35) contrast(1.05)"],
- ["Soft","brightness(1.05) contrast(.92)"],["Beauty ✨","brightness(1.08) saturate(1.12) contrast(.96)"],
- ["Mono","grayscale(1)"],["Cool","hue-rotate(12deg) saturate(1.08)"]
-];
-const $ = id => document.getElementById(id);
-const memoryStore = Object.create(null);
-const appStorage = {
-  getItem(key) { try { return window.localStorage.getItem(key); } catch (_) { return memoryStore[key] ?? null; } },
-  setItem(key, value) { try { window.localStorage.setItem(key, value); } catch (_) { memoryStore[key] = String(value); } },
-  removeItem(key) { try { window.localStorage.removeItem(key); } catch (_) { delete memoryStore[key]; } }
-};
-function readJSON(key, fallback) {
-  try { const value = JSON.parse(appStorage.getItem(key)); return value ?? fallback; }
-  catch (_) { return fallback; }
-}
-let photos = readJSON("odia_photos", []);
-let subscriptions = readJSON("odia_subs", []);
-let profilePhoto = appStorage.getItem("odia_profile") || "";
-let activeCategory = "All";
-let selectedFilter = "none";
-let selectedFile = null;
-let pendingBlob = null;
-let cameraStream = null;
-let cameraFacing = "environment";
-let creatorEarnings = Number(appStorage.getItem("odia_earnings") || 0);
-function savePhotos(){ appStorage.setItem("odia_photos", JSON.stringify(photos)); }
-function saveSubs(){ appStorage.setItem("odia_subs", JSON.stringify(subscriptions)); }
-function alertO(message) {
-  $("modalMessage").textContent = message;
-  $("modalInput").style.display = "none";
-  $("modalBg").classList.add("show");
-  $("modalCancel").style.display = "none";
-}
-function closeModal(){ $("modalBg").classList.remove("show"); $("modalCancel").style.display = ""; }
-$("modalOK").onclick = closeModal;
-$("modalCancel").onclick = closeModal;
-function showPage(id, btn) {
-  const page = $(id); if (!page) return;
-  if (id !== "upload") stopLiveCamera();
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  page.classList.add("active");
-  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-  if (btn) btn.classList.add("active");
-  else {
-    const nav = [...document.querySelectorAll(".nav-btn")].find(x => x.getAttribute("onclick").includes("'" + id + "'"));
-    if (nav) nav.classList.add("active");
-  }
-}
-function createCategories() {
-  $("categoryButtons").replaceChildren();
-  CATEGORIES.forEach(category => {
-    const button = document.createElement("button");
-    button.className = "cat-btn" + (category === activeCategory ? " active" : "");
-    button.textContent = category;
-    button.onclick = () => { activeCategory = category; createCategories(); renderPhotos(); };
-    $("categoryButtons").appendChild(button);
-  });
-}
-function createUploadCategories() {
-  $("uploadCategory").innerHTML = CATEGORIES.filter(c => c !== "All").map(c => `<option>${c}</option>`).join("");
-}
-function createFilters() {
-  $("filterButtons").replaceChildren();
-  FILTERS.forEach(([name, css]) => {
-    const button = document.createElement("button");
-    button.className = "filter-btn" + (css === selectedFilter ? " active" : "");
-    button.textContent = name;
-    button.onclick = async () => {
-      selectedFilter = css; createFilters();
-      if (cameraStream) $("cameraView").style.filter = selectedFilter;
-      if (selectedFile) await processSelectedPhoto();
-    };
-    $("filterButtons").appendChild(button);
-  });
-}
-function stopLiveCamera() {
-  if (cameraStream) { cameraStream.getTracks().forEach(track => track.stop()); cameraStream = null; }
-  $("cameraView").srcObject = null;
-  $("cameraView").style.display = "none";
-  $("cameraView").style.filter = "none";
-  $("cameraToggle").textContent = "📷 Camera ON";
-  $("captureButton").style.display = "none";
-}
-async function startCamera() {
-  if (!navigator.mediaDevices?.getUserMedia) {
-    alertO("Camera support ନାହିଁ। HTTPS browser ରେ ଖୋଲନ୍ତୁ।"); return;
-  }
-  try {
-    cameraStream = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:cameraFacing}},audio:false});
-    const video = $("cameraView");
-    video.srcObject = cameraStream; video.style.display = "block"; video.style.filter = selectedFilter;
-    await video.play();
-    $("cameraToggle").textContent = "⏹ Camera OFF";
-    $("captureButton").style.display = "block";
-  } catch (error) {
-    stopLiveCamera();
-    alertO("Camera ଖୋଲିପାରିଲା ନାହିଁ। Browser ରେ Camera Permission Allow କରନ୍ତୁ।");
-  }
-}
-async function toggleCamera(){ if (cameraStream) stopLiveCamera(); else await startCamera(); }
-async function switchCamera() {
-  const wasOn = !!cameraStream;
-  if (cameraStream) stopLiveCamera();
-  cameraFacing = cameraFacing === "environment" ? "user" : "environment";
-  if (wasOn) await startCamera();
-  else alertO(cameraFacing === "user" ? "Front camera ବାଛାଗଲା। Camera ON କରନ୍ତୁ।" : "Back camera ବାଛାଗଲା। Camera ON କରନ୍ତୁ।");
-}
-function capturePhoto() {
-  const video = $("cameraView");
-  if (!cameraStream || !video.videoWidth) { alertO("ପ୍ରଥମେ Camera ON କରନ୍ତୁ।"); return; }
-  const canvas = document.createElement("canvas");
-  canvas.width = video.videoWidth; canvas.height = video.videoHeight;
-  const ctx = canvas.getContext("2d");
-  ctx.filter = selectedFilter; ctx.drawImage(video,0,0,canvas.width,canvas.height); ctx.filter = "none";
-  canvas.toBlob(blob => {
-    if (!blob) { alertO("Photo ଉଠିପାରିଲା ନାହିଁ।"); return; }
-    handlePhoto(new File([blob],"odiatube-camera.jpg",{type:"image/jpeg"}));
-  },"image/jpeg",.95);
-}
-function bytesText(n){ return n < 1024 ? n + " B" : (n/1024).toFixed(1) + " KB"; }
-function loadImage(file) {
-  return new Promise((resolve,reject) => {
-    const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Photo ଖୋଲିପାରିଲା ନାହିଁ।")); };
-    img.src = url;
-  });
-}
-async function compressPhoto(file, filter = selectedFilter) {
-  if (!file.type.startsWith("image/")) throw new Error("Image photo select କରନ୍ତୁ।");
-  const img = await loadImage(file);
-  let scale = Math.min(1, 2200 / Math.max(img.width,img.height));
-  const canvas = document.createElement("canvas"), ctx = canvas.getContext("2d");
-  for (let resize = 0; resize < 18; resize++) {
-    canvas.width = Math.max(1,Math.round(img.width*scale));
-    canvas.height = Math.max(1,Math.round(img.height*scale));
-    ctx.filter = filter; ctx.drawImage(img,0,0,canvas.width,canvas.height); ctx.filter = "none";
-    for (let quality = .92; quality >= .12; quality -= .05) {
-      const blob = await new Promise(resolve => canvas.toBlob(resolve,"image/jpeg",quality));
-      if (blob && blob.size <= MAX_PHOTO_SIZE) return blob;
-    }
-    scale *= .78;
-  }
-  throw new Error("Photo ku 100 KB bhitare compress kariba sambhaba hela nahi. ଅନ୍ୟ ଫଟୋ ବାଛନ୍ତୁ।");
-}
-async function processSelectedPhoto() {
-  if (!selectedFile) return;
-  $("sizeInfo").textContent = "Filter apply o compress heuchhi...";
-  $("photoPreview").style.display = "none"; pendingBlob = null;
-  try {
-    pendingBlob = await compressPhoto(selectedFile,selectedFilter);
-    $("photoPreview").src = URL.createObjectURL(pendingBlob);
-    $("photoPreview").style.display = "block";
-    $("sizeInfo").textContent = "Upload size: " + bytesText(pendingBlob.size) + " ✅ (Maximum 100 KB)";
-  } catch (error) {
-    $("sizeInfo").textContent = error.message; alertO(error.message);
-  }
-}
-async function handlePhoto(file) { if (!file) return; selectedFile = file; await processSelectedPhoto(); }
-$("photoFile").onchange = event => handlePhoto(event.target.files[0]);
-async function uploadPhoto() {
-  if (!pendingBlob) return alertO("ପ୍ରଥମେ Photo select କରନ୍ତୁ।");
-  if (pendingBlob.size > MAX_PHOTO_SIZE) return alertO("Photo 100 KB ରୁ ଅଧିକ।");
-  const button = $("publishButton");
-  button.disabled = true; button.textContent = "Uploading...";
-  try {
-    const imageUrl = await new Promise((resolve,reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result);
-      reader.onerror = reject;
-      reader.readAsDataURL(pendingBlob);
-    });
-    const item = {
-      id: (window.crypto && window.crypto.randomUUID ? window.crypto.randomUUID() : String(Date.now()) + Math.random()),
-      image: imageUrl, caption: $("photoCaption").value.trim(),
-      category: $("uploadCategory").value, creator: "OdiaTube User",
-      views: 0, likes: 0, date: new Date().toISOString()
-    };
-    photos.unshift(item); savePhotos();
-    $("photoCaption").value = ""; $("photoFile").value = "";
-    selectedFile = null; pendingBlob = null;
-    $("photoPreview").removeAttribute("src"); $("photoPreview").style.display = "none";
-    $("sizeInfo").textContent = "Photo select କରନ୍ତୁ। Maximum 100 KB.";
-    stopLiveCamera(); renderAll(); showPage("home");
-    alertO("Photo upload hela!");
-  } catch (error) { alertO(error.message); }
-  finally { button.disabled = false; button.textContent = "Publish Photo"; }
-}
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function renderPhotos() {
-  const query = $("searchBox").value.toLowerCase();
-  const list = photos.filter(p =>
-    (activeCategory === "All" || p.category === activeCategory) &&
-    ((p.caption||"").toLowerCase().includes(query) || (p.category||"").toLowerCase().includes(query) || (p.creator||"").toLowerCase().includes(query))
-  );
-  $("photoFeed").replaceChildren();
-  if (!list.length) { $("photoFeed").innerHTML = '<div class="empty">📷 Ebe photo nahi.</div>'; return; }
-  list.forEach(p => {
-    const card = document.createElement("article"); card.className = "photo-card";
-    const top = document.createElement("div"); top.className = "creator";
-    const avatar = document.createElement("div"); avatar.className = "avatar"; avatar.textContent = "👤";
-    if (profilePhoto && p.creator === "OdiaTube User") avatar.innerHTML = `<img alt="" src="${profilePhoto}">`;
-    const info = document.createElement("div"); info.className = "creator-info";
-    info.innerHTML = `<div class="creator-name">${escapeHTML(p.creator || "OdiaTube User")}</div><div class="creator-category">${escapeHTML(p.category || "")}</div>`;
-    top.append(avatar,info);
-    const img = document.createElement("img"); img.className = "photo"; img.src = p.image; img.alt = p.caption || "OdiaTube photo"; img.loading = "lazy";
-    const cap = document.createElement("div"); cap.className = "caption"; cap.textContent = p.caption || "";
-    const actions = document.createElement("div"); actions.className = "actions";
-    const like = document.createElement("button"); like.className = "action-btn"; like.textContent = "❤️ " + (p.likes||0);
-    like.onclick = () => { p.likes = (p.likes||0)+1; savePhotos(); like.textContent = "❤️ " + p.likes; };
-    const views = document.createElement("span"); views.className = "small"; views.textContent = "👁️ " + (p.views||0) + " views";
-    img.onclick = () => { p.views = (p.views||0)+1; savePhotos(); updateProfile(); views.textContent = "👁️ " + p.views + " views"; };
-    const report = document.createElement("button"); report.className = "action-btn report-btn"; report.textContent = "Report";
-    report.onclick = () => alertO("Report feature ପାଇଁ Firebase/Admin backend ଯୋଡ଼ିବା ଦରକାର। ଏହି demo ରେ report ସଞ୍ଚୟ ହୁଏନାହିଁ।");
-    const del = document.createElement("button"); del.className = "action-btn delete-btn"; del.textContent = "🗑️ Delete";
-  
-  
-    
-  
-
-
-   del.onclick = () => {
-  confirmO("E photo delete kariba ki?", () => {
-    photos = photos.filter(x => x.id !== p.id); savePhotos(); renderAll();
-  });
-};
-const downloadBtn = document.createElement("a");
-downloadBtn.className = "action-btn";
-downloadBtn.textContent = "⬇️ Download";
-downloadBtn.href = p.image;
-downloadBtn.download = "odiatube-photo.jpg";
-downloadBtn.style.textDecoration = "none";
-downloadBtn.style.color = "#222";
-  const shareBtn = document.createElement("button");
-shareBtn.className = "action-btn";
-shareBtn.textContent = "🔗 Share";
-shareBtn.onclick = async () => {
-  const shareUrl = location.origin + location.pathname + "?photo=" + p.id;
-  const shareText = "OdiaTube re e photo dekha! " + shareUrl;
-  if (navigator.share) {
-    try { await navigator.share({ title: "OdiaTube", text: shareText, url: shareUrl }); } catch(e){}
-  } else {
-    await navigator.clipboard.writeText(shareUrl);
-    alert0("Link copy heigala! Ebe share karipariba");
-  }
-};
-    const commentBtn = document.createElement("button");
-commentBtn.className = "action-btn";
-commentBtn.textContent = "💬 Comment";
-commentBtn.onclick = () => {
-  // Comment Box ଖୋଲିବ
-  let box = document.getElementById('commentBox-' + p.id);
-  if(box){
-    box.style.display = box.style.display === 'none' ? 'block' : 'none';
-    return;
-  }
-
-  // ନୂଆ Comment Box ବନାଇବା
-  box = document.createElement("div");
-  box.id = 'commentBox-' + p.id;
-  box.style.cssText = "padding:10px; background:#f2f2f2; border-radius:10px; margin-top:8px;";
-  box.innerHTML = `
-    <div style="display:flex; gap:5px;">
-      <input type="text" id="cInput-${p.id}" placeholder="Comment lekha..." style="flex:1; padding:10px; border-radius:20px; border:1px solid #ccc;">
-      <button id="cSend-${p.id}" style="padding:10px 15px; background:#ff0000; color:#fff; border:none; border-radius:20px;">➤</button>
-    </div>
-    <div id="cList-${p.id}" style="margin-top:10px;"></div>
-  `;
-  card.appendChild(box);
-
-  document.getElementById('cSend-'+p.id).onclick = (e) => {
-  e.preventDefault();
-  e.stopPropagation();
-  const inp = document.getElementById('cInput-'+p.id);
-  const txt = inp.value.trim();
-  if(txt === '') return;
-
-  const d = document.createElement("div");
-  d.style.cssText = "background:#fff; padding:8px 10px; border-radius:10px; margin-bottom:5px;";
-  d.innerHTML = `
-    <b>You</b><br>
-    <span class="cText">${txt}</span><br>
-    <button class="editBtn" style="background:blue; color:#fff; border:none; padding:4px 8px; border-radius:5px; margin-top:5px;">✏️ Edit</button>
-    <button class="delBtn" style="background:red; color:#fff; border:none; padding:4px 8px; border-radius:5px; margin-top:5px;">🗑️ Delete</button>
-  `;
-  document.getElementById('cList-'+p.id).prepend(d);
-  inp.value = '';
-
-  // EDIT - ଭୁଲ୍ ହେଲେ ଠିକ୍ କରିବା
-  d.querySelector('.editBtn').onclick = () => {
-    const oldText = d.querySelector('.cText').innerText;
-    const newText = prompt("Comment ଠିକ୍ କର:", oldText);
-    if(newText && newText.trim() !== ''){
-      d.querySelector('.cText').innerText = newText;
-    }
-  };
-
-  // DELETE - Claim ଆସିଲେ Delete
-  d.querySelector('.delBtn').onclick = () => {
-    if(confirm("Delete କରିବା କି?")){
-      d.remove();
-    }
-  };
-};
-};
-
-actions.append(like,views,commentBtn,report,del,downloadBtn,shareBtn);
-    
-    
-    
-    
-    
-
- 
-    
-  
-    card.append(top,img,cap,actions); $("photoFeed").appendChild(card);
-  });
-}
-  function confirmO(message, onYes) {
-  $("modalMessage").textContent = message;
-  $("modalInput").style.display = "none";
-  $("modalBg").classList.add("show");
-  $("modalCancel").style.display = "";
-  $("modalOK").onclick = () => { closeModal(); onYes(); $("modalOK").onclick = closeModal; };
-  $("modalCancel").onclick = () => { closeModal(); $("modalOK").onclick = closeModal; };
-}
-function renderChannels() {
-  const names = [...new Set(photos.map(p=>p.creator||"OdiaTube User"))];
-  $("channelList").innerHTML = names.length ? names.map(name => `
-    <div class="channel-card"><div class="avatar">👤</div><div style="flex:1"><b>${escapeHTML(name)}</b>
-    <div class="small">${photos.filter(p=>(p.creator||"OdiaTube User")===name).length} photo posts</div></div>
-    <button class="follow-btn" onclick="toggleSub('${escapeHTML(name)}')">${subscriptions.includes(name)?"Following":"Follow"}</button></div>`).join("") : '<div class="empty">No creator channels yet.</div>';
-}
-function toggleSub(name) {
-  if (subscriptions.includes(name)) subscriptions = subscriptions.filter(x=>x!==name);
-  else subscriptions.push(name);
-  saveSubs(); renderChannels(); renderSubscriptions();
-}
-function renderSubscriptions() {
-  $("subscriptionList").innerHTML = subscriptions.length ? subscriptions.map(name=>`
-    <div class="channel-card"><div class="avatar">👤</div><b style="flex:1">${escapeHTML(name)}</b>
-    <button class="follow-btn" onclick="toggleSub('${escapeHTML(name)}')">Unfollow</button></div>`).join("") : '<div class="empty">Ebe kahaku follow karinahanti.</div>';
-}
-function updateProfile() {
-  $("profileStats").textContent = "Photos: " + photos.filter(p=>(p.creator||"OdiaTube User")==="OdiaTube User").length;
-  const views = photos.filter(p=>(p.creator||"OdiaTube User")==="OdiaTube User").reduce((sum,p)=>sum+(p.views||0),0);
-  $("creatorViews").textContent = "👁️ Your Photo Views: " + views;
-  $("creatorBalance").textContent = "₹" + creatorEarnings;
-  $("withdrawButton").disabled = creatorEarnings < 1000;
-  $("withdrawButton").textContent = "Withdraw ₹" + creatorEarnings;
-}
-function showSavedProfile() {
-  $("profileAvatar").innerHTML = profilePhoto ? `<img alt="Profile photo" src="${profilePhoto}">` : "👤";
-}
-function removeProfilePhoto() {
-  profilePhoto = ""; appStorage.removeItem("odia_profile"); showSavedProfile(); $("profilePhotoFile").value = "";
-}
-$("profilePhotoFile").onchange = async event => {
-  const file = event.target.files[0]; if (!file) return;
-  try {
-    const blob = await compressPhoto(file,"none");
-    profilePhoto = await new Promise((resolve,reject) => {
-      const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(blob);
-    });
-    appStorage.setItem("odia_profile",profilePhoto); showSavedProfile(); renderPhotos();
-  } catch (error) { alertO(error.message); }
-};
-function loginAccount() { loginWithGoogle(); }
-function savePaymentDetails(type) {
-  if (type === "bank") {
-    const holder = $("bankHolder").value.trim(), account = $("bankAccount").value.trim(), ifsc = $("bankIfsc").value.trim();
-    if (!holder || !account || !ifsc) return alertO("Bank details sabu purana karantu.");
-    appStorage.setItem("odia_bank",JSON.stringify({holder,account,ifsc}));
-    $("paymentStatus").textContent = "Bank details kebala ehi device re save hela.";
-  } else {
-    const upi = $("upiId").value.trim();
-    if (!upi) return alertO("UPI ID purana karantu.");
-    appStorage.setItem("odia_upi",upi);
-    $("paymentStatus").textContent = "UPI ID kebala ehi device re save hela.";
-  }
-}
-function requestWithdrawal() {
-  if (creatorEarnings < 1000) return alertO("Withdraw pain minimum ₹1,000 darkar.");
-  $("paymentStatus").textContent = "Withdrawal service connect hela nahi.";
-  alertO("Withdrawal service ebe upalabdha nahi.");
-}
-function renderAll() { renderPhotos(); renderChannels(); renderSubscriptions(); updateProfile(); showSavedProfile(); }
-$("searchBox").addEventListener("input",renderPhotos);
-try {
-  createCategories(); createUploadCategories(); createFilters(); renderAll();
-} catch (error) {
-  console.error("OdiaTube startup error:", error);
-  const feed = $("photoFeed");
-  if (feed) feed.innerHTML = '<div class="empty">App ଖୋଲିବାରେ ସମସ୍ୟା ହେଲା। Page refresh କରନ୍ତୁ।</div>';
-}
+let imageData='';
+function openPage(name,button){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(name+'Page').classList.add('active');document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));if(button)button.classList.add('active');else{let n=document.querySelector('.nav');if(n)n.classList.add('active')}if(name==='explore')makeExplore()}
+function openUpload(){document.getElementById('uploadModal').classList.add('open')}
+function closeUpload(){document.getElementById('uploadModal').classList.remove('open')}
+function previewPhoto(e){let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Photo select karantu');return}if(f.size>10*1024*1024){alert('Photo 10 MB ru kam heba darkar');return}let r=new FileReader();r.onload=()=>{imageData=r.result;document.getElementById('preview').innerHTML='<img style="width:100%;max-height:230px;object-fit:contain;margin-top:10px" src="'+imageData+'">';document.getElementById('postBtn').style.display='block'};r.readAsDataURL(f)}
+function publish(){if(!imageData)return;let cap=document.getElementById('captionInput').value;let p=document.createElement('article');p.className='post';p.innerHTML='<div class="posthead"><div class="avatar"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=160"></div><div><div class="username">SanjayaGantayat</div><div class="location">📍 Odisha, India</div></div><button class="menu">⋮</button></div><img class="postimage"><div class="actions"><span class="action"><button onclick="like(this)">♡</button><span>0</span></span><span class="action"><button onclick="comments()">○</button><span>0</span></span><span class="action"><button onclick="share()">➤</button><span>0</span></span><button class="save" onclick="save(this)">♧</button></div><div class="caption"><strong>SanjayaGantayat</strong> <span></span><div class="tags">#OdiaTube</div></div>';p.querySelector('.postimage').src=imageData;p.querySelector('.caption span').textContent=cap;document.getElementById('feed').prepend(p);let g=document.createElement('img');g.src=imageData;document.getElementById('myGrid').prepend(g);closeUpload();openPage('home');imageData='';document.getElementById('preview').innerHTML='';document.getElementById('captionInput').value='';document.getElementById('postBtn').style.display='none';document.getElementById('photoFile').value=''}
+function like(b){b.classList.toggle('like');b.textContent=b.classList.contains('like')?'♥':'♡'}
+function save(b){b.textContent=b.textContent==='♧'?'🔖':'♧'}
+function comments(){document.getElementById('commentModal').classList.add('open')}
+function share(){if(navigator.share)navigator.share({title:'OdiaTube',url:location.href}).catch(()=>{});else alert(location.href)}
+function makeExplore(){let g=document.getElementById('exploreGrid');if(g.children.length)return;document.querySelectorAll('.postimage').forEach(im=>{let x=document.createElement('img');x.src=im.src;g.appendChild(x)})}
 </script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script>
-
-  
-   const firebaseConfig = {
-    apiKey: "AIzaSyBi_gRyb8JLqwY1Z9yLT9ZHsrrP8gSdONU",
-    authDomain: "odiatube-ce8c6.firebaseapp.com",
-    databaseURL: "https://odiatube-ce8c6-default-rtdb.firebaseio.com",
-    projectId: "odiatube-ce8c6",
-    storageBucket: "odiatube-ce8c6.firebasestorage.app",
-    messagingSenderId: "168918303676",
-    appId: "1:168918303676:web:0450b805fe3e7dd167a1b9"
-  };
-
-  
-  
-  
-  
-
-firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
-const photosRef = db.ref('photos');
-photosRef.on('value', (snap) => {
-  const data = snap.val();
-  if (data) { photos = Object.values(data); renderAll(); }
-});
-const oldSavePhotos = savePhotos;
-savePhotos = function() {
-  const obj = {};
-  photos.forEach(p => { obj[p.id] = p; });
-  photosRef.set(obj);
-};
-</script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script>
-const auth = firebase.auth();
-
-function loginWithGoogle() {
-  const provider = new firebase.auth.GoogleAuthProvider();
-  auth.signInWithPopup(provider).then((res) => {
-    const user = res.user;
-    // YouTube bhali Google naa re login
-    currentUser = { name: user.displayName, email: user.email, avatar: user.photoURL };
-    localStorage.setItem('odiatube_user', JSON.stringify(currentUser));
-    if (typeof updateAuthUI === 'function') updateAuthUI();
-    if (typeof closeModal === 'function') closeModal('loginModal');
-    if (typeof renderAll === 'function') renderAll();
-    alert("Welcome " + user.displayName + "!");
-  }).catch((e) => alert(e.message));
-}
-
-// Login Modal re Google Button aapne aap lageiba
-setTimeout(() => {
-  const box = document.querySelector('#loginModal .modal-body') || document.querySelector('#loginModal');
-  if (box && !document.getElementById('googleLoginBtn')) {
-    const b = document.createElement('button');
-    b.id = 'googleLoginBtn';
-    b.textContent = 'Continue with Google';
-    b.style.cssText = 'width:100%;padding:12px;margin-top:12px;background:#fff;color:#111;border:1px solid #ddd;border-radius:999px;font-weight:700;cursor:pointer;';
-    b.onclick = loginWithGoogle;
-    box.appendChild(b);
-  }
-}, 1000);
-
-// Logout bele Google ru bi bahariba
-const oldLogout = window.logout;
-window.logout = function() {
-  auth.signOut();
-  if (oldLogout) oldLogout();
-};
-</script>
- <script>
-setTimeout(() => {
-  // Puruna floating button thile hata
-  const old = document.getElementById('googleBtnTop');
-  if (old) old.remove();
-
-  // Upara Login/Sign up pakhare Google button
-  const loginBtn = document.querySelector('.auth-btn') || document.querySelector('#loginBtn');
-  if (loginBtn && !document.getElementById('googleBtnHeader')) {
-    const g = document.createElement('button');
-    g.id = 'googleBtnHeader';
-    g.textContent = 'Sign in with Google';
-    g.onclick = loginWithGoogle;
-    g.style.cssText = 'padding:8px 14px;background:#fff;color:#111;border:1px solid #ddd;border-radius:999px;font-weight:700;cursor:pointer;margin-left:8px;';
-    loginBtn.parentNode.insertBefore(g, loginBtn.nextSibling);
-  }
-}, 1000);
-</script> 
 </body>
-</html>
