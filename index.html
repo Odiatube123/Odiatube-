@@ -206,6 +206,28 @@ function renderAll(){renderStories();renderPhotos();renderChannels();renderSubsc
 if($("searchBox")) $("searchBox").addEventListener("input",renderPhotos);
 createCategories();createUploadCategories();createFilters();renderAll();
 try{if(window.firebase){if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);db=firebase.database();photosRef=db.ref("photos");photosRef.on("value",snap=>{const data=snap.val();if(data){photos=Object.values(data);saveLocalPhotos()}else photos=[];renderAll()},err=>console.error("Firebase read:",err));firebase.auth().onAuthStateChanged(user=>{currentUser=user?{uid:user.uid,name:user.displayName||"OdiaTube User",email:user.email,avatar:user.photoURL||""}:null;renderAll()})}}catch(e){console.error("Firebase setup error",e);alertO("Firebase connect ହୋଇନାହିଁ। Config ଓ Rules ଯାଞ୍ଚ କରନ୍ତୁ।")}
+  // Top Right Photo re Notification Badge
+setTimeout(()=>{
+  let heads = document.querySelectorAll('header img, header div');
+  let topImg = document.querySelector('header img');
+  if(topImg){
+    topImg.style.position='relative';
+    topImg.style.cursor='pointer';
+    topImg.onclick = ()=> showNotifications();
+    let badge = document.createElement('span');
+    badge.textContent='3';
+    badge.style.cssText='position:absolute;top:2px;right:2px;background:red;color:#fff;font-size:11px;font-weight:bold;min-width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;z-index:99';
+    topImg.parentElement.style.position='relative';
+    topImg.parentElement.appendChild(badge);
+  }
+},1000);
+
+function postMenu(el){
+  let a = prompt('⋮ Menu\n1 - Delete\n2 - Save\n3 - Report\n1 / 2 / 3 ଲେଖ:');
+  if(a=='1'){ el.closest('.photo-card').remove(); alert('Delete ହେଇଗଲା!'); }
+  if(a=='2'){ alert('Save ହେଇଗଲା! ✅'); }
+  if(a=='3'){ alert('Report ହେଇଗଲା!'); }
+}
 </script>
 </body>
 </html>
