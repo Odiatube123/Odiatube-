@@ -189,16 +189,21 @@ function loginAccount(){if(!window.firebase||!firebase.apps.length)return alertO
 function logoutAccount(){firebase.auth().signOut().catch(e=>alertO(e.message))}
 function savePaymentDetails(type){if(type==="bank"){const holder=$("bankHolder").value.trim(),account=$("bankAccount").value.trim(),ifsc=$("bankIfsc").value.trim();if(!holder||!account||!ifsc)return alertO("Bank details ସବୁ ପୂରଣ କରନ୍ତୁ।");appStorage.setItem("odia_bank",JSON.stringify({holder,account,ifsc}));$("paymentStatus").textContent="Bank details ଏହି device ରେ save ହେଲା।"}else{const upi=$("upiId").value.trim();if(!upi)return alertO("UPI ID ପୂରଣ କରନ୍ତୁ।");appStorage.setItem("odia_upi",upi);$("paymentStatus").textContent="UPI ID ଏହି device ରେ save ହେଲା।"}}
 function requestWithdrawal(){if(creatorEarnings<1000)return alertO("Withdraw ପାଇଁ minimum ₹1,000 ଦରକାର।");alertO("Real withdrawal ପାଇଁ secure payment backend ଆବଶ୍ୟକ।")}
-function showNotifications(){alertO("ନୂଆ notification ନାହିଁ।")}
+
+  
   function showSearch(){
+  let q = prompt('🔎 କଣ ଖୋଜିବ?');
+  if(q==null) return;
   showPage('home');
-  setTimeout(()=>{
-    let box=document.getElementById('searchBox');
-    if(box){ box.focus(); box.scrollIntoView(); }
-  },100);
+  let all = document.querySelectorAll('.photo-card');
+  all.forEach(c=>{
+    let t = c.textContent.toLowerCase();
+    c.style.display = t.includes(q.toLowerCase()) ? 'block' : 'none';
+  });
+  if(q=='') all.forEach(c=>c.style.display='block');
 }
 function renderAll(){renderStories();renderPhotos();renderChannels();renderSubscriptions();updateProfile();showSavedProfile();if(currentUser){$("profileName").textContent=currentUser.name||"OdiaTube User";$("loginButton").style.display="none";$("logoutButton").style.display="block"}else{$("profileName").textContent="OdiaTube User";$("loginButton").style.display="block";$("logoutButton").style.display="none"}}
-$("searchBox").addEventListener("input",renderPhotos);
+if($("searchBox")) $("searchBox").addEventListener("input",renderPhotos);
 createCategories();createUploadCategories();createFilters();renderAll();
 try{if(window.firebase){if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);db=firebase.database();photosRef=db.ref("photos");photosRef.on("value",snap=>{const data=snap.val();if(data){photos=Object.values(data);saveLocalPhotos()}else photos=[];renderAll()},err=>console.error("Firebase read:",err));firebase.auth().onAuthStateChanged(user=>{currentUser=user?{uid:user.uid,name:user.displayName||"OdiaTube User",email:user.email,avatar:user.photoURL||""}:null;renderAll()})}}catch(e){console.error("Firebase setup error",e);alertO("Firebase connect ହୋଇନାହିଁ। Config ଓ Rules ଯାଞ୍ଚ କରନ୍ତୁ।")}
 </script>
