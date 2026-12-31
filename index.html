@@ -389,9 +389,20 @@ downloadBtn.href = p.image;
 downloadBtn.download = "odiatube-photo.jpg";
 downloadBtn.style.textDecoration = "none";
 downloadBtn.style.color = "#222";
-actions.append(like,views,report,del,downloadBtn); 
-  
-      
+  const shareBtn = document.createElement("button");
+shareBtn.className = "action-btn";
+shareBtn.textContent = "🔗 Share";
+shareBtn.onclick = async () => {
+  const shareUrl = location.origin + location.pathname + "?photo=" + p.id;
+  const shareText = "OdiaTube re e photo dekha! " + shareUrl;
+  if (navigator.share) {
+    try { await navigator.share({ title: "OdiaTube", text: shareText, url: shareUrl }); } catch(e){}
+  } else {
+    await navigator.clipboard.writeText(shareUrl);
+    alert0("Link copy heigala! Ebe share karipariba");
+  }
+};
+   actions.append(like,views,report,del,downloadBtn,shareBtn);   
     
   
     card.append(top,img,cap,actions); $("photoFeed").appendChild(card);
