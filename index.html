@@ -190,6 +190,13 @@ function logoutAccount(){firebase.auth().signOut().catch(e=>alertO(e.message))}
 function savePaymentDetails(type){if(type==="bank"){const holder=$("bankHolder").value.trim(),account=$("bankAccount").value.trim(),ifsc=$("bankIfsc").value.trim();if(!holder||!account||!ifsc)return alertO("Bank details ସବୁ ପୂରଣ କରନ୍ତୁ।");appStorage.setItem("odia_bank",JSON.stringify({holder,account,ifsc}));$("paymentStatus").textContent="Bank details ଏହି device ରେ save ହେଲା।"}else{const upi=$("upiId").value.trim();if(!upi)return alertO("UPI ID ପୂରଣ କରନ୍ତୁ।");appStorage.setItem("odia_upi",upi);$("paymentStatus").textContent="UPI ID ଏହି device ରେ save ହେଲା।"}}
 function requestWithdrawal(){if(creatorEarnings<1000)return alertO("Withdraw ପାଇଁ minimum ₹1,000 ଦରକାର।");alertO("Real withdrawal ପାଇଁ secure payment backend ଆବଶ୍ୟକ।")}
 function showNotifications(){alertO("ନୂଆ notification ନାହିଁ।")}
+  function showSearch(){
+  showPage('home');
+  setTimeout(()=>{
+    let box=document.getElementById('searchBox');
+    if(box){ box.focus(); box.scrollIntoView(); }
+  },100);
+}
 function renderAll(){renderStories();renderPhotos();renderChannels();renderSubscriptions();updateProfile();showSavedProfile();if(currentUser){$("profileName").textContent=currentUser.name||"OdiaTube User";$("loginButton").style.display="none";$("logoutButton").style.display="block"}else{$("profileName").textContent="OdiaTube User";$("loginButton").style.display="block";$("logoutButton").style.display="none"}}
 $("searchBox").addEventListener("input",renderPhotos);
 createCategories();createUploadCategories();createFilters();renderAll();
