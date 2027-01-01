@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial;background:#fff;padding-bottom:65px}
 header{height:55px;display:flex;justify-content:space-between;align-items:center;padding:0 10px;position:sticky;top:0;background:#fff;z-index:10;border-bottom:1px solid #eee}
-header button{border:0;background:none;font-size:24px}
+header button{border:0;background:none;font-size:34px;padding:8px}
 .page{display:none}
 .page.active{display:block}
 .story-row{display:flex;gap:12px;padding:10px;overflow-x:auto}
@@ -20,13 +20,14 @@ header button{border:0;background:none;font-size:24px}
 .ring{width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ffb000,#e60023,#a000d8);margin:auto}
 .ring div{width:100%;height:100%;border-radius:50%;background:#eee;border:2px solid #fff;display:grid;place-items:center;overflow:hidden}
 .ring img{width:100%;height:100%;object-fit:cover}
-.feed img{width:100%;display:block}
+  .feed img{width:100%;max-height:350px;object-fit:cover}
+  header button{border:0;background:none;font-size:34px;padding:8px}
 .post-head{display:flex;align-items:center;gap:10px;padding:10px}
 .post-head b{flex:1}
 .actions{display:flex;gap:14px;padding:10px;font-size:22px}
 .actions span{cursor:pointer}
 .bottom{position:fixed;bottom:0;width:100%;height:60px;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;z-index:20}
-.bottom button{border:0;background:none;font-size:24px}
+.bottom button{border:0;background:none;font-size:32px}
 .box{padding:15px}
 .btn{width:100%;padding:12px;border:0;border-radius:8px;margin-top:8px;background:#0095f6;color:#fff}
 .btn2{width:100%;padding:12px;border:0;border-radius:8px;margin-top:8px;background:#333;color:#fff}
