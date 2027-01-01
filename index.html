@@ -77,7 +77,7 @@ header{height:58px;background:#fff;display:flex;align-items:center;justify-conte
 <div class="upload-box">
   <h2>📸 Upload Photo</h2>
   <label><b>📷 Live Camera</b></label>
-  <div class="camera-controls"><button class="primary-btn" id="cameraToggle" onclick="toggleCamera()">📷 Camera ON</button><button class="secondary-btn" id="switchCamera" onclick="switchCamera()">🔄 Switch</button></div>
+  <div class="camera-controls"><button class="primary-btn" id="cameraToggle" onclick="toggleCamera()">📷 Camera ON</button><button class="secondary-btn" id="switchCamera" onclick="switchCamera()">🔄 Switch</button></div><button id="flash-btn" onclick="toggleFlash()">💡 Light ON</button>
   <video id="cameraView" class="camera-video" autoplay playsinline></video>
   <label><b>Choose Filter</b></label><div class="filter-row" id="filterButtons"></div>
   <button class="secondary-btn" id="captureButton" onclick="capturePhoto()" style="display:none">📸 Take Photo</button>
@@ -164,7 +164,7 @@ async function processSelectedPhoto(){if(!selectedFile)return;$("sizeInfo").text
 async function handlePhoto(f){if(!f)return;selectedFile=f;await processSelectedPhoto()}
 $("photoFile").onchange=e=>handlePhoto(e.target.files[0]);
 async function uploadToCloudinary(blob){if(CLOUDINARY_CLOUD_NAME.startsWith("YOUR_")||CLOUDINARY_UPLOAD_PRESET.startsWith("YOUR_"))throw Error("Cloudinary Cloud Name ଓ Upload Preset code ରେ ଭରନ୍ତୁ।");const fd=new FormData();fd.append("file",blob,"odiatube.jpg");fd.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:"POST",body:fd});const d=await r.json();if(!r.ok)throw Error(d.error?.message||"Cloudinary upload failed");return d.secure_url}
-async function uploadPhoto(){if(!currentUser)return alertO("Photo upload ପାଇଁ ପ୍ରଥମେ Google Login କରନ୍ତୁ।");if(!pendingBlob)return alertO("ପ୍ରଥମେ Photo select କରନ୍ତୁ।");if(pendingBlob.size>MAX_PHOTO_SIZE)return alertO("Photo 100 KB ରୁ ଅଧିକ।");const b=$("publishButton");b.disabled=true;b.textContent="Uploading...";try{const imageUrl=await uploadToCloudinary(pendingBlob);const item={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),image:imageUrl,caption:$("photoCaption").value.trim(),category:$("uploadCategory").value,creator:currentUser.name||"OdiaTube User",uid:currentUser.uid,creatorPhoto:currentUser.avatar||"",views:0,likes:0,date:new Date().toISOString()};photos.unshift(item);savePhotos();$("photoCaption").value="";$("photoFile").value="";selectedFile=null;pendingBlob=null;$("photoPreview").style.display="none";$("sizeInfo").textContent="Photo select କରନ୍ତୁ। Maximum 100 KB.";stopLiveCamera();renderAll();showPage("home");alertO("Photo upload ହୋଇଗଲା!")}catch(e){alertO(e.message)}finally{b.disabled=false;b.textContent="Publish Photo"}}
+async function uploadPhoto(){if(!currentUser)return alertO("।");if( // if(!currentUser){ alert('Photo upload...'); return; }return alertO("ପ୍ରଥମେ Photo select କରନ୍ତୁ।");if(pendingBlob.size>MAX_PHOTO_SIZE)return alertO("Photo 100 KB ରୁ ଅଧିକ।");const b=$("publishButton");b.disabled=true;b.textContent="Uploading...";try{const imageUrl=await uploadToCloudinary(pendingBlob);const item={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),image:imageUrl,caption:$("photoCaption").value.trim(),category:$("uploadCategory").value,creator:currentUser.name||"OdiaTube User",uid:currentUser.uid,creatorPhoto:currentUser.avatar||"",views:0,likes:0,date:new Date().toISOString()};photos.unshift(item);savePhotos();$("photoCaption").value="";$("photoFile").value="";selectedFile=null;pendingBlob=null;$("photoPreview").style.display="none";$("sizeInfo").textContent="Photo select କରନ୍ତୁ। Maximum 100 KB.";stopLiveCamera();renderAll();showPage("home");alertO("Photo upload ହୋଇଗଲା!")}catch(e){alertO(e.message)}finally{b.disabled=false;b.textContent="Publish Photo"}}
 function renderStories(){const row=$("storyRow");row.replaceChildren();const mine=document.createElement("div");mine.className="story";mine.innerHTML='<div class="story-ring"><div>＋</div></div>Your story';mine.onclick=()=>showPage("upload");row.append(mine);const creators=[...new Map(photos.map(p=>[p.uid||p.creator,p])).values()];creators.forEach(p=>{const s=document.createElement("div");s.className="story";const ring=document.createElement("div");ring.className="story-ring";const inner=document.createElement("div");if(p.creatorPhoto){const im=document.createElement("img");im.src=p.creatorPhoto;inner.append(im)}else inner.textContent="👤";ring.append(inner);const label=document.createElement("div");label.textContent=p.creator||"Creator";s.append(ring,label);s.onclick=()=>{activeCategory="All";$("searchBox").value=p.creator||"";renderPhotos()};row.append(s)})}
 function renderPhotos(){const q=$("searchBox").value.toLowerCase();const list=photos.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&((p.caption||"").toLowerCase().includes(q)||(p.category||"").toLowerCase().includes(q)||(p.creator||"").toLowerCase().includes(q)));const feed=$("photoFeed");feed.replaceChildren();if(!list.length){feed.innerHTML='<div class="empty">📷 ଏବେ photo ନାହିଁ। ପ୍ରଥମ photo upload କରନ୍ତୁ।</div>';return}list.forEach(p=>{const card=document.createElement("article");card.className="photo-card";const top=document.createElement("div");top.className="creator";const av=document.createElement("div");av.className="avatar";if(p.creatorPhoto){const im=document.createElement("img");im.src=p.creatorPhoto;av.append(im)}else av.textContent="👤";const info=document.createElement("div");info.className="creator-info";const nm=document.createElement("div");nm.className="creator-name";nm.textContent=p.creator||"OdiaTube User";const cat=document.createElement("div");cat.className="creator-category";cat.textContent=p.category||"";info.append(nm,cat);top.append(av,info);if(currentUser&&p.uid!==currentUser.uid){const f=document.createElement("button");f.className="follow-btn";f.textContent=subscriptions.includes(p.uid)?"Following":"Follow";f.onclick=()=>toggleSub(p.uid);top.append(f)}
 const img=document.createElement("img");img.className="photo";img.src=p.image;img.alt=p.caption||"OdiaTube photo";img.loading="lazy";const cap=document.createElement("div");cap.className="caption";cap.textContent=p.caption||"";const actions=document.createElement("div");actions.className="actions";
@@ -228,6 +228,31 @@ function postMenu(el){
   if(a=='2'){ alert('Save ହେଇଗଲା! ✅'); }
   if(a=='3'){ alert('Report ହେଇଗଲା!'); }
 }
-</script>
+
+  let flashOn = false;
+async function toggleFlash(){
+  let video = document.getElementById('cameraView');
+  let stream = video.srcObject;
+  if(!stream){ alert('ପ୍ରଥମେ Camera ON କର!'); return; }
+  let track = stream.getVideoTracks()[0];
+  let caps = track.getCapabilities();
+  if(!caps.torch){ alert('ଏହି Phone ରେ Flash Support ନାହିଁ!'); return; }
+  flashOn = !flashOn;
+  await track.applyConstraints({ advanced: [{ torch: flashOn }] });
+  let btn = document.getElementById('flash-btn');
+  btn.textContent = flashOn ? '🔦 Light OFF' : '💡 Light ON';
+  btn.style.background = flashOn ? '#ffcc00' : '#fff';
+} 
+    // === Google Login Purra Kata ===
+window.currentUser = { name: 'sanjay', email: 'sanjay@test.com', photo: '' };
+window.user = window.currentUser;
+window.isLoggedIn = true;
+
+function requireLogin(){ return true; }
+function checkLogin(){ return true; }
+function needLogin(){ return true; }
+function showLoginGate(){ return false; }
+function openLogin(){ return false; }                         
+</script>     
 </body>
 </html>
