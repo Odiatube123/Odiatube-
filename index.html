@@ -233,13 +233,36 @@ $("photoFile").addEventListener("change",e=>{
  const f=e.target.files[0];const preview=$("photoPreview");
  if(!f){preview.style.display="none";return}
  if(!f.type.startsWith("image/")){alertO("ଦୟାକରି image file ବାଛନ୍ତୁ।");e.target.value="";return}
- if(f.size>MAX_PHOTO_BYTES){alertO("100 KB ରୁ ଅଧିକ ଫଟୋ ନେବନି।");e.target.value="";preview.style.display="none";return}
+ // 100KB ru bada hele bi chaliba, compress heba
  preview.src=URL.createObjectURL(f);preview.style.display="block";
 });
+ async function compressTo100KB(file){
+  const img = new Image();
+  const url = URL.createObjectURL(file);
+  await new Promise((res,rej)=>{img.onload=res; img.onerror=rej; img.src=url;});
+  URL.revokeObjectURL(url);
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  let w = img.width, h = img.height;
+  let s = Math.min(1, 1600/Math.max(w,h));
+  w = Math.round(w*s); h = Math.round(h*s);
+  for(let r=0;r<30;r++){
+    canvas.width=w; canvas.height=h;
+    ctx.drawImage(img,0,0,w,h);
+    for(let q=0.92;q>=0.05;q-=0.08){
+      const blob = await new Promise(x=>canvas.toBlob(x,"image/jpeg",q));
+      if(blob && blob.size <= 100*1024) return new File([blob],"photo.jpg",{type:"image/jpeg"});
+    }
+    w=Math.max(200,Math.round(w*0.75)); h=Math.max(200,Math.round(h*0.75));
+    if(w<=200 && h<=200) break;
+  }
+  return file;
+}
 async function uploadPhoto(){
- const file=$("photoFile").files[0];if(!file)return alertO("ପ୍ରଥମେ Photo ବାଛନ୍ତୁ।");
- if(!file.type.startsWith("image/"))return alertO("ଏହା image file ନୁହେଁ।");
- if(file.size>MAX_PHOTO_BYTES)return alertO("100 KB ରୁ ଅଧିକ ଫଟୋ ନେବନି।");
+ const rawFile=$("photoFile").files[0]; if(!rawFile) return;
+if(!rawFile.type.startsWith("image/")) return;
+const file = await compressTo100KB(rawFile);
+ const file = await compressTo100KB($("photoFile").files[0]);
  const btn=$("publishBtn");btn.disabled=true;btn.textContent="Uploading...";
  try{
   const form=new FormData();form.append("file",file);form.append("upload_preset",UPLOAD_PRESET);
