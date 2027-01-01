@@ -241,7 +241,7 @@ photos.forEach(p=>{
 f.innerHTML+=`<div><div class="post-head"><img src="./IMG-20261226-WA4843.jpg" style="width:40px;height:40px;border-radius:50%"><b>${p.creator}</b><span onclick="postMenu(this,i)">⋮</span></div><img src="${p.image}"><div class="actions"><span onclick="this.textContent='❤️ '+((${p.likes||0})+1)">❤️ ${p.likes||0}</span><span onclick="alertO('Comment')">💬</span><span onclick="alertO('Link copied!')">↗️</span></div><p style="padding:0 10px">${p.caption||""}</p></div>`;
 });
 }
-function postMenu(el){let a=prompt("1-Delete 2-Save 3-Report"); if(a=="1"){el.closest("div").remove(); alertO("Deleted!")} if(a=="2") alertO("Saved ✅"); if(a=="3") alertO("Reported!")}
+function postMenu(el,i){let a=prompt("1-Delete 2-Save 3-Report"); if(a=="1"){ if(i!==undefined&&photos[i]){photos.splice(i,1); localStorage.setItem('photos',JSON.stringify(photos));} el.closest(".feed").remove(); alert0("Deleted!"); renderAll();} if(a=="2"){alert0("Saved!")} if(a=="3"){alert0("Reported!")}}
 function renderCats(){
 let c=$("catBtns"); c.innerHTML="";
 ["All","Nature","Food","Travel","Festival"].forEach(x=>{c.innerHTML+=`<button onclick="alertO('${x}')">${x}</button>`});
