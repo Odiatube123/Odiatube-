@@ -282,6 +282,14 @@ renderAll();
     img.style.height = img.style.height==='400px' ? '180px' : '400px';
   }
 });
+ function deletePhoto(i){
+  if(confirm("Delete kariba ki?")){
+    let p = JSON.parse(localStorage.getItem('photos')||'[]');
+    p.splice(i,1);
+    localStorage.setItem('photos', JSON.stringify(p));
+    location.reload();
+  }
+}
 </script>
 </body>
 </html>
