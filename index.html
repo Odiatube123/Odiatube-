@@ -905,30 +905,7 @@ window.addEventListener("load",()=>{
 navigator.serviceWorker.register("./sw.js").catch(e=>console.log(e));
 });
 }
-
-{
-  "name": "OdiaTube Photo Social App",
-  "short_name": "OdiaTube",
-  "description": "OdiaTube Photo Sharing App",
-  "start_url": "./",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
-  "icons": [
-    {
-      "src": "./IMG-20261226-WA4843.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg"
-    },
-    {
-      "src": "./IMG-20261226-WA4843.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg"
-    }
-  ]
-}
+type
 
 const CACHE_NAME = "odiatube-v1";
 const FILES = [
