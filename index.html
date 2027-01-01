@@ -801,7 +801,7 @@ firebase.auth().signOut().catch(e=>alertO(e.message));
 
 /* UPLOAD */
 async function uploadPhoto(){
-if(!currentUser)return alertO("Photo Upload ପାଇଁ ପ୍ରଥମେ Google Login କରନ୍ତୁ।");
+  if(!pendingBlob) return alertO("ପ୍ରଥମେ Photo select କରନ୍ତୁ।");
 if(!pendingBlob)return alertO("ପ୍ରଥମେ Photo select କରନ୍ତୁ।");
 if(pendingBlob.size>MAX_PHOTO_SIZE)return alertO("Photo 100 KB ରୁ ଅଧିକ।");
 
