@@ -262,7 +262,7 @@ async function uploadPhoto(){
  const rawFile=$("photoFile").files[0]; if(!rawFile) return;
 if(!rawFile.type.startsWith("image/")) return;
 const file = await compressTo100KB(rawFile);
- const file = await compressTo100KB($("photoFile").files[0]);
+ 
  const btn=$("publishBtn");btn.disabled=true;btn.textContent="Uploading...";
  try{
   const form=new FormData();form.append("file",file);form.append("upload_preset",UPLOAD_PRESET);
