@@ -810,37 +810,38 @@ btn.disabled=true;
 btn.textContent="Uploading...";
 
 try{
-const hash=await getPhotoHash(pendingBlob);
-const hashRef=db.ref("photoHashes/"+hash);
-const existing=await hashRef.once("value");
-if(existing.exists())throw Error("ଏହି ସମାନ Photo ପୂର୍ବରୁ OdiaTube ରେ upload ହୋଇଛି।");
-
-const imageUrl=await uploadToCloudinary(pendingBlob);
-const item={
+let imageUrl=await new Promise((res)=>{
+let r=new FileReader();
+r.onload=()=>res(r.result);
+r.readAsDataURL(pendingBlob);
+});
+let item={
 id:Date.now().toString(),
 image:imageUrl,
-hash:hash,
 caption:$("photoCaption").value.trim(),
 category:$("uploadCategory").value,
-creator:currentUser.displayName||"OdiaTube User",
-uid:currentUser.uid,
-creatorPhoto:currentUser.photoURL||"",
+creator:"sanjay",
+uid:"sanjay123",
+creatorPhoto:"",
 views:0,
 likes:0,
 date:new Date().toISOString()
 };
-
-await db.ref("photos/"+item.id).set(item);
-await hashRef.set({photoId:item.id,uid:currentUser.uid,createdAt:Date.now()});
-
+photos.unshift(item);
+savePhotos();
 $("photoCaption").value="";
 $("photoFile").value="";
 selectedFile=null;
 pendingBlob=null;
 $("photoPreview").style.display="none";
-$("sizeInfo").textContent="Photo select କରନ୍ତୁ। Maximum 100 KB.";
+$("sizeInfo").textContent="Photo select କରନ୍ତୁ";
 stopLiveCamera();
+renderAll();
 showPage("home");
+alertO("Photo upload ହେଇଗଲା!");
+}catch(e){
+alertO(e.message);
+}
 alertO("Photo Upload ହୋଇଗଲା!");
 }catch(e){
 alertO(e.message);
