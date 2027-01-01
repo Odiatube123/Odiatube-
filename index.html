@@ -257,6 +257,11 @@ $("photoFile").addEventListener("change",e=>{
     if(w<=200 && h<=200) break;
   }
   return file;
+  }
+async function uploadPhoto(){
+ if(!rawFile.type.startsWith("image/")) return;
+const file = await compressTo100KB(rawFile);
+const btn=$("publishBtn"); btn.disabled=true;
 const rawFile=$("photoFile").files[0]; if(!rawFile) return;
 if(!rawFile.type.startsWith("image/")) return;
 const file = await compressTo100KB(rawFile);
