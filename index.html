@@ -228,10 +228,10 @@ function renderSearch(){
  photos.filter(p=>(p.caption||"").toLowerCase().includes(q)||(p.creator||"").toLowerCase().includes(q)||(p.category||"").toLowerCase().includes(q)).forEach(p=>g.insertAdjacentHTML("beforeend",`<img src="${esc(p.image)}" alt="Photo" onclick="showPage('home')" loading="lazy">`));
 }
 function renderProfile(){
- $("profileName").textContent=localStorage.getItem("odia_name")||"sanjay";
+ $("profileName").textContent=localStorage.getItem("odia_name")||"";
  $("pBio").textContent=localStorage.getItem("odia_bio")||"OdiaTube";
  $("pPosts").textContent=photos.length;$("activityPosts").textContent=photos.length;
- $("editName").value=localStorage.getItem("odia_name")||"sanjay";
+ $("editName").value=localStorage.getItem("odia_name")||"";
  $("editBio").value=localStorage.getItem("odia_bio")||"";
  const g=$("profileGrid");g.innerHTML="";
  photos.forEach(p=>g.insertAdjacentHTML("beforeend",`<img src="${esc(p.image)}" alt="Your photo" onclick="postMenu('${esc(p.id)}')">`));
