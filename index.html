@@ -1,84 +1,84 @@
 
 <!DOCTYPE html>
-<html lang="or">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#24104d">
-<title>Ludo Rani 👑</title>
-<link rel="icon" type="image/jpeg" href="./IMG-20261226-WA4843.jpg">
+<html lang="or"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludo Rani</title>
+<link rel="icon" href="./IMG-20261226-WA4843.jpg">
 <link rel="apple-touch-icon" href="./IMG-20261226-WA4843.jpg">
-<link rel="manifest" href="./Ludo_Rani_manifest.json">
+<link rel="manifest" href="./manifest.json">
 <style>
-:root{--bg:#190d31;--gold:#ffd66e;--red:#e83c55;--green:#20a96b;--yellow:#f2bd35;--blue:#3987ed}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font-family:system-ui,"Noto Sans Oriya",sans-serif;background:radial-gradient(ellipse at 50% 0,#57318c 0,#291449 45%,#130921 100%)}
-header{text-align:center;padding:15px 8px 9px}h1{margin:0;color:var(--gold);font-size:clamp(29px,8vw,43px);text-shadow:0 3px #8a4d13,0 0 18px #ffbf45}header p{margin:3px 0;color:#e7d9fa;font-size:13px}
-main{width:min(100%,650px);margin:auto;padding:7px 9px 28px}.panel{background:#ffffff0e;border:1px solid #ffffff25;border-radius:20px;padding:11px;box-shadow:0 16px 38px #0005}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;margin-bottom:10px}.chip{border:1px solid #ffffff2b;background:#ffffff12;border-radius:30px;padding:7px 11px;font-size:12px}
-select,button{font:inherit}select{background:#352054;color:#fff;border:1px solid #ffffff55;border-radius:10px;padding:8px}
-button{border:0;border-radius:12px;padding:11px 15px;font-weight:800;background:linear-gradient(#ffeaa1,#f4b33c);color:#48230b;box-shadow:0 4px 0 #98601b;cursor:pointer}button:active{transform:translateY(2px);box-shadow:0 2px 0 #98601b}button:disabled{opacity:.45;cursor:not-allowed;transform:none}
-#board{width:100%;aspect-ratio:1;position:relative;overflow:hidden;border:5px solid #f7d77c;border-radius:15px;background:#fff;box-shadow:0 7px 0 #956022,0 13px 23px #0008;touch-action:manipulation}
-.home{position:absolute;width:40%;height:40%;border:5px solid #fff;border-radius:12px;display:grid;place-items:center;z-index:1;box-shadow:inset 0 0 22px #0003}
-.home.red{left:0;top:0;background:var(--red)}.home.green{right:0;top:0;background:var(--green)}.home.yellow{right:0;bottom:0;background:var(--yellow)}.home.blue{left:0;bottom:0;background:var(--blue)}
-.home-inner{width:70%;height:70%;background:#fff;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:9%;padding:10%;place-items:center;box-shadow:inset 0 2px 7px #0002}
-.base-dot{width:85%;height:85%;border-radius:50%;border:3px solid #ddd;box-shadow:0 3px 5px #0004}
-.cells{position:absolute;inset:0;z-index:2;pointer-events:none}.cell{position:absolute;width:6.6667%;height:6.6667%;border:1px solid #c9c5d0;background:#fff;display:grid;place-items:center;color:#aa9bb9;font-size:clamp(8px,2.4vw,14px)}
-.cell.safe:after{content:"★";font-size:clamp(9px,2.6vw,15px);color:#8f7d9e}
-.center{position:absolute;left:40%;top:40%;width:20%;height:20%;z-index:3;background:conic-gradient(from -45deg,var(--red) 0 25%,var(--green) 0 50%,var(--yellow) 0 75%,var(--blue) 0);clip-path:polygon(0 0,100% 0,50% 50%,100% 100%,0 100%,50% 50%);border:1px solid #fff}
-.tokens{position:absolute;inset:0;z-index:5}.token{position:absolute;width:5.4%;height:5.4%;border:2px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 2px 5px #0009;display:grid;place-items:center;color:white;font-size:clamp(8px,2vw,12px);font-weight:900;padding:0;line-height:1}.token.active{outline:3px solid #ffdf76;outline-offset:2px;z-index:9}.token:disabled{opacity:1}
-.bottom{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.box{background:#ffffff12;border:1px solid #ffffff25;border-radius:14px;padding:10px;text-align:center;min-width:0}.box small{color:#e6d9f5}.dice{font-size:43px;line-height:1.15;text-shadow:0 4px 3px #0007}.turn{font-size:17px;font-weight:900;margin:4px}.message{font-size:12px;color:#e9ddfa;min-height:34px}.roll{width:100%;margin-top:6px}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}.player{background:#ffffff12;border:1px solid #ffffff22;border-radius:11px;padding:8px;font-size:12px}.player.current{border:2px solid var(--gold);background:#ffffff20}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-.buttons{display:flex;gap:8px;margin-top:11px}.buttons button{flex:1;font-size:13px;padding:10px}.note{text-align:center;color:#cbbbe2;font-size:11px;margin:14px 3px 2px}
-.overlay{display:none;position:absolute;inset:0;z-index:20;background:#180c2beF;align-items:center;justify-content:center;text-align:center;padding:20px}.win{font-size:clamp(22px,6vw,34px);font-weight:950;color:#ffdc75;text-shadow:0 3px #8a4d13}.queen{font-size:58px;animation:dance .55s infinite alternate}@keyframes dance{from{transform:rotate(-13deg) scale(.95)}to{transform:rotate(13deg) scale(1.08)}}
-@media(max-width:390px){.panel{padding:8px}.home{border-width:3px}.home-inner{gap:5%;padding:8%}.bottom{gap:6px}.box{padding:8px}}
-</style>
-</head>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;text-align:center;background:#0b6e4f;padding:10px;color:#fff}
+.top{background:#063f2c;padding:10px;border-radius:12px;border:2px solid #d4af37;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:20px;color:#ffd700}
+.coin-box{background:#fff3cd;color:#000;padding:8px 12px;border-radius:20px;font-weight:bold;border:2px solid #d4af37}
+.box{background:#fffdf5;color:#111;max-width:430px;margin:10px auto;border-radius:18px;padding:14px;border:3px solid #d4af37}
+.queen{font-size:45px;background:linear-gradient(#fff3cd,#ffd700);border-radius:50%;width:80px;height:80px;display:grid;place-items:center;margin:5px auto;border:3px solid #0b6e4f}
+#board{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:12px 0}
+.cell{aspect-ratio:1/1;background:#e8f5e9;border-radius:10px;display:grid;place-items:center;font-size:18px;font-weight:bold;border:2px solid #d4af37;color:#0b6e4f}
+.cell.home{background:#0b6e4f;color:#ffd700}
+.cell.win{background:#d4af37;color:#fff;font-size:22px}
+.cell.p1{background:#e60023;color:#fff}
+.cell.p2{background:#2196f3;color:#fff}
+#dice{font-size:65px}
+button{width:100%;padding:14px;border:0;border-radius:12px;font-size:18px;margin-top:8px;cursor:pointer;font-weight:bold}
+.btn{background:#0b6e4f;color:#ffd700;border:2px solid #d4af37}
+.btn2{background:#d4af37;color:#000}
+.muted{font-size:12px;color:#777}
+</style></head>
 <body>
-<header><h1>👑 LUDO RANI 👑</h1><p>ଖେଳନ୍ତୁ • ଜିତନ୍ତୁ • ମଜା କରନ୍ତୁ</p></header>
-<main><section class="panel">
-<div class="toolbar"><span class="chip">🎮 Offline Game</span><label class="chip">ଖେଳାଳି <select id="playerCount"><option value="2">2 ଜଣ</option><option value="3">3 ଜଣ</option><option value="4" selected>4 ଜଣ</option></select></label><button id="newGame">ନୂଆ ଖେଳ</button></div>
-<div class="toolbar"><span class="chip" id="roundLabel">ରାଉଣ୍ଡ 1</span><span class="chip">ଗୋଟି ଚାଲାଇବାକୁ ଟାପ୍ କରନ୍ତୁ</span></div>
-<div id="board">
-<div class="home red"><div class="home-inner"><i class="base-dot" style="background:var(--red)"></i><i class="base-dot" style="background:var(--red)"></i><i class="base-dot" style="background:var(--red)"></i><i class="base-dot" style="background:var(--red)"></i></div></div>
-<div class="home green"><div class="home-inner"><i class="base-dot" style="background:var(--green)"></i><i class="base-dot" style="background:var(--green)"></i><i class="base-dot" style="background:var(--green)"></i><i class="base-dot" style="background:var(--green)"></i></div></div>
-<div class="home yellow"><div class="home-inner"><i class="base-dot" style="background:var(--yellow)"></i><i class="base-dot" style="background:var(--yellow)"></i><i class="base-dot" style="background:var(--yellow)"></i><i class="base-dot" style="background:var(--yellow)"></i></div></div>
-<div class="home blue"><div class="home-inner"><i class="base-dot" style="background:var(--blue)"></i><i class="base-dot" style="background:var(--blue)"></i><i class="base-dot" style="background:var(--blue)"></i><i class="base-dot" style="background:var(--blue)"></i></div></div>
-<div class="cells" id="cells"></div><div class="center"></div><div class="tokens" id="tokens"></div>
-<div class="overlay" id="winnerOverlay"><div><div class="queen">👑💃</div><div class="win">ରାଣୀଙ୍କ ବିଜୟ ନୃତ୍ୟ!</div><p id="winnerText"></p><button onclick="startGame()">ପୁଣି ଖେଳନ୍ତୁ</button></div></div>
+<div class="top"><b>👑 LUDO RANI</b><div class="coin-box">🪙 <span id="coinTop">0</span></div></div>
+<div class="box">
+<div class="queen">👑</div>
+<p><b>🪔 Green & Gold Festival</b></p>
+<p>🔴 ତୁମେ: <b id="pos1">0</b>/30 | 🔵 Computer: <b id="pos2">0</b>/30</p>
+<div id="board"></div>
+<div id="dice">🎲</div>
+<p id="msg"><b>ତୁମ ପାଳି! Dice ମାର!</b></p>
+<button class="btn" onclick="rollDice()">🎲 DICE ମାର</button>
+<button class="btn2" onclick="watchAd()">📺 Ad ଦେଖ - 50 Coin ପାଅ</button>
+<button style="background:#333;color:#fff" onclick="location.reload()">🔄 ଆଉ ଥରେ ଖେଳ</button>
+<p class="muted">ଜିତିଲେ 100 Coin | 1000 Coin = 10₹ | 10000 Coin = 100₹</p>
 </div>
-<div class="bottom"><div class="box"><small>🎲 ଡାଇସ୍</small><div class="dice" id="dice">⚀</div><button class="roll" id="roll">ଡାଇସ୍ ଗଡ଼ାନ୍ତୁ</button></div><div class="box"><small>ବର୍ତ୍ତମାନ ପାଳି</small><div class="turn" id="turnName">🔴 ଲାଲ</div><div class="message" id="message">ଡାଇସ୍ ଗଡ଼ାଇ ଗୋଟି ବାଛନ୍ତୁ।</div></div></div>
-<div class="players" id="players"></div>
-<div class="buttons"><button id="restart">↻ ରିସେଟ୍</button><button id="rules">📖 ଖେଳର ନିୟମ</button></div>
-<p class="note">ଏହା ମୋବାଇଲ୍‌ରେ ଚାଲିବା Offline local game। Online multiplayer ପାଇଁ ପରେ server ଯୋଡ଼ିବାକୁ ହେବ।</p>
-</section></main>
 <script>
-const P=[
-{name:'ଲାଲ',emoji:'🔴',color:'#e83c55',start:0,home:[1.5,1.5],lane:[[7,1],[7,2],[7,3],[7,4],[7,5]]},
-{name:'ସବୁଜ',emoji:'🟢',color:'#20a96b',start:13,home:[13.5,1.5],lane:[[13,7],[12,7],[11,7],[10,7],[9,7]]},
-{name:'ହଳଦିଆ',emoji:'🟡',color:'#f2bd35',start:26,home:[13.5,13.5],lane:[[7,13],[7,12],[7,11],[7,10],[7,9]]},
-{name:'ନୀଳ',emoji:'🔵',color:'#3987ed',start:39,home:[1.5,13.5],lane:[[1,7],[2,7],[3,7],[4,7],[5,7]]}
-];
-// 52-square outer route, clockwise around the board
-const route=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
-const safe=[0,8,13,21,26,34,39,47];
-let active=[],turn=0,dice=0,hasRolled=false,round=1,gameOver=false;
-const $=id=>document.getElementById(id);
-function drawBoard(){const wrap=$('cells');wrap.innerHTML='';route.forEach((pt,i)=>{const d=document.createElement('div');d.className='cell'+(safe.includes(i)?' safe':'');d.style.left=(pt[0]*100/15)+'%';d.style.top=(pt[1]*100/15)+'%';let startIndex=P.findIndex(x=>x.start===i);if(startIndex>=0)d.style.background=P[startIndex].color;wrap.appendChild(d)});P.forEach((pl,pi)=>pl.lane.forEach(pt=>{const d=document.createElement('div');d.className='cell';d.style.left=(pt[0]*100/15)+'%';d.style.top=(pt[1]*100/15)+'%';d.style.background=pl.color;wrap.appendChild(d)}))}
-function startGame(){const count=Number($('playerCount').value);const chosen=count===2?[0,2]:count===3?[0,1,2]:[0,1,2,3];active=chosen.map(i=>({...P[i],tokens:[-1,-1,-1,-1],finished:0}));turn=0;dice=0;hasRolled=false;round=1;gameOver=false;$('winnerOverlay').style.display='none';$('message').textContent='ଡାଇସ୍ ଗଡ଼ାଇ ଗୋଟି ବାଛନ୍ତୁ।';render()}
-function tokenPoint(pi,pos,ti){const pl=active[pi];if(pos<0){const [x,y]=pl.home;return [x+(ti%2?1.55:0),y+(ti>1?1.55:0)]}if(pos<=50)return route[(pl.start+pos)%52];return pl.lane[pos-51]}
-function canMove(pos){if(pos===-1)return dice===6;return pos<=55&&pos+dice<=56}
-function render(){const box=$('tokens');box.innerHTML='';active.forEach((pl,pi)=>pl.tokens.forEach((pos,ti)=>{const [x,y]=tokenPoint(pi,pos,ti);const b=document.createElement('button');b.className='token';b.style.left=((x+.5)*100/15)+'%';b.style.top=((y+.5)*100/15)+'%';b.style.background=pl.color;b.textContent=ti+1;b.disabled=gameOver||!hasRolled||pi!==turn||!canMove(pos);b.onclick=()=>moveToken(pi,ti);if(pi===turn&&hasRolled&&canMove(pos))b.classList.add('active');box.appendChild(b)}));
-$('turnName').textContent=active[turn].emoji+' '+active[turn].name;$('dice').textContent=['','⚀','⚁','⚂','⚃','⚄','⚅'][dice]||'⚀';$('roundLabel').textContent='ରାଉଣ୍ଡ '+round;$('roll').disabled=hasRolled||gameOver;$('players').innerHTML=active.map((p,i)=>`<div class="player ${i===turn?'current':''}"><span class="dot" style="background:${p.color}"></span>${p.name}<br>ଘରେ ପହଞ୍ଚିଲା: ${p.finished}/4</div>`).join('')}
-function rollDice(){if(hasRolled||gameOver)return;dice=1+Math.floor(Math.random()*6);hasRolled=true;const moves=active[turn].tokens.some(canMove);$('message').textContent=moves?'ଚାଲିବାକୁ ନିଜ ଗୋଟି ଉପରେ ଟାପ୍ କରନ୍ତୁ।':'ଏହି ଡାଇସ୍‌ରେ ଗୋଟି ଚାଲିପାରିବ ନାହିଁ।';render();if(!moves)setTimeout(endTurn,900)}
-function moveToken(pi,ti){if(pi!==turn||!hasRolled||gameOver)return;const pl=active[pi],old=pl.tokens[ti];if(!canMove(old))return;let next=old===-1?0:old+dice;pl.tokens[ti]=next;
-let captured=false;if(next<=50){const global=(pl.start+next)%52;if(!safe.includes(global)){active.forEach((op,oi)=>{if(oi===pi)return;op.tokens=op.tokens.map(q=>{if(q>=0&&q<=50&&(op.start+q)%52===global){captured=true;return -1}return q})})}}
-if(next===56)pl.finished++;
-if(pl.finished===4){gameOver=true;$('winnerText').textContent=pl.name+' ବିଜୟୀ ହୋଇଛନ୍ତି! 🎉';$('winnerOverlay').style.display='flex'}
-$('message').textContent=captured?'ବାହା! ଅନ୍ୟ ଖେଳାଳିଙ୍କ ଗୋଟି ଘରକୁ ଫେରିଲା।':next===56?'ଗୋଟି ଘରେ ପହଞ୍ଚିଲା!':'ଗୋଟି ଚାଲିଲା।';
-if(!gameOver){if(dice===6||captured){hasRolled=false;dice=0;render()}else endTurn()}else render()}
-function endTurn(){hasRolled=false;dice=0;turn=(turn+1)%active.length;if(turn===0)round++;render();$('message').textContent='ପରବର୍ତ୍ତୀ ଖେଳାଳିଙ୍କ ପାଳି। ଡାଇସ୍ ଗଡ଼ାନ୍ତୁ।'}
-$('roll').addEventListener('click',rollDice);$('newGame').addEventListener('click',startGame);$('restart').addEventListener('click',startGame);
-$('rules').addEventListener('click',()=>alert('Ludo Rani ନିୟମ\\n1. ଗୋଟି ବାହାର କରିବାକୁ ୬ ପଡ଼ିବ।\\n2. ଡାଇସ୍‌ର ସଂଖ୍ୟା ଅନୁସାରେ ଗୋଟି ଚାଲିବ।\\n3. ସୁରକ୍ଷିତ ★ ଘରେ ଗୋଟି ମରିବ ନାହିଁ।\\n4. ଅନ୍ୟ ଗୋଟିକୁ ମାରିଲେ ସେ ଘରକୁ ଫେରିବ।\\n5. ଠିକ୍ ସଂଖ୍ୟା ପଡ଼ି ନିଜ ଘରକୁ ଆଣିବାକୁ ହେବ।\\n6. ଚାରିଟି ଗୋଟି ଘରେ ପହଞ୍ଚାଇଲେ ଜିତିବେ।'));
-drawBoard();startGame();
-if('serviceWorker' in navigator && location.protocol!=='file:'){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
-</script>
-</body></html>
+let coin=Number(localStorage.getItem("odia_coin")||0);
+let pos1=0,pos2=0,turn=1,over=false;
+let board=document.getElementById("board");
+function drawBoard(){
+ board.innerHTML="";
+ for(let i=0;i<=30;i++){
+  let c=document.createElement("div");c.className="cell";
+  if(i==0){c.textContent="🏠";c.classList.add("home");}
+  else if(i==30){c.textContent="🏆";c.classList.add("win");}
+  else c.textContent=i;
+  if(i==pos1&&pos1>0)c.classList.add("p1");
+  if(i==pos2&&pos2>0)c.classList.add("p2");
+  if(i==pos1&&i==pos2&&i>0)c.textContent="⚔️";
+  board.appendChild(c);
+ }
+ document.getElementById("coinTop").textContent=coin;
+ document.getElementById("pos1").textContent=pos1;
+ document.getElementById("pos2").textContent=pos2;
+}
+function addCoin(n){coin+=n;localStorage.setItem("odia_coin",coin);drawBoard();}
+function rollDice(){
+ if(over)return;
+ if(turn!==1){alert("Computer ପାଳି ଚାଲିଛି...");return}
+ let d=Math.floor(Math.random()*6)+1;
+ document.getElementById("dice").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][d];
+ pos1+=d;
+ if(pos1>=30){pos1=30;drawBoard();over=true;addCoin(100);document.getElementById("msg").textContent="🎉 ତୁମେ ଜିତିଗଲୁ! +100 Coin!";alert("ଜିତିଗଲୁ! +100 Coin 🪔");return}
+ document.getElementById("msg").textContent="ତୁମେ "+d+" ପାଇଲୁ! Computer ପାଳି...";
+ drawBoard();turn=2;
+ setTimeout(()=>{
+  let d2=Math.floor(Math.random()*6)+1;
+  document.getElementById("dice").textContent=["","⚀","⚁","⚂","⚃","⚄","⚅"][d2];
+  pos2+=d2;
+  if(pos2>=30){pos2=30;drawBoard();over=true;document.getElementById("msg").textContent="😢 Computer ଜିତିଗଲା!";return}
+  document.getElementById("msg").textContent="Computer "+d2+" ପାଇଲା! ଏବେ ତୁମ ପାଳି!";
+  drawBoard();turn=1;
+ },1000);
+}
+function watchAd(){alert("Ad ଦେଖିଲୁ! +50 Coin");addCoin(50);}
+drawBoard();
+</script></body></html>
