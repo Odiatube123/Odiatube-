@@ -1,95 +1,166 @@
-
+ 
 <!DOCTYPE html>
 <html lang="or">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#170b55">
-<title>LUDO RANI 3D</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#123b80">
+<title>Ludo Rani 3D</title>
 <style>
- title>
+
 <link rel="icon" href="./IMG-20261226-WA4843.jpg">
 <link rel="apple-touch-icon" href="./IMG-20261226-WA4843.jpg">
 <link rel="manifest" href="./manifest.json">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#fff;font-family:system-ui,"Noto Sans Oriya",sans-serif;background:radial-gradient(ellipse at 50% 8%,#77c9ff 0,#4268d9 34%,#170b55 83%);min-height:100vh;overflow-x:hidden}
-.page{max-width:520px;margin:auto;padding:12px 12px 24px;position:relative}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.profile{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:40px;background:linear-gradient(145deg,#33208c,#10063c);border:2px solid #ffdb67;box-shadow:0 4px 0 #080329,0 6px 12px #08032988}
-.face{height:44px;width:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffe5ad,#ff87b8);border:3px solid #ffd44e;font-size:28px}
-.profile b{font-size:14px}.coins{font-size:12px;color:#ffe27a;font-weight:900}
-.tools{display:flex;gap:5px}.tool{border:1px solid #9bc8ff;border-radius:12px;background:linear-gradient(#377dff,#172b91);color:white;padding:7px 8px;font-size:18px;box-shadow:0 3px 0 #09134f}
-.logo{text-align:center;margin:12px 0 4px;position:relative}
-.crown{font-size:37px;filter:drop-shadow(0 4px 2px #663000)}
-h1{margin:-5px 0 0;font-size:clamp(42px,12vw,61px);font-weight:1000;line-height:.96;letter-spacing:1px;color:#ffe35d;-webkit-text-stroke:1px #a34a00;text-shadow:0 3px #b35b00,0 6px #713000,0 9px 14px #090326}
-h1 span{display:block;color:#fff0ff;font-size:.77em;-webkit-text-stroke:1px #9e176b;text-shadow:0 3px #a71970,0 6px #580b49,0 9px 12px #090326}
-.tag{font-size:11px;font-weight:900;letter-spacing:3px;color:#ffe4fb;text-shadow:0 2px 3px #3c145d}
-.hero{display:flex;align-items:center;justify-content:space-around;margin:7px 0 0;min-height:94px}
-.queen{font-size:76px;filter:drop-shadow(0 7px 4px #171044);transform:rotate(-5deg)}
-.kids{font-size:34px;filter:drop-shadow(0 4px 3px #171044)}
-.bubble{background:linear-gradient(145deg,#fff,#ffe4f3);color:#7b155d;border-radius:18px;padding:8px 12px;font-size:12px;font-weight:900;box-shadow:0 4px 0 #bd479d;max-width:130px;text-align:center}
-.board-wrap{margin:2px auto 0;padding:8px;border-radius:20px;background:linear-gradient(145deg,#fff1a1,#d78a20 48%,#71350c);box-shadow:0 7px 0 #58280a,0 13px 22px #080322aa;transform:perspective(850px) rotateX(5deg)}
-.board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);position:relative;overflow:hidden;background:#fff;border:2px solid #57320d;border-radius:5px;box-shadow:inset 0 0 12px #0005}
-.home{grid-column:span 6;grid-row:span 6;display:grid;place-items:center;padding:9%;border:2px solid #fff}
-.homebox{width:100%;height:100%;background:#fff;border-radius:13px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8%;padding:10%;box-shadow:inset 0 0 0 2px #ffffffaa}
-.pawn{border-radius:50%;position:relative;box-shadow:inset -4px -6px 5px #0005,inset 3px 3px 5px #ffffff99,0 4px 4px #0005;border:2px solid #ffffffbb}
-.pawn:before{content:"";position:absolute;width:56%;height:56%;left:22%;top:-27%;border-radius:50%;background:inherit;box-shadow:inset -3px -3px 4px #0004,inset 2px 2px 4px #fff9;border:1px solid #ffffffaa}
-.red{background:linear-gradient(135deg,#ff8c98,#d90029)}.green{background:linear-gradient(135deg,#a5ffbd,#079c43)}.blue{background:linear-gradient(135deg,#9bdcff,#0758dc)}.yellow{background:linear-gradient(135deg,#fff28a,#e99800)}
-.rhome{grid-area:1/1/7/7;background:linear-gradient(145deg,#ff657b,#c8002a)}.ghome{grid-area:1/10/7/16;background:linear-gradient(145deg,#7df7a2,#00863a)}.bhome{grid-area:10/1/16/7;background:linear-gradient(145deg,#68bdff,#0752c9)}.yhome{grid-area:10/10/16/16;background:linear-gradient(145deg,#ffe778,#e28a00)}
-.track{background:linear-gradient(145deg,#fff,#dedede);border:1px solid #c8c8c8}
-.pathR{background:#ffb8c2}.pathG{background:#b1efc6}.pathB{background:#b8d8ff}.pathY{background:#ffe5a0}
-.center{grid-area:7/7/10/10;background:conic-gradient(#08a84c 0 25%,#f6ae00 0 50%,#1266e9 0 75%,#e51f3c 0);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:1px solid #fff}
-.center:after{content:"👑";position:absolute;inset:33% 0;text-align:center;font-size:clamp(9px,3vw,18px)}
-.label{position:absolute;top:47%;left:0;width:100%;text-align:center;font-size:9px;font-weight:1000;color:white;text-shadow:0 1px 3px #111;pointer-events:none}
-.dice{position:absolute;top:41%;left:50%;transform:translate(-50%,-50%) rotate(12deg);width:47px;height:47px;background:linear-gradient(145deg,#fff,#c8d2ff);border-radius:11px;box-shadow:0 7px 0 #737ca5,0 10px 13px #0007;color:#15133b;display:grid;place-items:center;font-size:33px;z-index:2}
-.flags{display:flex;justify-content:space-around;margin:10px 0 8px;gap:4px}
-.flag{background:#150942;border:1px solid #8b7be8;border-radius:11px;padding:5px 3px;text-align:center;font-size:10px;font-weight:800;flex:1}
-.flag strong{display:block;font-size:17px}
-.modes{display:grid;grid-template-columns:1fr;gap:8px}
-.mode{border:2px solid #ffffffaa;border-radius:16px;padding:10px 13px;color:#fff;text-align:left;font-size:17px;font-weight:1000;box-shadow:0 5px 0 #080326,0 8px 12px #08032688;text-shadow:0 2px 2px #0005;display:flex;align-items:center;gap:12px}
-.mode .ico{font-size:29px;width:40px;text-align:center}.mode small{display:block;font-size:11px;font-weight:650}
-.online{background:linear-gradient(145deg,#46bfff,#0649cf)}.local{background:linear-gradient(145deg,#73ed82,#078b43)}.computer{background:linear-gradient(145deg,#c17aff,#6424c6)}
-.playrow{display:flex;gap:9px;margin-top:11px;align-items:stretch}
-.play{flex:1;border:2px solid #ffe9a0;border-radius:18px;background:linear-gradient(#ff78c4,#e00067);color:white;font-size:20px;font-weight:1000;padding:13px;box-shadow:0 6px 0 #830b46,0 9px 14px #0006;text-shadow:0 2px 3px #8a0041}
-.dicebtn{width:65px;border:2px solid #fff2a2;border-radius:16px;background:linear-gradient(145deg,#fff,#bfcaff);color:#24105c;font-size:30px;box-shadow:0 6px 0 #737ca5}
-.status{margin-top:10px;text-align:center;border-radius:12px;padding:9px;background:#12083f;border:1px solid #7764d9;font-size:12px}
-.bottom{display:flex;justify-content:space-between;gap:5px;margin-top:13px}.bottom button{background:linear-gradient(#337fff,#162b88);border:1px solid #9fcaff;color:#fff;border-radius:12px;padding:8px 6px;font-size:11px;font-weight:800;flex:1;box-shadow:0 4px 0 #080326}.bottom span{display:block;font-size:20px}
-footer{text-align:center;font-size:10px;color:#d7caff;margin-top:14px}
-.modal{display:none;position:fixed;inset:0;background:#05021ddd;z-index:10;align-items:center;justify-content:center;padding:18px}.dialog{width:min(100%,380px);padding:19px;border:2px solid #ffdf69;border-radius:20px;background:linear-gradient(145deg,#46239c,#160944);text-align:center;box-shadow:0 15px 40px #0009}.dialog h2{color:#ffe36b;margin:0 0 8px}.dialog p{font-size:14px;line-height:1.55}.dialog button{border:0;border-radius:12px;background:#ffd64f;padding:10px 22px;font-weight:900;color:#351800}
-@media(min-width:600px){.page{padding-top:22px}.modes{grid-template-columns:1fr 1fr}}
+:root{--blue:#168fe0;--red:#e72b36;--green:#16a65a;--yellow:#f4c928}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 50% 20%,#347ed0,#102b62 70%,#071b43);min-height:100vh}
+header{height:58px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;background:#071b49cc;border-bottom:2px solid #f4c33a;box-shadow:0 3px 12px #0008}
+.brand{font-size:22px;font-weight:1000;letter-spacing:1px;color:#ffe45a;text-shadow:2px 3px #a43b00}
+.pill{border:1px solid #e8c34a;border-radius:20px;padding:5px 10px;background:#123b75;font-weight:800}
+main{max-width:650px;margin:auto;padding:12px}
+#home{text-align:center}
+.hero{padding:22px 8px 12px}
+.logo{font-size:clamp(38px,10vw,62px);font-weight:1000;color:#ffdf42;text-shadow:0 4px #9b4d00,0 7px 12px #000;letter-spacing:2px}
+.subtitle{font-weight:800;color:#d8edff}
+.players{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0}
+button,select{font:inherit}
+button{cursor:pointer;border:0;color:#fff;font-weight:900;border-radius:14px;background:linear-gradient(#ffdc4b,#e88a08);box-shadow:0 5px #8d4500,0 8px 12px #0006;text-shadow:1px 2px #704000;padding:12px 16px}
+button:active{transform:translateY(3px);box-shadow:0 2px #8d4500}
+.players button{min-width:62px}
+.players button.active{outline:3px solid #fff}
+.modegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:22px 0}
+.mode{min-height:104px;font-size:18px;border:2px solid #ffe68a;border-radius:18px;background:linear-gradient(145deg,#ffdc50,#e58a00);box-shadow:inset 0 4px #fff8,0 6px #854000,0 10px 14px #0005}
+.mode span{display:block;font-size:34px;margin-bottom:4px}
+.note{font-size:12px;color:#c7e3ff;line-height:1.5}
+#game{display:none}
+.gamebar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:3px 0 10px}
+#turnText{font-weight:900;background:#08285d;border:1px solid #e8c34a;padding:8px 11px;border-radius:12px}
+#boardWrap{position:relative;width:min(94vw,590px);margin:0 auto;background:#fff;border:5px solid #e8c34a;border-radius:13px;box-shadow:0 8px 20px #0009;overflow:hidden}
+#board{display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);aspect-ratio:1}
+.cell{position:relative;border:1px solid #b8c5ce;background:#fff}
+.base{display:flex;align-items:center;justify-content:center;border:0}
+.base.red{background:var(--red)}.base.green{background:var(--green)}.base.blue{background:var(--blue)}.base.yellow{background:var(--yellow)}
+.yard{width:72%;height:72%;background:#fff;border:4px solid #e6e6e6;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8%;padding:8%;box-shadow:inset 0 2px 8px #0002}
+.yarddot{border-radius:50%;background:#ddd;border:2px solid #aaa;box-shadow:inset 0 3px 5px #0003}
+.yarddot.red{background:#f34b54}.yarddot.green{background:#36c878}.yarddot.blue{background:#58b8f6}.yarddot.yellow{background:#ffe15b}
+.path{background:#fff}
+.path.red{background:#ffb8bc}.path.green{background:#a9e7c3}.path.blue{background:#b8e2ff}.path.yellow{background:#fff0a2}
+.center{background:conic-gradient(var(--green) 0 25%,var(--yellow) 0 50%,var(--blue) 0 75%,var(--red) 0);border:1px solid #fff}
+.safe:after{content:"☆";position:absolute;inset:0;display:grid;place-items:center;color:#65717d;font-size:clamp(10px,2vw,18px)}
+.token{position:absolute;z-index:4;width:82%;height:82%;left:9%;top:9%;border-radius:50%;border:2px solid #fff;box-shadow:0 3px 5px #0008,inset 0 -4px 4px #0004;display:grid;place-items:center;color:#fff;font-weight:1000;font-size:clamp(8px,2.1vw,15px);text-shadow:1px 1px #000;cursor:pointer}
+.token.red{background:radial-gradient(circle at 30% 25%,#ffb0b0,#e21e2c 65%,#79000b)}
+.token.green{background:radial-gradient(circle at 30% 25%,#b6ffd0,#0a9a4b 65%,#005322)}
+.token.blue{background:radial-gradient(circle at 30% 25%,#b6e8ff,#087acb 65%,#003d7b)}
+.token.yellow{background:radial-gradient(circle at 30% 25%,#fff7a6,#e5ad00 65%,#795000)}
+#controls{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px auto;flex-wrap:wrap}
+#dice{width:68px;height:68px;border-radius:15px;background:linear-gradient(145deg,#fff,#d7e2ed);color:#162d4a;font-size:42px;display:grid;place-items:center;border:3px solid #8da4bd;box-shadow:0 5px #637c98,0 8px 12px #0007;text-shadow:none}
+#roll{min-width:125px}
+#status{text-align:center;min-height:26px;color:#fff4b2;font-weight:800}
+#restart{background:linear-gradient(#8bcaff,#1764b8);box-shadow:0 5px #083d7c}
+@media(max-width:390px){main{padding:8px}.mode{font-size:15px;min-height:92px;padding:8px}.logo{font-size:39px}}
 </style>
 </head>
 <body>
-<div class="page">
-<header>
- <div class="profile"><div class="face">👸</div><div><b>ଖେଳାଳି</b><div class="coins">🪙 1,000</div></div></div>
- <div class="tools"><button class="tool" onclick="info('ସେଟିଂସ୍','ପରେ ଭାଷା, ସାଉଣ୍ଡ ଓ ପ୍ରୋଫାଇଲ୍ ସେଟିଂ ଯୋଡ଼ାଯିବ।')">⚙️</button><button class="tool" onclick="info('ରାଙ୍କ','ଖେଳ ଚାଲୁ ହେଲେ ରାଙ୍କ ଦେଖାଯିବ।')">🏆</button><button class="tool" onclick="info('ରିୱାର୍ଡ','ରିୱାର୍ଡ ବ୍ୟବସ୍ଥା ପରେ ଯୋଡ଼ାଯିବ।')">🎁</button></div>
-</header>
-<div class="logo"><div class="crown">👑</div><h1>LUDO <span>RANI</span></h1><div class="tag">PLAY • ENJOY • WIN</div></div>
-<div class="hero"><div class="queen">👸</div><div class="bubble">ରାଣୀଙ୍କ ସହିତ ଖେଳନ୍ତୁ! 🌟</div><div class="kids">🧒🏻 👧🏻</div></div>
-<div class="board-wrap"><div class="board" id="board">
- <div class="home rhome"><div class="homebox"><i class="pawn red"></i><i class="pawn red"></i><i class="pawn red"></i><i class="pawn red"></i></div></div>
- <div class="home ghome"><div class="homebox"><i class="pawn green"></i><i class="pawn green"></i><i class="pawn green"></i><i class="pawn green"></i></div></div>
- <div class="home bhome"><div class="homebox"><i class="pawn blue"></i><i class="pawn blue"></i><i class="pawn blue"></i><i class="pawn blue"></i></div></div>
- <div class="home yhome"><div class="homebox"><i class="pawn yellow"></i><i class="pawn yellow"></i><i class="pawn yellow"></i><i class="pawn yellow"></i></div></div>
- <div class="center"></div><div class="label">LUDO RANI</div><div class="dice" id="boardDice">⚄</div>
-</div></div>
-<div class="flags"><div class="flag"><strong>🇮🇳</strong>ଭାରତ</div><div class="flag"><strong>🇺🇸</strong>USA</div><div class="flag"><strong>🇯🇵</strong>ଜାପାନ</div><div class="flag"><strong>🇧🇷</strong>ବ୍ରାଜିଲ୍</div></div>
-<div class="modes">
- <button class="mode online" onclick="info('🌍 Online','ଏହା ଡିଜାଇନ୍ ଡେମୋ। ସାରା ଦୁନିଆର ଲୋକଙ୍କୁ ଗୋଟିଏ ବୋର୍ଡରେ ମିଶାଇବା ପାଇଁ Firebase Realtime Database, ରୁମ୍ ମ୍ୟାଚ୍ ଓ ଲାଇଭ୍ ଟର୍ଣ୍ଣ ସିଷ୍ଟମ୍ ଯୋଡ଼ିବାକୁ ପଡ଼ିବ।')"><span class="ico">🌍</span><span>Online<small>ସାରା ଦୁନିଆର ଖେଳାଳିଙ୍କ ସହିତ</small></span></button>
- <button class="mode local" onclick="info('👥 Local','ଗୋଟିଏ ମୋବାଇଲ୍‌ରେ 2, 3 କିମ୍ବା 4 ଜଣ ଖେଳିବା ମୋଡ୍ ପରେ ଯୋଡ଼ାଯିବ।')"><span class="ico">👥</span><span>Local<small>ସାଙ୍ଗମାନଙ୍କ ସହିତ</small></span></button>
- <button class="mode computer" onclick="info('🤖 Computer','କମ୍ପ୍ୟୁଟର ସହିତ ଖେଳିବା AI ମୋଡ୍ ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପରେ ଯୋଡ଼ାଯିବ।')"><span class="ico">🤖</span><span>Computer<small>ବଟ୍ ସହିତ ଖେଳନ୍ତୁ</small></span></button>
-</div>
-<div class="playrow"><button class="play" onclick="roll()">🎲 ପାଶା ଗଡ଼ାଅ</button><button class="dicebtn" onclick="roll()" aria-label="Roll dice">⚄</button></div>
-<div class="status" id="status">ସ୍ୱାଗତ! ପାଶା ଗଡ଼ାଇ ଦେଖନ୍ତୁ।</div>
-<div class="bottom"><button onclick="info('More Games','ଅନ୍ୟ ଗେମ୍ ପରେ ଯୋଡ଼ାଯିବ।')"><span>⭐</span>More</button><button onclick="info('Share','ଗେମ୍ ପ୍ରସ୍ତୁତ ହେଲେ Share ଲିଙ୍କ୍ ଯୋଡ଼ାଯିବ।')"><span>🔗</span>Share</button><button onclick="info('Stats','ଖେଳ ରେକର୍ଡ ପରେ ଦେଖାଯିବ।')"><span>📊</span>Stats</button><button onclick="info('Exit','ଡେମୋ ବନ୍ଦ କରିବାକୁ ବ୍ରାଉଜର ବନ୍ଦ କରନ୍ତୁ।')"><span>🚪</span>Exit</button></div>
-<footer> LUDO RANI 3D • ପ୍ରଥମ ଡିଜାଇନ୍ ଡେମୋ </footer>
-</div>
-<div class="modal" id="modal" onclick="if(event.target===this)closeInfo()"><div class="dialog"><h2 id="title"></h2><p id="message"></p><button onclick="closeInfo()">ଠିକ୍ ଅଛି</button></div></div>
+<header><div class="brand">👑 LUDO RANI</div><div class="pill">🎲 3D GAME</div></header>
+<main>
+<section id="home">
+ <div class="hero"><div class="logo">👑 LUDO RANI</div><div class="subtitle">ଖେଳ, ଜିତ ଓ ରାଣୀଙ୍କ ସହ ମଜା କର!</div></div>
+ <div>କେତେ ଜଣ ଖେଳିବେ?</div>
+ <div class="players"><button class="active" data-n="2">2 ଜଣ</button><button data-n="3">3 ଜଣ</button><button data-n="4">4 ଜଣ</button></div>
+ <div class="modegrid">
+  <button class="mode" id="local"><span>🌍</span>PASS & PLAY</button>
+  <button class="mode" id="computer"><span>🤖</span>COMPUTER</button>
+ </div>
+ <div class="note">PASS & PLAY: ଗୋଟିଏ ମୋବାଇଲ୍‌ରେ ସାଙ୍ଗମାନଙ୍କ ସହ ଖେଳନ୍ତୁ।<br>Computer: ଆପଣଙ୍କ ସହ କମ୍ପ୍ୟୁଟର ଖେଳିବ।</div>
+</section>
+<section id="game">
+ <div class="gamebar"><button id="back" style="padding:8px 12px;background:linear-gradient(#8bcaff,#1764b8);box-shadow:0 4px #083d7c">← HOME</button><div id="turnText">🔴 ଲାଲଙ୍କ ପାଳି</div></div>
+ <div id="boardWrap"><div id="board"></div></div>
+ <div id="controls"><div id="dice">⚀</div><button id="roll">🎲 ଡାଇସ୍ ଫିଙ୍ଗ</button><button id="restart">↻ ପୁଣି ଖେଳ</button></div>
+ <div id="status">6 ଆସିଲେ ଗୋଟି ବାହାରିବ।</div>
+</section>
+</main>
 <script>
-function info(t,m){document.getElementById('title').textContent=t;document.getElementById('message').textContent=m;document.getElementById('modal').style.display='flex'}
-function closeInfo(){document.getElementById('modal').style.display='none'}
-function roll(){let n=Math.floor(Math.random()*6)+1;let faces=['⚀','⚁','⚂','⚃','⚄','⚅'];document.getElementById('boardDice').textContent=faces[n-1];document.getElementById('status').textContent='ପାଶାରେ '+n+' ପଡ଼ିଲା! ଏହା କେବଳ ଡେମୋ ପାଶା; ଗୋଟି ଚଳାଇବା ଗେମ୍ ଏଯାବତ୍ ଯୋଡ଼ାଯାଇନାହିଁ।'}
+const colors=['red','green','yellow','blue'];
+const names={red:'ଲାଲ',green:'ସବୁଜ',yellow:'ହଳଦିଆ',blue:'ନୀଳ'};
+const starts={red:0,green:13,yellow:26,blue:39};
+const route=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
+const homeLanes={red:[[7,1],[7,2],[7,3],[7,4],[7,5]],green:[[1,7],[2,7],[3,7],[4,7],[5,7]],yellow:[[7,13],[7,12],[7,11],[7,10],[7,9]],blue:[[13,7],[12,7],[11,7],[10,7],[9,7]]};
+const safe=[0,8,13,21,26,34,39,47];
+let count=2,mode='local',turn=0,dice=0,rolled=false,players=[],finished=false;
+const board=document.getElementById('board');
+function cell(r,c,cls=''){let d=document.createElement('div');d.className='cell '+cls;d.style.gridRow=r+1;d.style.gridColumn=c+1;board.appendChild(d);return d}
+function buildBoard(){
+ board.innerHTML='';
+ // four home bases
+ const bases=[['red',0,0],['green',0,9],['blue',9,0],['yellow',9,9]];
+ bases.forEach(([co,r,c])=>{let b=cell(r,c,'base '+co);b.style.gridRow=`${r+1} / span 6`;b.style.gridColumn=`${c+1} / span 6`;let y=document.createElement('div');y.className='yard';for(let i=0;i<4;i++){let z=document.createElement('div');z.className='yarddot '+co;y.appendChild(z)}b.appendChild(y)});
+ // perimeter track
+ route.forEach(([r,c],i)=>{let d=cell(r,c,'path');if(safe.includes(i))d.classList.add('safe');});
+ Object.entries(homeLanes).forEach(([co,arr])=>arr.forEach(([r,c])=>cell(r,c,'path '+co)));
+ let center=cell(6,6,'center');center.style.gridRow='7 / span 3';center.style.gridColumn='7 / span 3';
+}
+function makePlayers(){
+ let active=colors.slice(0,count);
+ if(mode==='computer'){active=['red','green'];}
+ players=active.map((co,i)=>({co,tokens:[-1,-1,-1,-1],computer:mode==='computer'&&i===1}));
+ turn=0;dice=0;rolled=false;finished=false;
+}
+function coord(co,pos){
+ if(pos===-1){let bases={red:[[2,2],[2,4],[4,2],[4,4]],green:[[2,10],[2,12],[4,10],[4,12]],blue:[[10,2],[10,4],[12,2],[12,4]],yellow:[[10,10],[10,12],[12,10],[12,12]]};return bases[co][arguments[2]||0]}
+ if(pos<=51)return route[(starts[co]+pos)%52];
+ return homeLanes[co][pos-52]||({red:[7,7],green:[7,7],yellow:[7,7],blue:[7,7]}[co]);
+}
+function renderTokens(){
+ document.querySelectorAll('.token').forEach(x=>x.remove());
+ let occupancy={};
+ players.forEach((p,pi)=>p.tokens.forEach((pos,ti)=>{
+  let key=pos===-1?p.co+'yard'+ti:(pos>=57?p.co+'won'+ti:(pos>=52?p.co+'home'+pos:'track'+((starts[p.co]+pos)%52)));
+  if(pos!==-1&&pos<57){let a=coord(p.co,pos);key=a.join(',')}
+  if(!occupancy[key])occupancy[key]=[];
+  occupancy[key].push({p,pi,ti,pos});
+ }));
+ players.forEach((p,pi)=>p.tokens.forEach((pos,ti)=>{
+  let [r,c]=coord(p.co,pos,ti),d=document.createElement('button');d.className='token '+p.co;d.textContent=ti+1;d.title=names[p.co]+' ଗୋଟି '+(ti+1);
+  let same=occupancy[pos===-1?p.co+'yard'+ti:(pos>=57?p.co+'won'+ti:(pos>=52?p.co+'home'+pos:'track'+((starts[p.co]+pos)%52))) ]||[];
+  let index=same.findIndex(x=>x.pi===pi&&x.ti===ti);d.style.transform=`translate(${(index%2)*28-12}px,${Math.floor(index/2)*22-8}px)`;
+  d.style.gridRow=r+1;d.style.gridColumn=c+1;
+  d.addEventListener('click',()=>moveToken(pi,ti));board.appendChild(d);
+ }));
+}
+function current(){return players[turn]}
+function updateTurn(){let p=current();document.getElementById('turnText').textContent=(p.co==='red'?'🔴':p.co==='green'?'🟢':p.co==='yellow'?'🟡':'🔵')+' '+names[p.co]+'ଙ୍କ ପାଳି';document.getElementById('roll').disabled=rolled||finished;document.getElementById('roll').style.opacity=rolled?'.5':'1';}
+function nextTurn(extra=false){if(!extra)turn=(turn+1)%players.length;rolled=false;dice=0;updateTurn();if(current().computer&&!finished)setTimeout(computerPlay,650)}
+function rollDice(){if(rolled||finished)return;dice=1+Math.floor(Math.random()*6);rolled=true;document.getElementById('dice').textContent=['','⚀','⚁','⚂','⚃','⚄','⚅'][dice];document.getElementById('status').textContent=dice===6?'6 ଆସିଛି! ଗୋଟି ବାହାର କରନ୍ତୁ କିମ୍ବା ଚଳାନ୍ତୁ।':' '+dice+' ଆସିଛି। ଚଳାଇବାକୁ ଗୋଟି ଉପରେ ଟାପ୍ କରନ୍ତୁ।';let p=current();let can=p.tokens.some(x=>(x===-1&&dice===6)||(x>=0&&x+dice<=57));if(!can){document.getElementById('status').textContent='ଚଳାଇବାକୁ ଗୋଟି ନାହିଁ। ପରବର୍ତ୍ତୀ ପାଳି।';setTimeout(()=>nextTurn(),700)}else if(p.computer)setTimeout(computerMove,500);updateTurn()}
+function moveToken(pi,ti){
+ if(finished||!rolled||pi!==turn)return;
+ let p=players[pi],pos=p.tokens[ti];
+ if(pos===-1){if(dice!==6){document.getElementById('status').textContent='ଗୋଟି ବାହାର କରିବାକୁ 6 ଦରକାର।';return}p.tokens[ti]=0}
+ else {if(pos+dice>57){document.getElementById('status').textContent='ଠିକ୍ ନମ୍ବର ଆସିଲେ ଘରେ ପହଞ୍ଚିବ।';return}p.tokens[ti]+=dice}
+ let newpos=p.tokens[ti];
+ if(newpos>=0&&newpos<52&&!safe.includes((starts[p.co]+newpos)%52)){
+  let global=(starts[p.co]+newpos)%52;
+  players.forEach((op,oi)=>{if(oi!==pi)op.tokens=op.tokens.map(v=>{if(v>=0&&v<52&&(starts[op.co]+v)%52===global){document.getElementById('status').textContent=names[op.co]+'ଙ୍କ ଗୋଟି କଟିଗଲା!';return -1}return v})});
+ }
+ renderTokens();
+ if(p.tokens.every(x=>x===57)){finished=true;document.getElementById('status').textContent='🎉 👑 '+names[p.co]+' ଜିତିଲେ! ରାଣୀ ନାଚୁଛନ୍ତି! 💃';document.getElementById('turnText').textContent='🏆 ବିଜେତା: '+names[p.co];return}
+ document.getElementById('status').textContent=newpos===57?'🎉 ଗୋଟି ଘରେ ପହଞ୍ଚିଲା!':'ଗୋଟି ଚଳିଲା।';
+ nextTurn(dice===6);
+}
+function computerPlay(){if(finished||rolled)return;rollDice()}
+function computerMove(){
+ let p=current(),choices=p.tokens.map((v,i)=>({v,i})).filter(x=>(x.v===-1&&dice===6)||(x.v>=0&&x.v+dice<=57));
+ if(!choices.length){nextTurn();return}
+ choices.sort((a,b)=>{let av=a.v===-1?0:a.v+dice,bv=b.v===-1?0:b.v+dice;return bv-av});
+ moveToken(turn,choices[0].i);
+}
+function start(m){mode=m;makePlayers();buildBoard();renderTokens();document.getElementById('home').style.display='none';document.getElementById('game').style.display='block';document.getElementById('dice').textContent='⚀';document.getElementById('status').textContent='6 ଆସିଲେ ଗୋଟି ବାହାରିବ।';updateTurn()}
+document.querySelectorAll('.players button').forEach(b=>b.onclick=()=>{count=+b.dataset.n;document.querySelectorAll('.players button').forEach(x=>x.classList.toggle('active',x===b))});
+document.getElementById('local').onclick=()=>start('local');
+document.getElementById('computer').onclick=()=>{count=2;start('computer')};
+document.getElementById('roll').onclick=rollDice;
+document.getElementById('back').onclick=()=>{document.getElementById('game').style.display='none';document.getElementById('home').style.display='block'};
+document.getElementById('restart').onclick=()=>start(mode);
 </script>
-</body>
-</html>
+</body></html>
