@@ -190,10 +190,10 @@ function renderFeed(){
  list.forEach(p=>{
   f.insertAdjacentHTML("beforeend",`
    <article class="feed-post">
-    <div class="post-head"><img src="./IMG-20261226-WA4843.jpg" onerror="this.style.display='none'" alt=""><b>${esc(p.creator||"OdiaTube User")}</b><button class="post-menu" onclick="postMenu('${esc(p.id)}')">⋮</button></div>
+    <div class="post-head"><img src="./.jpg" onerror="this.style.display='none'" alt=""><b>${esc(p.creator||"OdiaTube User")}</b><button class="post-menu" onclick="postMenu('${esc(p.id)}')">⋮</button></div>
     <img class="post-photo" src="${esc(p.image)}" alt="Photo" loading="lazy">
     <div class="actions"><button onclick="likePhoto('${esc(p.id)}')">❤️ ${Number(p.likes)||0}</button><button onclick="savePhoto('${esc(p.id)}')">🔖</button><button onclick="sharePhoto('${esc(p.id)}')">↗️</button></div>
-    <p class="caption"><b>${esc(p.creator||"sanjay")}</b> ${esc(p.caption||"")}</p>
+    <p class="caption"><b>${esc(p.creator||"")}</b> ${esc(p.caption||"")}</p>
     <p class="muted" style="padding:0 12px 8px">${esc(p.category||"")}</p>
    </article>`);
  });
