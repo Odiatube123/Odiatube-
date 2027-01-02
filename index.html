@@ -1,97 +1,95 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="or">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#8b174c"><title>Ludo Rani 👑</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170b55">
+<title>LUDO RANI 3D</title>
 <style>
- 
+ title>
 <link rel="icon" href="./IMG-20261226-WA4843.jpg">
 <link rel="apple-touch-icon" href="./IMG-20261226-WA4843.jpg">
 <link rel="manifest" href="./manifest.json">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff5e9;color:#35252c;font-family:system-ui,sans-serif}header{background:#8b174c;color:white;text-align:center;padding:14px;font-size:24px;font-weight:850}
-main{max-width:760px;margin:auto;padding:12px}.card{background:#fff;border-radius:15px;padding:13px;margin:10px 0;box-shadow:0 3px 14px #4a1b2b12}
-button,input,select{font:inherit;border:0;border-radius:10px;padding:10px 12px}button{background:#9c205b;color:white;font-weight:750}button:disabled{opacity:.45}input,select{background:#f4edf0;border:1px solid #dfd1d8;max-width:100%}
-.row{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.player{border:2px solid #eee;border-radius:10px;padding:8px;font-size:14px}.active{border-color:#9c205b;background:#fff0f6}.done{background:#eaffed;border-color:#38a85d}
-#board{width:min(96vw,570px);height:min(96vw,570px);display:block;margin:auto;touch-action:manipulation}.turn{text-align:center;font-weight:750;min-height:30px;margin:8px}
-#dice{text-align:center;font-size:42px}.queen{display:none;text-align:center;background:#fff0b4;border:2px solid #e4b129;border-radius:14px;padding:10px}.dancer{font-size:60px;display:inline-block;animation:dance .4s infinite alternate}@keyframes dance{to{transform:rotate(18deg) translateY(-8px)}}
-.note{font-size:12px;color:#786a70;text-align:center}.hidden{display:none!important}
-</style></head><body>
-<header>🐸 Ludo Rani 👑</header><main>
-<section class="card">
-<div class="row"><b>ଖେଳ ପ୍ରକାର</b><select id="mode"><option value="offline">Offline — ଗୋଟିଏ ମୋବାଇଲ୍</option><option value="online">Online — Room Code</option></select>
-<label>ଖେଳାଳି</label><select id="count"><option>2</option><option>3</option><option selected>4</option></select></div>
-<div id="offlineBox" class="row" style="margin-top:10px"><button id="newOffline">Offline ଖେଳ ଆରମ୍ଭ</button></div>
-<div id="onlineBox" class="hidden" style="margin-top:10px">
-<div class="row"><input id="playerName" placeholder="ତୁମ ନାମ" maxlength="16"><button id="createRoom">Room ତିଆରି</button></div>
-<div class="row" style="margin-top:8px"><input id="roomCode" placeholder="Room Code" maxlength="6" style="text-transform:uppercase"><button id="joinRoom">Room ରେ ଯୋଗଦିଅ</button></div>
-<p class="note">Room ତିଆରି କରିଥିବା ଖେଳାଳି ଅନ୍ୟମାନଙ୍କୁ 6 ଅକ୍ଷରର କୋଡ୍ ଦେବେ।</p>
-</div><p id="connection" class="note">Offline ଖେଳ ପାଇଁ Firebase ଦରକାର ନାହିଁ। Online ପାଇଁ Firebase config ଲଗାନ୍ତୁ।</p>
-</section>
-<section class="card">
-<div id="players" class="players"></div><div id="dice">🎲</div><div class="row"><button id="roll" disabled>ପାଶା ପକାନ୍ତୁ</button><button id="leave" class="hidden">Room ଛାଡ଼ନ୍ତୁ</button></div>
-<div id="status" class="turn">Offline ଖେଳ ଆରମ୍ଭ କରନ୍ତୁ କିମ୍ବା Online Room ରେ ଯୋଗ ଦିଅନ୍ତୁ।</div>
-<canvas id="board" width="600" height="600"></canvas>
-<div id="queen" class="queen"><div class="dancer">👑💃</div><b id="winText"></b></div>
-<p class="note">ଗୋଟି ଚଳାଇବା ପାଇଁ ପାଶା ପକାଇବା ପରେ ନିଜ ବେଙ୍ଗ ଗୋଟିକୁ ଛୁଅନ୍ତୁ। 6 ଆସିଲେ ଘରୁ ବାହାରିବ ଏବଂ ପୁଣି ପାଳି ମିଳିବ।</p>
-</section></main>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+*{box-sizing:border-box}body{margin:0;color:#fff;font-family:system-ui,"Noto Sans Oriya",sans-serif;background:radial-gradient(ellipse at 50% 8%,#77c9ff 0,#4268d9 34%,#170b55 83%);min-height:100vh;overflow-x:hidden}
+.page{max-width:520px;margin:auto;padding:12px 12px 24px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.profile{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:40px;background:linear-gradient(145deg,#33208c,#10063c);border:2px solid #ffdb67;box-shadow:0 4px 0 #080329,0 6px 12px #08032988}
+.face{height:44px;width:44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffe5ad,#ff87b8);border:3px solid #ffd44e;font-size:28px}
+.profile b{font-size:14px}.coins{font-size:12px;color:#ffe27a;font-weight:900}
+.tools{display:flex;gap:5px}.tool{border:1px solid #9bc8ff;border-radius:12px;background:linear-gradient(#377dff,#172b91);color:white;padding:7px 8px;font-size:18px;box-shadow:0 3px 0 #09134f}
+.logo{text-align:center;margin:12px 0 4px;position:relative}
+.crown{font-size:37px;filter:drop-shadow(0 4px 2px #663000)}
+h1{margin:-5px 0 0;font-size:clamp(42px,12vw,61px);font-weight:1000;line-height:.96;letter-spacing:1px;color:#ffe35d;-webkit-text-stroke:1px #a34a00;text-shadow:0 3px #b35b00,0 6px #713000,0 9px 14px #090326}
+h1 span{display:block;color:#fff0ff;font-size:.77em;-webkit-text-stroke:1px #9e176b;text-shadow:0 3px #a71970,0 6px #580b49,0 9px 12px #090326}
+.tag{font-size:11px;font-weight:900;letter-spacing:3px;color:#ffe4fb;text-shadow:0 2px 3px #3c145d}
+.hero{display:flex;align-items:center;justify-content:space-around;margin:7px 0 0;min-height:94px}
+.queen{font-size:76px;filter:drop-shadow(0 7px 4px #171044);transform:rotate(-5deg)}
+.kids{font-size:34px;filter:drop-shadow(0 4px 3px #171044)}
+.bubble{background:linear-gradient(145deg,#fff,#ffe4f3);color:#7b155d;border-radius:18px;padding:8px 12px;font-size:12px;font-weight:900;box-shadow:0 4px 0 #bd479d;max-width:130px;text-align:center}
+.board-wrap{margin:2px auto 0;padding:8px;border-radius:20px;background:linear-gradient(145deg,#fff1a1,#d78a20 48%,#71350c);box-shadow:0 7px 0 #58280a,0 13px 22px #080322aa;transform:perspective(850px) rotateX(5deg)}
+.board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);position:relative;overflow:hidden;background:#fff;border:2px solid #57320d;border-radius:5px;box-shadow:inset 0 0 12px #0005}
+.home{grid-column:span 6;grid-row:span 6;display:grid;place-items:center;padding:9%;border:2px solid #fff}
+.homebox{width:100%;height:100%;background:#fff;border-radius:13px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8%;padding:10%;box-shadow:inset 0 0 0 2px #ffffffaa}
+.pawn{border-radius:50%;position:relative;box-shadow:inset -4px -6px 5px #0005,inset 3px 3px 5px #ffffff99,0 4px 4px #0005;border:2px solid #ffffffbb}
+.pawn:before{content:"";position:absolute;width:56%;height:56%;left:22%;top:-27%;border-radius:50%;background:inherit;box-shadow:inset -3px -3px 4px #0004,inset 2px 2px 4px #fff9;border:1px solid #ffffffaa}
+.red{background:linear-gradient(135deg,#ff8c98,#d90029)}.green{background:linear-gradient(135deg,#a5ffbd,#079c43)}.blue{background:linear-gradient(135deg,#9bdcff,#0758dc)}.yellow{background:linear-gradient(135deg,#fff28a,#e99800)}
+.rhome{grid-area:1/1/7/7;background:linear-gradient(145deg,#ff657b,#c8002a)}.ghome{grid-area:1/10/7/16;background:linear-gradient(145deg,#7df7a2,#00863a)}.bhome{grid-area:10/1/16/7;background:linear-gradient(145deg,#68bdff,#0752c9)}.yhome{grid-area:10/10/16/16;background:linear-gradient(145deg,#ffe778,#e28a00)}
+.track{background:linear-gradient(145deg,#fff,#dedede);border:1px solid #c8c8c8}
+.pathR{background:#ffb8c2}.pathG{background:#b1efc6}.pathB{background:#b8d8ff}.pathY{background:#ffe5a0}
+.center{grid-area:7/7/10/10;background:conic-gradient(#08a84c 0 25%,#f6ae00 0 50%,#1266e9 0 75%,#e51f3c 0);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);border:1px solid #fff}
+.center:after{content:"👑";position:absolute;inset:33% 0;text-align:center;font-size:clamp(9px,3vw,18px)}
+.label{position:absolute;top:47%;left:0;width:100%;text-align:center;font-size:9px;font-weight:1000;color:white;text-shadow:0 1px 3px #111;pointer-events:none}
+.dice{position:absolute;top:41%;left:50%;transform:translate(-50%,-50%) rotate(12deg);width:47px;height:47px;background:linear-gradient(145deg,#fff,#c8d2ff);border-radius:11px;box-shadow:0 7px 0 #737ca5,0 10px 13px #0007;color:#15133b;display:grid;place-items:center;font-size:33px;z-index:2}
+.flags{display:flex;justify-content:space-around;margin:10px 0 8px;gap:4px}
+.flag{background:#150942;border:1px solid #8b7be8;border-radius:11px;padding:5px 3px;text-align:center;font-size:10px;font-weight:800;flex:1}
+.flag strong{display:block;font-size:17px}
+.modes{display:grid;grid-template-columns:1fr;gap:8px}
+.mode{border:2px solid #ffffffaa;border-radius:16px;padding:10px 13px;color:#fff;text-align:left;font-size:17px;font-weight:1000;box-shadow:0 5px 0 #080326,0 8px 12px #08032688;text-shadow:0 2px 2px #0005;display:flex;align-items:center;gap:12px}
+.mode .ico{font-size:29px;width:40px;text-align:center}.mode small{display:block;font-size:11px;font-weight:650}
+.online{background:linear-gradient(145deg,#46bfff,#0649cf)}.local{background:linear-gradient(145deg,#73ed82,#078b43)}.computer{background:linear-gradient(145deg,#c17aff,#6424c6)}
+.playrow{display:flex;gap:9px;margin-top:11px;align-items:stretch}
+.play{flex:1;border:2px solid #ffe9a0;border-radius:18px;background:linear-gradient(#ff78c4,#e00067);color:white;font-size:20px;font-weight:1000;padding:13px;box-shadow:0 6px 0 #830b46,0 9px 14px #0006;text-shadow:0 2px 3px #8a0041}
+.dicebtn{width:65px;border:2px solid #fff2a2;border-radius:16px;background:linear-gradient(145deg,#fff,#bfcaff);color:#24105c;font-size:30px;box-shadow:0 6px 0 #737ca5}
+.status{margin-top:10px;text-align:center;border-radius:12px;padding:9px;background:#12083f;border:1px solid #7764d9;font-size:12px}
+.bottom{display:flex;justify-content:space-between;gap:5px;margin-top:13px}.bottom button{background:linear-gradient(#337fff,#162b88);border:1px solid #9fcaff;color:#fff;border-radius:12px;padding:8px 6px;font-size:11px;font-weight:800;flex:1;box-shadow:0 4px 0 #080326}.bottom span{display:block;font-size:20px}
+footer{text-align:center;font-size:10px;color:#d7caff;margin-top:14px}
+.modal{display:none;position:fixed;inset:0;background:#05021ddd;z-index:10;align-items:center;justify-content:center;padding:18px}.dialog{width:min(100%,380px);padding:19px;border:2px solid #ffdf69;border-radius:20px;background:linear-gradient(145deg,#46239c,#160944);text-align:center;box-shadow:0 15px 40px #0009}.dialog h2{color:#ffe36b;margin:0 0 8px}.dialog p{font-size:14px;line-height:1.55}.dialog button{border:0;border-radius:12px;background:#ffd64f;padding:10px 22px;font-weight:900;color:#351800}
+@media(min-width:600px){.page{padding-top:22px}.modes{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+ <div class="profile"><div class="face">👸</div><div><b>ଖେଳାଳି</b><div class="coins">🪙 1,000</div></div></div>
+ <div class="tools"><button class="tool" onclick="info('ସେଟିଂସ୍','ପରେ ଭାଷା, ସାଉଣ୍ଡ ଓ ପ୍ରୋଫାଇଲ୍ ସେଟିଂ ଯୋଡ଼ାଯିବ।')">⚙️</button><button class="tool" onclick="info('ରାଙ୍କ','ଖେଳ ଚାଲୁ ହେଲେ ରାଙ୍କ ଦେଖାଯିବ।')">🏆</button><button class="tool" onclick="info('ରିୱାର୍ଡ','ରିୱାର୍ଡ ବ୍ୟବସ୍ଥା ପରେ ଯୋଡ଼ାଯିବ।')">🎁</button></div>
+</header>
+<div class="logo"><div class="crown">👑</div><h1>LUDO <span>RANI</span></h1><div class="tag">PLAY • ENJOY • WIN</div></div>
+<div class="hero"><div class="queen">👸</div><div class="bubble">ରାଣୀଙ୍କ ସହିତ ଖେଳନ୍ତୁ! 🌟</div><div class="kids">🧒🏻 👧🏻</div></div>
+<div class="board-wrap"><div class="board" id="board">
+ <div class="home rhome"><div class="homebox"><i class="pawn red"></i><i class="pawn red"></i><i class="pawn red"></i><i class="pawn red"></i></div></div>
+ <div class="home ghome"><div class="homebox"><i class="pawn green"></i><i class="pawn green"></i><i class="pawn green"></i><i class="pawn green"></i></div></div>
+ <div class="home bhome"><div class="homebox"><i class="pawn blue"></i><i class="pawn blue"></i><i class="pawn blue"></i><i class="pawn blue"></i></div></div>
+ <div class="home yhome"><div class="homebox"><i class="pawn yellow"></i><i class="pawn yellow"></i><i class="pawn yellow"></i><i class="pawn yellow"></i></div></div>
+ <div class="center"></div><div class="label">LUDO RANI</div><div class="dice" id="boardDice">⚄</div>
+</div></div>
+<div class="flags"><div class="flag"><strong>🇮🇳</strong>ଭାରତ</div><div class="flag"><strong>🇺🇸</strong>USA</div><div class="flag"><strong>🇯🇵</strong>ଜାପାନ</div><div class="flag"><strong>🇧🇷</strong>ବ୍ରାଜିଲ୍</div></div>
+<div class="modes">
+ <button class="mode online" onclick="info('🌍 Online','ଏହା ଡିଜାଇନ୍ ଡେମୋ। ସାରା ଦୁନିଆର ଲୋକଙ୍କୁ ଗୋଟିଏ ବୋର୍ଡରେ ମିଶାଇବା ପାଇଁ Firebase Realtime Database, ରୁମ୍ ମ୍ୟାଚ୍ ଓ ଲାଇଭ୍ ଟର୍ଣ୍ଣ ସିଷ୍ଟମ୍ ଯୋଡ଼ିବାକୁ ପଡ଼ିବ।')"><span class="ico">🌍</span><span>Online<small>ସାରା ଦୁନିଆର ଖେଳାଳିଙ୍କ ସହିତ</small></span></button>
+ <button class="mode local" onclick="info('👥 Local','ଗୋଟିଏ ମୋବାଇଲ୍‌ରେ 2, 3 କିମ୍ବା 4 ଜଣ ଖେଳିବା ମୋଡ୍ ପରେ ଯୋଡ଼ାଯିବ।')"><span class="ico">👥</span><span>Local<small>ସାଙ୍ଗମାନଙ୍କ ସହିତ</small></span></button>
+ <button class="mode computer" onclick="info('🤖 Computer','କମ୍ପ୍ୟୁଟର ସହିତ ଖେଳିବା AI ମୋଡ୍ ପରବର୍ତ୍ତୀ ପଦକ୍ଷେପରେ ଯୋଡ଼ାଯିବ।')"><span class="ico">🤖</span><span>Computer<small>ବଟ୍ ସହିତ ଖେଳନ୍ତୁ</small></span></button>
+</div>
+<div class="playrow"><button class="play" onclick="roll()">🎲 ପାଶା ଗଡ଼ାଅ</button><button class="dicebtn" onclick="roll()" aria-label="Roll dice">⚄</button></div>
+<div class="status" id="status">ସ୍ୱାଗତ! ପାଶା ଗଡ଼ାଇ ଦେଖନ୍ତୁ।</div>
+<div class="bottom"><button onclick="info('More Games','ଅନ୍ୟ ଗେମ୍ ପରେ ଯୋଡ଼ାଯିବ।')"><span>⭐</span>More</button><button onclick="info('Share','ଗେମ୍ ପ୍ରସ୍ତୁତ ହେଲେ Share ଲିଙ୍କ୍ ଯୋଡ଼ାଯିବ।')"><span>🔗</span>Share</button><button onclick="info('Stats','ଖେଳ ରେକର୍ଡ ପରେ ଦେଖାଯିବ।')"><span>📊</span>Stats</button><button onclick="info('Exit','ଡେମୋ ବନ୍ଦ କରିବାକୁ ବ୍ରାଉଜର ବନ୍ଦ କରନ୍ତୁ।')"><span>🚪</span>Exit</button></div>
+<footer> LUDO RANI 3D • ପ୍ରଥମ ଡିଜାଇନ୍ ଡେମୋ </footer>
+</div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeInfo()"><div class="dialog"><h2 id="title"></h2><p id="message"></p><button onclick="closeInfo()">ଠିକ୍ ଅଛି</button></div></div>
 <script>
-// 1) Firebase Console > Project settings > Your apps > Web app ର config ଏଠାରେ paste କରନ୍ତୁ।
-const firebaseConfig = {
-  apiKey: "PASTE_API_KEY_HERE",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  databaseURL: "https://PASTE_PROJECT_ID-default-rtdb.firebaseio.com",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_APP_ID"
-};
-// ---------------- GAME ----------------
-const C=['#e74450','#2583d8','#28a45d','#e5ae24'],N=['ଲାଲ','ନୀଳ','ସବୁଜ','ହଳଦିଆ'];
-const track=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
-const start=[0,13,26,39],safe=[0,8,13,21,26,34,39,47];
-const lane=[[[7,1],[7,2],[7,3],[7,4],[7,5]],[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]]];
-const yard=[[[1,1],[1,4],[4,1],[4,4]],[[1,10],[1,13],[4,10],[4,13]],[[10,10],[10,13],[13,10],[13,13]],[[10,1],[10,4],[13,1],[13,4]]];
-const $=x=>document.getElementById(x),cv=$('board'),cx=cv.getContext('2d');
-let state=null,mode='offline',room=null,uid=null,db=null,ref=null,unsubscribe=null,rolling=false,localTurn=true;
-function fresh(n,host=''){return {n,players:Array.from({length:n},(_,i)=>({uid:i===0?host:'',name:N[i],tokens:[-1,-1,-1,-1],done:false,rank:0})),turn:0,die:0,phase:'roll',finished:0,over:false,version:1};}
-function pos(p,t,k){if(t<0)return yard[p][k];if(t<52)return track[(start[p]+t)%52];return lane[p][t-52];}
-function render(){
- if(!state)return;$('players').innerHTML=state.players.map((p,i)=>`<div class="player ${i===state.turn&&!state.over?'active':''} ${p.done?'done':''}"><b style="color:${C[i]}">${p.name}</b><br>${p.done?'🏆 '+p.rank+' ନମ୍ବର':p.tokens.filter(t=>t===-1).length+' ଘରେ | '+p.tokens.filter(t=>t===57).length+' ଶେଷ'}</div>`).join('');
- $('roll').disabled=state.over||state.phase!=='roll'||(mode==='online'&&state.players[state.turn].uid!==uid)|| (mode==='online'&&state.players.length!==state.n);
- $('dice').textContent=state.die?['','⚀','⚁','⚂','⚃','⚄','⚅'][state.die]+' '+state.die:'🎲';
- $('queen').style.display=state.finished?'block':'none';if(state.finished)$('winText').textContent=`${state.players.find(p=>p.rank===state.finished)?.name||'ଖେଳାଳି'} — ${state.finished} ନମ୍ବର ବିଜେତା!`;
- draw();
-}
-function draw(){
- cx.clearRect(0,0,600,600);cx.fillStyle='#fff';cx.fillRect(0,0,600,600);let s=40;
- [[0,0,C[0]],[0,9,C[1]],[9,9,C[2]],[9,0,C[3]]].forEach(([r,c,col])=>{cx.fillStyle=col;cx.globalAlpha=.28;cx.fillRect(c*s,r*s,6*s,6*s);cx.globalAlpha=1;cx.fillStyle='#fff';cx.fillRect((c+1)*s,(r+1)*s,4*s,4*s);});
- track.forEach(([r,c],i)=>{cx.fillStyle='#f5f0ec';cx.fillRect(c*s+1,r*s+1,38,38);cx.strokeStyle='#d8ccd1';cx.strokeRect(c*s+1,r*s+1,38,38);if(start.includes(i)){cx.fillStyle=C[start.indexOf(i)];cx.fillRect(c*s+3,r*s+3,34,34);}});
- lane.forEach((a,p)=>a.forEach(([r,c])=>{cx.fillStyle=C[p];cx.globalAlpha=.55;cx.fillRect(c*s+2,r*s+2,36,36);cx.globalAlpha=1;}));
- cx.fillStyle='#f5d777';cx.beginPath();cx.moveTo(300,260);cx.lineTo(340,300);cx.lineTo(300,340);cx.lineTo(260,300);cx.fill();
- yard.forEach((a,p)=>a.forEach(([r,c])=>{let x=(c+.5)*s,y=(r+.5)*s;cx.fillStyle=C[p];cx.beginPath();cx.arc(x,y,13,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=3;cx.stroke();}));
- let groups={};state.players.forEach((p,i)=>p.tokens.forEach((t,k)=>{if(t<0)return;let [r,c]=pos(i,t,k),key=r+','+c;(groups[key]??=[]).push({i,r,c});}));
- Object.values(groups).forEach(g=>g.forEach((o,j)=>{let x=(o.c+.5)*s+((j%2)*9-4),y=(o.r+.5)*s+((j%2)*9-4);cx.fillStyle=C[o.i];cx.beginPath();cx.arc(x,y,13,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke();cx.font='17px sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText('🐸',x,y);}));
-}
-function canMove(p,d){return p.tokens.map((t,k)=>t===-1?d===6:t!==57&&t+d<=57).map((v,k)=>v?k:-1).filter(k=>k>=0);}
-function say(t){$('status').textContent=t;}
-function save(){if(mode==='online'&&ref)return ref.set(state);render();return Promise.resolve();}
-async function startOffline(){mode='offline';room=null;state=fresh(+$('count').value);state.players.forEach((p,i)=>p.name=N[i]);$('leave').classList.add('hidden');say('Offline ଖେଳ ଆରମ୍ଭ। ଲାଲଙ୍କ ପାଳି।');render();}
-function next(){let k=state.turn;do{k=(k+1)%state.n;}while(state.players[k].done);state.turn=k;state.die=0;state.phase='roll';say(state.players[k].name+' ଙ୍କ ପାଳି। ପାଶା ପକାନ୍ତୁ।');save();}
-async function doRoll(){if(!state||state.over||state.phase!=='roll')return;if(mode==='online'&&state.players[state.turn].uid!==uid)return;state.die=1+Math.floor(Math.random()*6);let moves=canMove(state.players[state.turn],state.die);if(!moves.length){say('ଚାଲିବା ପାଇଁ ଗୋଟି ନାହିଁ।');state.phase='wait';await save();setTimeout(()=>{if(state&&!state.over)next()},900);return;}state.phase='move';say(moves.length===1?'ଗୋଟି ଉପରେ ଛୁଅନ୍ତୁ।':'ଚଳାଇବାକୁ ଚାହୁଁଥିବା ବେଙ୍ଗକୁ ଛୁଅନ୍ତୁ।');await save();}
-async function move(k){if(!state||state.phase!=='move')return;let p=state.turn,pl=state.players[p],old=pl.tokens[k],d=state.die,n=old<0?0:old+d;if(old>=0&&old<52&&n<52){let g=(start[p]+n)%52;if(!safe.includes(g)){state.players.forEach((op,oi)=>{if(oi===p)return;op.tokens=op.tokens.map(t=>t>=0&&t<52&&(start[oi]+t)%52===g?-1:t);});}}
- pl.tokens[k]=n;if(pl.tokens.every(t=>t===57)){pl.done=true;state.finished++;pl.rank=state.finished;say(pl.name+' '+pl.rank+' ନମ୍ବରରେ ଜିତିଲେ! ରାଣୀ ନାଚୁଛନ୍ତି!');if(state.finished>=state.n-1){state.over=true;state.phase='over';say(pl.name+' ଜିତିଲେ! GAME OVER');await save();return;}}
- if(d===6&&!pl.done){state.phase='roll';state.die=0;say(pl.name+' ଙ୍କୁ 6 ଆସିଛି। ପୁଣି ପାଶା ପକାନ୍ତୁ।');await save();}else{await save();setTimeout(()=>{if(state&&!state.over)next()},700);}}
-function clickBoard(e){if(!state||state.phase!=='move'||(mode==='online'&&state.players[state.turn].uid!==uid))return;let r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*600/r.width,y=(e.clientY-r.top)*600/r.height,p=state.players[state.turn],moves=canMove(p,state.die),best=-1,dist=999; moves.forEach(k=>{let [rr,cc]=pos(state.turn,p.tokens[k],k),d=Math.hypot(x-(cc+.5)*40,y-(rr+.5)*40);if(d<dist){dist=d;best=k;}});if(best>=0&&dist<38)move(best);else say('ନିଜ ବେଙ୍ଗ ଗୋଟିକୁ ଛୁଅନ୍ତୁ।');}
-function readyFirebase(){if(!window.firebase)return false;if(firebase.apps.length)return true;if(firebaseConfig.apiKey.includes('PASTE_')){say('Online ଚଳାଇବା ପୂର୍ବରୁ Firebase config ଲଗାନ୍ତୁ।');return false;}try{firebase.initializeApp(firebaseConfig);return true}catch(e){say('Firebase config ଯାଞ୍ଚ କରନ୍ତୁ: '+e.message);return false;}}
-async function onlineAuth(){if(!readyFirebase())throw Error('Firebase config ଅପୂର୍ଣ୍ଣ');await firebase.auth().signInAnonymously();uid=firebase.auth().currentUser.uid;db=firebase.database();}
-function code6(){return Math.random().toString(36).slice(2,8).toUpperCase();}
-async function createRoom(){try{await onlineAuth();mode='online';let code=code6(),name=$('playerName').value.trim()||'Player 1';ref=db.ref('ludoRooms/'+code);state=fresh(+$('count').value,uid);state.players[0].name=name;await ref.set(state);$('roomCode').value=code;$('leave').classList.remove('hidden');listenRoom();say('Room ତିଆରି ହେଲା। Code: '+code+' — ଅନ୍ୟ ଖେଳାଳିଙ୍କୁ ପଠାନ୍ତୁ।');}catch(e){say('Online error: '+e.message);}}
-async function joinRoom(){try{await onlineAuth();mode='online';let code=$('roomCode').value.trim().toUpperCase();if(code.length!==6)throw Error('6 ଅକ୍ଷର Room Code ଦିଅନ୍ତୁ');ref=db.ref('ludoRooms/'+code);let snap=await ref.get();if(!snap.exists())throw Error('ଏହି Room ମିଳିଲା ନାହିଁ');let data=snap.val();let idx=data.players.findIndex(p=>!p.uid);if(idx<0)throw Error('Room ପୂରା ହୋଇଯାଇଛି');data.players[idx].uid=uid;data.players[idx].name=$('playerName').value.trim()||'Player '+(idx+1);await ref.set(data);$('leave').classList.remove('hidden');listenRoom();say('Room ରେ ଯୋଗ ହେଲେ। ଅନ୍ୟ ଖେଳାଳି ଯୋଗଦେବାକୁ ଅପେକ୍ଷା କରନ୍ତୁ।');}catch(e){say('Online error: '+e.message);}}
-function listenRoom(){if(unsubscribe)ref.off('value',unsubscribe);unsubscribe=snap=>{if(!snap.exists()){say('Room ବନ୍ଦ ହୋଇଗଲା।');return;}let freshState=snap.val();state=freshState;let ready=state.players.every(p=>!!p.uid);if(ready&&!state.over&&state.phase==='roll')say(state.players[state.turn].name+' ଙ୍କ ପାଳି।');else if(!ready)say('ଖେଳାଳି ଯୋଗ ହେବାକୁ ଅପେକ୍ଷା... '+state.players.filter(p=>p.uid).length+'/'+state.n);render();};ref.on('value',unsubscribe);}
-async function leaveRoom(){if(ref&&uid){let snap=await ref.get();if(snap.exists()){let d=snap.val();d.players=d.players.filter(p=>p.uid!==uid);if(!d.players.length)await ref.remove();else await ref.set(d);}}if(unsubscribe&&ref)ref.off('value',unsubscribe);ref=null;unsubscribe=null;state=null;mode='offline';$('leave').classList.add('hidden');$('status').textContent='Room ଛାଡ଼ିଲେ। Offline ଖେଳ ଆରମ୍ଭ କରନ୍ତୁ।';$('players').innerHTML='';draw();}
-$('mode').onchange=()=>{let online=$('mode').value==='online';$('onlineBox').classList.toggle('hidden',!online);$('offlineBox').classList.toggle('hidden',online);};
-$('newOffline').onclick=startOffline;$('roll').onclick=doRoll;$('createRoom').onclick=createRoom;$('joinRoom').onclick=joinRoom;$('leave').onclick=leaveRoom;cv.addEventListener('click',clickBoard);draw();
-</script></body></html>
+function info(t,m){document.getElementById('title').textContent=t;document.getElementById('message').textContent=m;document.getElementById('modal').style.display='flex'}
+function closeInfo(){document.getElementById('modal').style.display='none'}
+function roll(){let n=Math.floor(Math.random()*6)+1;let faces=['⚀','⚁','⚂','⚃','⚄','⚅'];document.getElementById('boardDice').textContent=faces[n-1];document.getElementById('status').textContent='ପାଶାରେ '+n+' ପଡ଼ିଲା! ଏହା କେବଳ ଡେମୋ ପାଶା; ଗୋଟି ଚଳାଇବା ଗେମ୍ ଏଯାବତ୍ ଯୋଡ଼ାଯାଇନାହିଁ।'}
+</script>
+</body>
+</html>
